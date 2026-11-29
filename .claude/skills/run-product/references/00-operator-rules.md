@@ -198,7 +198,7 @@ Also: "before building anything, we must run step alpha". The old Phase 3 ad ana
 20. HARD RULE: cost estimate + manual confirmation before any paid generation (operator 2026-11-12)
 **Rule:** in any market whose language is not English, every customer-facing string must read as if a native copywriter of that market wrote it from scratch. Never translated English. This covers page, home, advertorials, ad copy, on-image text, video scripts, emails and policies.
 - **Write in the market language from the start.** Copy agents write directly in the market language using the dossier's native language bank (2.6 / 3.5). They never draft in English and translate.
-- **Native editor pass before anything is rendered or built.** It runs BEFORE strings go into images, ads, VO or the theme. A separate Opus 4.6 agent briefed as a native senior copywriter of the market (persona, register, culture) checks every string. It hunts:
+- **Native editor pass before anything is rendered or built.** It runs BEFORE strings go into images, ads, VO or the theme. A separate Opus 4.6 agent (`subagent_type: "writer-opus46"`) briefed as a native senior copywriter of the market (persona, register, culture) checks every string. It hunts:
   - calques and English rhythm (punchline fragments, "…does." constructions);
   - anglicisms;
   - wrong register (FR: vouvoiement, except inside persona letters, which use natural spoken French);
@@ -255,7 +255,7 @@ Also: "before building anything, we must run step alpha". The old Phase 3 ad ana
 - **Adapted framework, not 1:1 clones (§2).** MAP the competitor's winning formula (conversion flow, funnel psychology, offer/trust/proof architecture), then BUILD OUR OWN version: same conversion principles, different execution. Title pattern stays with our brand; palette adapted from the competitor's role logic; page structure, copy, and design are distinctly ours. No string word-for-word identical to the competitor's.
 - **Brand names:** invented, one word, 2–3 syllables, passes "let me get my ___ glasses". Never filter by domain availability.
 - **HARD RULE: cost estimate + manual OK before ANY paid generation (§20):** images, edits, video clips and voices. Write GEN_ESTIMATE (items, model, unit cost, +20 %, run spend to date), STOP for the operator's OK; the approved total is a hard cap; keep a spend ledger in BRIEF.
-- **Native-language copy gate (§19):** non-English markets: copy is written in the market language from the start (never translated), then a separate Opus 4.6 native-copywriter edit pass checks every string (calques, register, culture, typography) BEFORE it goes into images, ads, VO or the theme.
+- **Native-language copy gate (§19):** non-English markets: copy is written in the market language from the start (never translated), then a separate Opus 4.6 native-copywriter edit pass (`subagent_type: "writer-opus46"`) checks every string (calques, register, culture, typography) BEFORE it goes into images, ads, VO or the theme.
 - **Sample gate (§18):** every image stream first makes ~5 representative images on one sheet → operator OK → then the full batch. Plans and job files are written in full before the gate (free).
 - **No logo overlaid on product images, but the packaging is the real supplier product rebranded with our name (§4)**; own conversion gallery, not 1:1 remakes; skip competitor-specific images (anti-replica notices); edit existing images when only text changes.
 - **GIFs raw**: download originals, keep them, use animated WebP in the theme.

@@ -440,7 +440,7 @@ Fill this for every section from announcement bar to footer. The builder reads t
 
 ## 13. Delegation: the conversion-architect brief
 
-Launch one agent (`model: "claude-opus-4-6"`) in the background as soon as the capture files exist. The conversion architect must run on **Opus 4.6** — the adaptation requires high judgment about conversion mechanics, layout design and differentiation.
+Launch one agent (`subagent_type: "writer-opus46"`, Opus 4.6) in the background as soon as the capture files exist. The conversion architect must run on **Opus 4.6** — the adaptation requires high judgment about conversion mechanics, layout design and differentiation.
 
 Template:
 

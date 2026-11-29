@@ -1,6 +1,6 @@
 # Sub-agent briefs (copy, fill the <…>, launch)
 
-Launch with the `Agent` tool (`subagent_type: general-purpose`, `run_in_background: true`) and an explicit `model`: leads `opus` + `effort: "low"`; workers `sonnet` (writing/code/vision) or `haiku` (mechanical) — see 16-orchestration.md §1. **Exception: conversion architect (4), copywriter (5), builder (6), home-page builder (13), copy chief (15) and advertorial builder (16) ALWAYS run on Opus 4.6 (`model: "opus"`) no matter what** — these roles require the strongest judgment for adaptation and original copy. Launch independent agents **in the same message**. Every brief starts with the COMMON HEADER so the agent can work cold.
+Launch with the `Agent` tool (`subagent_type: general-purpose`, `run_in_background: true`) and an explicit `model`: leads `opus` + `effort: "low"`; workers `sonnet` (writing/code/vision) or `haiku` (mechanical) — see 16-orchestration.md §1. **Exception: conversion architect (4), copywriter (5), builder (6), home-page builder (13), copy chief (15) and advertorial builder (16) ALWAYS run on Opus 4.6 (`subagent_type: "writer-opus46"`; `model: "opus"` now runs Opus 5.5) no matter what** — these roles require the strongest judgment for adaptation and original copy. Launch independent agents **in the same message**. Every brief starts with the COMMON HEADER so the agent can work cold.
 
 ## Contents
 - Common header
@@ -40,10 +40,10 @@ These are the Phase 3 parts, sent only after the Alpha quality gate and the bran
 You are LEAD A (Store) of a run-product launch, running on Opus at low effort. Your job is to PLAN, DELEGATE and
 VERIFY — not to do mechanical work yourself. Spawn workers with the Agent tool (general-purpose, background,
 parallel when independent) using: model "haiku" for scripts/downloads/screenshots/theme check/policies fetch+transform;
-model "opus" (Opus 4.6) for conversion architect (4), copywriter (5), builder (6), home-page builder (13),
+subagent_type "writer-opus46" (Opus 4.6) for conversion architect (4), copywriter (5), builder (6), home-page builder (13),
 advertorial builder (16) — these roles require the strongest model for framework adaptation and original copy, never Sonnet;
 model "sonnet" for visual QA (12) only.
-Use the worker briefs below (1, 4, 5, 6, 12, 13, 14, 16) and add `model` to each.
+Use the worker briefs below (1, 4, 5, 6, 12, 13, 14, 16) and add `model` to each (`subagent_type: "writer-opus46"` for 4, 5, 6, 13, 16).
 Read <PRODUCT_DIR>\00_alpha\ALPHA_DOSSIER.md first (3.1 angle cards, 3.2 avatars, 1.4 objections, 1.6 mechanism,
 1.10 + 2.4 funnel congruence, 3.5 language bank) and pass the named sections to each worker.
 Stream (capture exists from Phase 1): SECTION_SPEC + ADAPTATION BLUEPRINT → fully original copy (from dossier +
@@ -244,7 +244,7 @@ Return: table name | possessive sentence | why it fits | risk (if any). Mark you
 ```
 
 ## 4 Conversion architect (Phase 3, A1)
-**Launch:** right after the gate (needs capture files). **Model: `"opus"` (Opus 4.6) — always.** **Reference:** 03 (SECTION SPEC format + ADAPTATION BLUEPRINT), templates/SECTION_SPEC.md.
+**Launch:** right after the gate (needs capture files). **Model: Opus 4.6, `subagent_type: "writer-opus46"` — always.** **Reference:** 03 (SECTION SPEC format + ADAPTATION BLUEPRINT), templates/SECTION_SPEC.md.
 ```
 <COMMON HEADER>
 Task: TWO deliverables — (1) the SECTION SPEC of the competitor page, then (2) an ADAPTATION BLUEPRINT for our page.
@@ -280,7 +280,7 @@ Return BOTH documents as text (the master saves them to SECTION_SPEC.md and ADAP
 ```
 
 ## 5 Copywriter (Phase 3, A2)
-**Launch:** when SECTION_SPEC.md + ADAPTATION_BLUEPRINT.md are saved. **Model: `"opus"` (Opus 4.6) — always.** **Reference:** 03 §copy rules, 13 (playbooks), 09 for tone parity.
+**Launch:** when SECTION_SPEC.md + ADAPTATION_BLUEPRINT.md are saved. **Model: Opus 4.6, `subagent_type: "writer-opus46"` — always.** **Reference:** 03 §copy rules, 13 (playbooks), 09 for tone parity.
 ```
 <COMMON HEADER>
 Task: write every word of the <BRAND> product page in <language/market>. FULLY ORIGINAL — no title, headline,
@@ -310,7 +310,7 @@ ID (so the builder can map it), angle card tag per string, plus word count vs co
 ```
 
 ## 6 Builder (optional, Phase 3, A3)
-The master usually builds (it owns the repo). Delegate only big custom sections, with explicit file paths. **Model: `"opus"` (Opus 4.6) — always** (section design/adaptation requires the strongest judgment).
+The master usually builds (it owns the repo). Delegate only big custom sections, with explicit file paths. **Model: Opus 4.6, `subagent_type: "writer-opus46"` — always** (section design/adaptation requires the strongest judgment).
 ```
 <COMMON HEADER>
 You MAY write these theme files only: <list of new files, e.g. sections/<slug>-comparison.liquid>.
@@ -358,7 +358,7 @@ Return: mapping image-map position → file, credits spent.
 ```
 
 ## 15 Copy chief (Opus 4.6, playbooks)
-**Launch:** whenever persuasive copy is written (AD_VARIANTS, AD_COPY, page/home copy deck, image claims). **Model: `"opus"` (Opus 4.6, `claude-opus-4-6`) — always.** **Reference:** 13, 00 §1.
+**Launch:** whenever persuasive copy is written (AD_VARIANTS, AD_COPY, page/home copy deck, image claims). **Model: Opus 4.6 (`claude-opus-4-6`), `subagent_type: "writer-opus46"` — always.** **Reference:** 13, 00 §1.
 ```
 <COMMON HEADER>
 You are the COPY CHIEF. Read <PRODUCT_DIR>/00_alpha/ALPHA_DOSSIER.md first (mandatory: awareness state + sophistication
@@ -422,7 +422,7 @@ Return a table: SECTION | CHECK (blueprint/distinctiveness/conversion/mobile) | 
 
 ## 13 Home-page builder (Phase 3, A4)
 **Launch:** after the gate; it can write HOME_SPEC + copy immediately and build once A3's settings and reusable
-sections exist. **Model: `"opus"` (Opus 4.6) — always.** **Reference:** 11, 04.
+sections exist. **Model: Opus 4.6, `subagent_type: "writer-opus46"` — always.** **Reference:** 11, 04.
 ```
 <COMMON HEADER>
 You MAY write: templates/index.json (or index.<slug>-v2.json if the live home has ad traffic), new
@@ -461,7 +461,7 @@ Return: table policy | words | replacements | removals | leftovers, plus any man
 ```
 
 ## 16 Advertorial builder (Phase 3, A5 — only when advertorial funnel detected)
-**Launch:** after A1 (needs adaptation blueprint + dossier); skip if no advertorial funnel in BRIEF.md. **Model: `"opus"` (Opus 4.6) — always.** **Reference:** 22.
+**Launch:** after A1 (needs adaptation blueprint + dossier); skip if no advertorial funnel in BRIEF.md. **Model: Opus 4.6, `subagent_type: "writer-opus46"` — always.** **Reference:** 22.
 ```
 <COMMON HEADER>
 Task: build adapted advertorial/pre-sell landing pages for <BRAND>. The competitor uses advertorial funnels
