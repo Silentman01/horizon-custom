@@ -11,6 +11,28 @@
   "type": "header",
   "name": "t:names.header",
   "sections": {
+    "pawsorb_sale_bar": {
+      "type": "pawsorb-v2-announcement",
+      "settings": {
+        "title": "HOLIDAY SALE",
+        "title_accent": "75% OFF",
+        "accent_position": "end",
+        "sub": "BUY 5 GET 5 FREE + FREE SHIPPING",
+        "cd_end": "2026-12-24T23:59:00-05:00",
+        "label_days": "Days",
+        "label_hours": "Hrs",
+        "label_minutes": "Min",
+        "label_seconds": "Sec",
+        "grad_1": "#0b0f0d",
+        "grad_2": "#121614",
+        "grad_3": "#0d3a28",
+        "grad_4": "#0f5a3c",
+        "text_color": "#ffffff",
+        "tint_color": "#2bd08f",
+        "title_size": 21,
+        "title_size_mobile": 15
+      }
+    },
     "header_section": {
       "type": "header",
       "blocks": {
@@ -29,6 +51,8 @@
           "static": true,
           "settings": {
             "menu": "main-menu",
+            "background_color": "{{ settings.color_palette.background }}",
+            "text_color": "",
             "type_font_primary_size": "0.875rem",
             "menu_font_style": "inverse",
             "type_font_primary_link": "body",
@@ -38,6 +62,8 @@
             "featured_collections_aspect_ratio": "16 / 9",
             "image_border_radius": 0,
             "navigation_bar": false,
+            "background_color_navigation_bar": "{{ settings.color_palette.background }}",
+            "text_color_navigation_bar": "",
             "drawer_accordion": false,
             "drawer_accordion_expand_first": false,
             "drawer_dividers": false
@@ -46,9 +72,10 @@
         }
       },
       "settings": {
-        "logo_position": "left",
+        "logo_position": "center",
         "menu_position": "left",
         "menu_row": "top",
+        "customer_account_menu": "customer-account-main-menu",
         "show_search": false,
         "search_position": "right",
         "search_row": "top",
@@ -64,29 +91,56 @@
         "enable_sticky_header": "never",
         "divider_width": 0,
         "divider_size": "page-width",
+        "divider_color": "",
         "border_width": 0,
+        "bottom_border_color": "",
+        "actions_display_style": "icon",
+        "actions_font_size": "0.875rem",
+        "actions_font": "body",
+        "actions_text_case": "none",
+        "background_color_top": "",
+        "text_color_top": "",
+        "background_color_bottom": "",
+        "text_color_bottom": "",
+        "bubble_style": "default",
+        "bubble_background_color": "",
+        "bubble_text_color": "",
         "enable_transparent_header_home": false,
+        "home_inverse_logo": false,
+        "text_color_transparent_home": "",
         "enable_transparent_header_product": false,
-        "enable_transparent_header_collection": false
-      }
-    },
-    "pawsorb_sale_bar": {
-      "type": "pawsorb-v2-announcement",
-      "settings": {
-        "title": "HOLIDAY SALE",
-        "title_accent": "75% OFF",
-        "accent_position": "end",
-        "sub": "BUY 5 GET 5 FREE + FREE SHIPPING",
-        "cd_end": "2026-12-24T23:59:00-05:00",
-        "label_days": "Days",
-        "label_hours": "Hrs",
-        "label_minutes": "Min",
-        "label_seconds": "Sec"
+        "product_inverse_logo": false,
+        "text_color_transparent_product": "",
+        "enable_transparent_header_collection": false,
+        "collection_inverse_logo": false,
+        "text_color_transparent_collection": ""
       }
     },
     "pawsorb_cart_drawer": {
       "type": "pawsorb-cart-drawer",
-      "settings": {}
+      "settings": {
+        "title": "Your cart",
+        "close_label": "Close cart",
+        "free_ship_qty": 3,
+        "free_ship_away": "Add [N] more tube(s) for FREE shipping",
+        "free_ship_done": "You've unlocked FREE shipping",
+        "compare_unit": "$59.99",
+        "saving_text": "You're saving [x]",
+        "discount_label": "Discount",
+        "shipping_label": "Shipping",
+        "shipping_free": "FREE",
+        "shipping_paid": "$4.99",
+        "subtotal_label": "Subtotal",
+        "checkout_label": "Checkout",
+        "trust_1": "90-day money-back guarantee",
+        "trust_2": "Fast US shipping",
+        "empty_text": "Your cart is empty",
+        "empty_link_label": "Shop PawSorb",
+        "empty_link": "",
+        "accent_color": "#12855a",
+        "navy_color": "#121614",
+        "savings_color": "#12855a"
+      }
     }
   },
   "order": [
