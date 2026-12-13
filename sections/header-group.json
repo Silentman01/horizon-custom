@@ -73,11 +73,11 @@
     "pawsorb_sale_bar": {
       "type": "pawsorb-v2-announcement",
       "settings": {
-        "title": "BLACK FRIDAY",
-        "title_accent": "STOCK-UP",
+        "title": "HOLIDAY SALE",
+        "title_accent": "75% OFF",
         "accent_position": "end",
-        "sub": "UP TO 75% OFF + FREE SHIPPING",
-        "cd_end": "2026-11-30T23:59:00-05:00",
+        "sub": "BUY 5 GET 5 FREE + FREE SHIPPING",
+        "cd_end": "2026-12-24T23:59:00-05:00",
         "label_days": "Days",
         "label_hours": "Hrs",
         "label_minutes": "Min",

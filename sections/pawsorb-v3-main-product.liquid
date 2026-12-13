@@ -36,6 +36,7 @@
   assign benefits = section.blocks | where: 'type', 'benefit'
   assign faqs = section.blocks | where: 'type', 'faq'
   assign doors = section.blocks | where: 'type', 'doors' | first
+  assign doors_img = section.blocks | where: 'type', 'doors_image' | first
   assign finder = section.blocks | where: 'type', 'bundle_finder' | first
 -%}
 <script src="{{ 'pawsorb-core.js' | asset_url }}" defer></script>
@@ -162,9 +163,29 @@
       {%- if benefits.size > 0 -%}
         <ul class="pawsorb-v3-pdp__benefits">
           {%- for b in benefits -%}
-            <li {{ b.shopify_attributes }}><span class="pawsorb-v3-pdp__bic" aria-hidden="true"><span>{% render 'pawsorb-icon', name: 'check', size: 18 %}</span></span><span>{{ b.settings.label }}</span></li>
+            <li {{ b.shopify_attributes }}><span class="pawsorb-v3-pdp__bic" aria-hidden="true">{% render 'pawsorb-icon', name: 'check', size: 12 %}</span><span>{{ b.settings.label }}</span></li>
           {%- endfor -%}
         </ul>
+      {%- endif -%}
+
+      {%- if finder -%}{% render 'pawsorb-v3-bundle-finder', block: finder, section: section %}{%- endif -%}
+
+      {%- if doors_img -%}
+        {%- liquid
+          assign dis = doors_img.settings
+          assign d_alt = dis.alt | default: ''
+        -%}
+        {%- if dis.image != blank or dis.fallback_asset != blank -%}
+          <div class="pawsorb-v3-pdp__doorsimg" style="--pawsorb-v3-doors-mw: {{ dis.max_width }}px;" {{ doors_img.shopify_attributes }}>
+            {%- if dis.link != blank -%}<a href="{{ dis.link }}" class="pawsorb-v3-pdp__doorsimg-link">{%- endif -%}
+            {%- if dis.image != blank -%}
+              {{ dis.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 990px) 560px, (min-width: 750px) 50vw, calc(100vw - 32px)', alt: d_alt, class: 'pawsorb-v3-pdp__doorsimg-img' }}
+            {%- else -%}
+              <img class="pawsorb-v3-pdp__doorsimg-img" src="{{ dis.fallback_asset | asset_url }}" alt="{{ d_alt | escape }}" width="{{ dis.asset_width | default: 1024 }}" height="{{ dis.asset_height | default: 1024 }}" loading="lazy" decoding="async" onerror="this.closest('.pawsorb-v3-pdp__doorsimg').hidden=true">
+            {%- endif -%}
+            {%- if dis.link != blank -%}</a>{%- endif -%}
+          </div>
+        {%- endif -%}
       {%- endif -%}
 
       {%- if doors -%}
@@ -204,8 +225,7 @@
         </div>
       {%- endif -%}
 
-      {%- if finder -%}{% render 'pawsorb-v3-bundle-finder', block: finder, section: section %}{%- endif -%}
-      {%- if ss.bundle_heading != blank -%}<h2 class="pawsorb-v3-pdp__bundle-h">{{ ss.bundle_heading }}</h2>{%- endif -%}
+      {%- if ss.bundle_heading != blank -%}<h2 class="pawsorb-v3-pdp__bundle-h"><span>{{ ss.bundle_heading }}</span></h2>{%- endif -%}
       {% render 'pawsorb-v2-offer', section: section, start_qty: start_qty %}
 
       {%- if p != blank -%}
@@ -329,23 +349,22 @@
   .pawsorb-v3-pdp__award { display: inline-flex; align-self: flex-start; align-items: stretch; margin: 0; border: 1px solid var(--pawsorb-v2-pdp-acc, #12855A); border-radius: 4px; background: #fff; }
   .pawsorb-v3-pdp__award-no { display: grid; place-items: center; padding: 0 10px; background: var(--pawsorb-v2-pdp-acc, #12855A); color: var(--pawsorb-v2-pdp-bg, #F8F5EF); font-weight: 700; font-size: 20px; border-radius: 3px 0 0 3px; }
   .pawsorb-v3-pdp__award-txt { display: flex; flex-direction: column; justify-content: center; padding: 4px 12px 5px 10px; }
-  .pawsorb-v3-pdp__award-txt strong { font-weight: 500; font-size: 13px; line-height: 1.25; text-transform: uppercase; letter-spacing: .01em; }
-  .pawsorb-v3-pdp__award-txt em { font-style: italic; font-size: 10px; line-height: 1.3; color: var(--pawsorb-v2-pdp-muted, #5B625E); }
-  .pawsorb-v3-pdp__desc { font-size: 15px; line-height: 1.55; letter-spacing: -.2px; color: #2E3431; }
+  .pawsorb-v3-pdp__award-txt strong { font-weight: 600; font-size: 12.5px; line-height: 1.25; text-transform: uppercase; letter-spacing: .02em; }
+  .pawsorb-v3-pdp__award-txt em { font-style: italic; font-size: 10.5px; line-height: 1.3; color: #3D4440; }
+  .pawsorb-v3-pdp__desc { font-size: 15px; line-height: 1.5; letter-spacing: -.1px; color: #2E3431; max-width: 34em; }
   .pawsorb-v3-pdp__desc p { margin: 0; }
   .pawsorb-v3-pdp__desc p + p { margin-top: 8px; }
-  .pawsorb-v3-pdp__benefits { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
-  .pawsorb-v3-pdp__benefits li { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; line-height: 1.25; }
-  .pawsorb-v3-pdp__bic { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--pawsorb-v2-pdp-acc, #12855A) 12%, transparent); }
-  .pawsorb-v3-pdp__bic > span { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--pawsorb-v2-pdp-acc, #12855A); color: #fff; }
-  .pawsorb-v3-pdp__bic .pawsorb-icon { stroke-width: 2.6; }
+  .pawsorb-v3-pdp__benefits { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 10px 28px; }
+  .pawsorb-v3-pdp__benefits li { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14.5px; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+  .pawsorb-v3-pdp__bic { flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--pawsorb-v2-pdp-acc, #12855A); color: #fff; }
+  .pawsorb-v3-pdp__bic .pawsorb-icon { width: 12px; height: 12px; stroke-width: 3.2; }
   .pawsorb-v3-pdp__calcbtn { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; min-height: 48px; padding: 0 22px; border: 2px solid var(--pawsorb-v2-pdp-deep, #0B5E3F); border-radius: 8px; background: #fff; color: var(--pawsorb-v2-pdp-deep, #0B5E3F); font: 600 15px/1 var(--font-body--family); cursor: pointer; }
   .pawsorb-v3-pdp__calcbtn:hover { background: color-mix(in srgb, var(--pawsorb-v2-pdp-deep, #0B5E3F) 6%, #fff); }
   .pawsorb-v3-pdp__calcbtn .pawsorb-icon { fill: currentColor; stroke: none; }
-  .pawsorb-v3-pdp__notice { position: relative; display: block; margin-top: 8px; padding: 10px 12px 10px 44px; border: 1px dashed var(--pawsorb-v2-pdp-ink, #121614); border-radius: 8px; background: #F1ECE3; }
-  .pawsorb-v3-pdp__notice-ic { position: absolute; left: 15px; top: 11px; color: var(--pawsorb-v2-pdp-deep, #0B5E3F); }
-  .pawsorb-v3-pdp__notice-t { margin: 0 0 1px; font-size: 14px; font-weight: 700; line-height: 1.4; text-transform: uppercase; color: var(--pawsorb-v2-pdp-deep, #0B5E3F); }
-  .pawsorb-v3-pdp__notice-b { margin: 0; font-size: 12px; line-height: 1.4; color: var(--pawsorb-v2-pdp-deep, #0B5E3F); }
+  .pawsorb-v3-pdp__notice { position: relative; display: block; margin-top: 8px; padding: 12px 14px 12px 44px; border: 1px solid var(--pawsorb-v2-pdp-line, #E5E3DE); border-radius: 12px; background: #fff; }
+  .pawsorb-v3-pdp__notice-ic { position: absolute; left: 14px; top: 13px; color: var(--pawsorb-v2-pdp-acc, #12855A); }
+  .pawsorb-v3-pdp__notice-t { margin: 0 0 2px; font-size: 14px; font-weight: 700; line-height: 1.35; color: var(--pawsorb-v2-pdp-ink, #121614); }
+  .pawsorb-v3-pdp__notice-b { margin: 0; font-size: 13px; line-height: 1.45; color: #3D4440; }
   .pawsorb-v3-pdp__form { margin: 2px 0 0; }
   .pawsorb-v3-pdp__atc { position: relative; width: 100%; min-height: 62px; border: 0; border-radius: 32px; background: var(--pawsorb-v2-pdp-acc, #12855A); color: #fff; font: 700 19px/1 var(--font-body--family); cursor: pointer; transition: background-color .15s; }
   .pawsorb-v3-pdp__atc:hover { background: var(--pawsorb-v2-pdp-acc-h, #0E6B48); }
@@ -373,20 +392,20 @@
   .pawsorb-v3-pdp__react svg { margin-right: -2px; border: 1px solid #fff; border-radius: 50%; }
   .pawsorb-v3-pdp__react svg + svg { margin-right: 4px; }
   .pawsorb-v3-pdp__cmt-meta { margin: 6px 0 0 12px; font-size: 12px; font-weight: 600; line-height: 1.34; color: #65676B; word-spacing: 4px; }
-  .pawsorb-v3-pdp__faq { margin-top: 10px; border: 1px solid #E5E5E5; border-radius: 16px; background: transparent; overflow: hidden; }
-  .pawsorb-v3-pdp__q + .pawsorb-v3-pdp__q { border-top: 1px solid #E5E5E5; }
-  .pawsorb-v3-pdp__q summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 18px; font-size: 16px; line-height: 1.35; cursor: pointer; list-style: none; }
+  .pawsorb-v3-pdp__faq { margin-top: 10px; border: 1px solid var(--pawsorb-v2-pdp-line, #E5E3DE); border-radius: 14px; background: #fff; overflow: hidden; }
+  .pawsorb-v3-pdp__q + .pawsorb-v3-pdp__q { border-top: 1px solid var(--pawsorb-v2-pdp-line, #E5E3DE); }
+  .pawsorb-v3-pdp__q summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; padding: 12px 16px; font-size: 15px; font-weight: 500; line-height: 1.35; color: var(--pawsorb-v2-pdp-ink, #121614); cursor: pointer; list-style: none; }
   .pawsorb-v3-pdp__q summary::-webkit-details-marker { display: none; }
-  .pawsorb-v3-pdp__plus { flex: 0 0 auto; font-size: 22px; font-weight: 300; line-height: 1; transition: transform .2s; }
+  .pawsorb-v3-pdp__plus { flex: 0 0 auto; font-size: 22px; font-weight: 400; line-height: 1; color: var(--pawsorb-v2-pdp-acc, #12855A); transition: transform .2s; }
   .pawsorb-v3-pdp__q[open] .pawsorb-v3-pdp__plus { transform: rotate(45deg); }
-  .pawsorb-v3-pdp__a { padding: 12px 18px 14px; background: #FDF9E8; font-size: 14px; line-height: 1.55; color: #2E3431; }
+  .pawsorb-v3-pdp__a { padding: 0 16px 14px; font-size: 14px; line-height: 1.55; color: #2E3431; }
   .pawsorb-v3-pdp__a p { margin: 0; }
   .pawsorb-v3-pdp__a p + p { margin-top: 6px; }
   @media screen and (max-width: 989px) {
     .pawsorb-v3-pdp__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
   }
   @media screen and (max-width: 749px) {
-    .pawsorb-v3-pdp { padding: 20px 0 var(--pawsorb-v2-pdp-pbm, 32px); letter-spacing: -.3px; }
+    .pawsorb-v3-pdp { padding: 16px 0 var(--pawsorb-v2-pdp-pbm, 32px); letter-spacing: -.2px; }
     .pawsorb-v3-pdp__grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
     .pawsorb-v3-pdp__gallery { position: static; display: block; }
     .pawsorb-v3-pdp__stage { margin: 0 16px; border-radius: 0; }
@@ -397,34 +416,39 @@
     .pawsorb-v3-pdp__tarrow--prev .pawsorb-v3-pdp__tcaret { rotate: 90deg; }
     .pawsorb-v3-pdp__tarrow--next .pawsorb-v3-pdp__tcaret { rotate: -90deg; }
     .pawsorb-v3-pdp__dots { display: none; }
-    .pawsorb-v3-pdp__info { padding: 0 16px; gap: 0; }
-    .pawsorb-v3-pdp__rating { gap: 9px; }
-    .pawsorb-v3-pdp__title { margin: 2px 0 0; font-size: var(--pawsorb-v2-pdp-h1m, 33px); line-height: 1.2; letter-spacing: -.3px; }
-    .pawsorb-v3-pdp__award { margin-top: 15px; }
-    .pawsorb-v3-pdp__award-txt { padding: 3px 12px 3px 9px; }
-    .pawsorb-v3-pdp__award-txt strong { line-height: 1.2; }
-    .pawsorb-v3-pdp__award-txt em { font-size: 9px; line-height: 1.1; }
-    .pawsorb-v3-pdp__desc { margin-top: 23px; font-size: 13px; line-height: 1.4; letter-spacing: -.3px; color: #333; }
-    .pawsorb-v3-pdp__benefits { margin: 27px 0 0; padding-right: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .pawsorb-v3-pdp__benefits li { gap: 7px; font-size: 14px; font-weight: 500; line-height: 1.4; }
-    .pawsorb-v3-pdp__bic { flex-basis: 36px; width: 36px; height: 36px; }
-    .pawsorb-v3-pdp__bic > span { width: 26px; height: 26px; }
-    .pawsorb-v3-pdp__bic .pawsorb-icon { width: 16px; height: 16px; }
-    .pawsorb-v3-pdp__calcbtn { align-self: flex-start; margin-top: 37px; min-height: 48px; padding: 12px 20px; border-radius: 18px; font-size: 16px; font-weight: 400; line-height: 1.2; }
-    .pawsorb-v3-pdp__calcbtn .pawsorb-icon { width: 20px; height: 20px; }
-    .pawsorb-v3-pdp__notice { margin-top: 37px; }
-    .pawsorb-v2-offer { margin-top: 36px; }
-    .pawsorb-v3-pdp__form { margin-top: 17px; }
-    .pawsorb-v3-pdp__atc { min-height: 63px; font-size: 19px; }
-    .pawsorb-v3-pdp__trust { margin-top: 7px; flex-wrap: nowrap; }
+    .pawsorb-v3-pdp__info { padding: 8px 16px 0; gap: 0; }
+    .pawsorb-v3-pdp__rating { gap: 8px; font-size: 13px; }
+    .pawsorb-v3-pdp__stars .pawsorb-icon { width: 15px; height: 15px; }
+    .pawsorb-v3-pdp__title { margin: 8px 0 0; font-size: var(--pawsorb-v2-pdp-h1m, 27px); line-height: 1.18; letter-spacing: -.4px; }
+    .pawsorb-v3-pdp__award { margin-top: 12px; }
+    .pawsorb-v3-pdp__award-no { padding: 0 8px; font-size: 17px; }
+    .pawsorb-v3-pdp__award-txt { padding: 3px 10px 3px 8px; }
+    .pawsorb-v3-pdp__award-txt strong { font-size: 11.5px; line-height: 1.2; }
+    .pawsorb-v3-pdp__award-txt em { font-size: 9.5px; line-height: 1.2; }
+    .pawsorb-v3-pdp__desc { margin-top: 12px; font-size: 14px; line-height: 1.45; letter-spacing: -.2px; }
+    .pawsorb-v3-pdp__benefits { margin: 16px 0 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+    .pawsorb-v3-pdp__benefits li { gap: 7px; font-size: 13.5px; font-weight: 600; letter-spacing: -.2px; }
+    .pawsorb-v3-pdp__bic { flex-basis: 18px; width: 18px; height: 18px; }
+    .pawsorb-v3-pdp__bic .pawsorb-icon { width: 11px; height: 11px; }
+    .pawsorb-v3-bf { margin-top: 18px; }
+    .pawsorb-v3-pdp__calcbtn { align-self: flex-start; margin-top: 18px; min-height: 44px; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; line-height: 1.2; }
+    .pawsorb-v3-pdp__calcbtn .pawsorb-icon { width: 18px; height: 18px; }
+    .pawsorb-v3-pdp__notice { margin-top: 20px; }
+    .pawsorb-v2-offer { margin-top: 24px; }
+    .pawsorb-v3-pdp__form { margin-top: 16px; }
+    .pawsorb-v3-pdp__atc { min-height: 56px; font-size: 18px; }
+    .pawsorb-v3-pdp__trust { margin-top: 10px; flex-wrap: nowrap; }
+    .pawsorb-v3-pdp__trust li { font-size: 12.5px; }
     .pawsorb-v3-pdp__trust .pawsorb-icon { width: 12px; height: 12px; }
-    .pawsorb-v3-pdp__pay { margin-top: 15px; }
-    .pawsorb-v3-pdp__cmt { margin-top: 34px; padding: 0 16px; gap: 8px; }
+    .pawsorb-v3-pdp__pay { margin-top: 10px; }
+    .pawsorb-v3-pdp__cmt { margin-top: 24px; gap: 8px; }
     .pawsorb-v3-pdp__avatar { flex-basis: 32px; width: 32px; height: 32px; }
-    .pawsorb-v3-pdp__faq { margin-top: 48px; }
-    .pawsorb-v3-pdp__q summary { padding: 8px 12px; font-size: 16px; line-height: 1.3; }
-    .pawsorb-v3-pdp__a { font-size: 13px; padding: 10px 12px 12px; }
+    .pawsorb-v3-pdp__cmt-text { font-size: 14px; line-height: 1.4; }
+    .pawsorb-v3-pdp__faq { margin-top: 24px; }
+    .pawsorb-v3-pdp__q summary { min-height: 50px; padding: 10px 14px; font-size: 15px; line-height: 1.3; }
+    .pawsorb-v3-pdp__a { padding: 0 14px 12px; font-size: 14px; }
   }
+
   .pawsorb-v3-pdp__doors { margin-top: 18px; padding: 14px 14px 12px; border-radius: 14px; background: #121614; color: #F8F5EF; }
   .pawsorb-v3-pdp__doors-label { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #2BD08F; }
   .pawsorb-v3-pdp__doors-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -435,16 +459,34 @@
   .pawsorb-v3-pdp__door-ic .pawsorb-icon { width: 15px; height: 15px; }
   .pawsorb-v3-pdp__doors-close { display: flex; align-items: center; gap: 8px; margin: 12px 0 0; font-size: 15px; line-height: 1.35; color: #fff; }
   .pawsorb-v3-pdp__doors-close .pawsorb-icon { flex: 0 0 auto; color: #2BD08F; }
-  .pawsorb-v3-pdp__bundle-h { margin: 8px 0 -4px; font-family: var(--font-body--family); font-weight: var(--pawsorb-v2-pdp-hw, 400); font-size: 24px; line-height: 1.2; letter-spacing: -.01em; color: var(--pawsorb-v2-pdp-ink, #121614); }
+  .pawsorb-v3-pdp__bundle-h { display: flex; align-items: center; gap: 12px; margin: 8px 0 -6px; font-family: var(--font-body--family); font-size: 13px; font-weight: 700 !important; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; text-align: center; color: var(--pawsorb-v2-pdp-ink, #121614); }
+  .pawsorb-v3-pdp__bundle-h::before, .pawsorb-v3-pdp__bundle-h::after { content: ""; flex: 1 1 16px; height: 1px; background: #CFCBC3; }
+  .pawsorb-v3-pdp__bundle-h span { flex: 0 1 auto; }
+  .pawsorb-v3-pdp__doorsimg { width: 100%; max-width: var(--pawsorb-v3-doors-mw, 600px); margin-top: 4px; }
+  .pawsorb-v3-pdp__doorsimg[hidden] { display: none; }
+  .pawsorb-v3-pdp__doorsimg-link { display: block; border-radius: 16px; }
+  .pawsorb-v3-pdp__doorsimg-link:focus-visible { outline: 2px solid var(--pawsorb-v2-pdp-ink, #121614); outline-offset: 3px; }
+  .pawsorb-v3-pdp__doorsimg-img { display: block; width: 100%; height: auto; border-radius: 16px; background: #E7F5EE; }
+  .pawsorb-v3-pdp .pawsorb-v2-tier { background: #fff; border-color: #D9D6CF; border-radius: 12px; }
+  .pawsorb-v3-pdp .pawsorb-v2-tier.is-selected { border-color: var(--pawsorb-v2-pdp-acc, #12855A); background: #fff; box-shadow: 0 0 0 3px rgb(18 133 90 / .12); }
+  .pawsorb-v3-pdp .pawsorb-v2-tier.is-selected .pawsorb-v2-tier__radio { background: var(--pawsorb-v2-pdp-acc, #12855A); box-shadow: inset 0 0 0 3px #fff, 0 0 0 1px var(--pawsorb-v2-pdp-acc, #12855A); }
+  .pawsorb-v3-pdp .pawsorb-v2-tier__title { font-weight: 600; }
+  .pawsorb-v3-pdp .pawsorb-v2-tier__each { font-weight: 600; }
+  .pawsorb-v3-pdp .pawsorb-v2-tier__sub, .pawsorb-v3-pdp .pawsorb-v2-tier__was { color: #3D4440; }
   .pawsorb-v3-pdp__lab { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; font-size: 13px; line-height: 1.4; text-align: center; color: var(--pawsorb-v2-pdp-muted, #5B625E); }
   .pawsorb-v3-pdp__lab .pawsorb-icon { flex: 0 0 auto; color: var(--pawsorb-v2-pdp-acc, #12855A); }
   .pawsorb-v3-pdp__lab a, .pawsorb-v3-pdp__lab-more { color: var(--pawsorb-v2-pdp-deep, #0B5E3F); font-weight: 600; text-decoration: underline; }
   @media screen and (max-width: 749px) {
     .pawsorb-v3-pdp__doors { margin-top: 28px; }
     .pawsorb-v3-pdp__door { font-size: 13.5px; }
-    .pawsorb-v3-pdp__bundle-h { margin: 32px 0 0; font-size: 22px; }
-    .pawsorb-v3-pdp__bundle-h + .pawsorb-v2-offer { margin-top: 14px; }
-    .pawsorb-v3-pdp__lab { margin-top: 12px; }
+    .pawsorb-v3-pdp__bundle-h { margin: 24px 0 0; gap: 10px; font-size: 12px; letter-spacing: .05em; }
+    .pawsorb-v3-pdp__bundle-h + .pawsorb-v2-offer { margin-top: 12px; }
+    .pawsorb-v3-pdp__lab { margin-top: 10px; font-size: 12.5px; }
+    .pawsorb-v3-pdp__doorsimg { margin-top: 20px; }
+    .pawsorb-v3-pdp .pawsorb-v2-tier { min-height: 72px; gap: 14px; padding: 11px 16px; }
+    .pawsorb-v3-pdp .pawsorb-v2-tier.is-selected { padding: 10px 15px; }
+    .pawsorb-v3-pdp .pawsorb-v2-tier__title { font-size: 15px; }
+    .pawsorb-v3-pdp .pawsorb-v2-tier__each { font-size: 15px; }
   }
 {% endstylesheet %}
 
@@ -747,7 +789,7 @@
     },
     {
       "type": "doors",
-      "name": "Your door line",
+      "name": "Door line (text, legacy)",
       "limit": 1,
       "settings": [
         { "type": "paragraph", "content": "The ad triggers, one chip each, so every ad's door has its line on the page." },
@@ -771,11 +813,27 @@
       ]
     },
     {
+      "type": "doors_image",
+      "name": "Door image",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "One image that shows the ad triggers (replaces the text door line). Full width of the buy column, rounded, lazy-loaded." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "fallback_asset", "label": "Theme file when no image is picked", "default": "pawsorb-v3-doors.jpg", "info": "File in assets/. Blank with no image hides the block." },
+        { "type": "number", "id": "asset_width", "label": "Theme file width (px)", "default": 1024 },
+        { "type": "number", "id": "asset_height", "label": "Theme file height (px)", "default": 1024 },
+        { "type": "text", "id": "alt", "label": "Alt text" },
+        { "type": "url", "id": "link", "label": "Link (optional)" },
+        { "type": "range", "id": "max_width", "label": "Max width", "min": 200, "max": 600, "step": 10, "unit": "px", "default": 600 }
+      ]
+    },
+    {
       "type": "bundle_finder",
       "name": "Bundle finder",
       "limit": 1,
       "settings": [
         { "type": "paragraph", "content": "Sits right above the bundles. Tubes needed = each dog's size-band tubes added up + the cat's tubes, rounded up to the smallest bundle tier that covers it. 4+ dogs, a dog over 150 lb, or more tubes than the biggest tier: the biggest tier is selected and the fallback line shows. Tokens: [pets] [qty] [tubes] [tier] [need] [weight] [price] [compare] [save] [pct] [each] [left]." },
+        { "type": "text", "id": "open_label", "label": "Pill button label", "default": "Find My Bundle", "info": "The finder stays hidden until this pill is tapped: inline on desktop, bottom sheet on mobile. Blank = finder always open." },
         { "type": "text", "id": "title", "label": "Title", "default": "Which bundle covers your house?" },
         { "type": "text", "id": "intro", "label": "Sub-line", "default": "Three taps." },
         { "type": "header", "content": "Question 1: dogs" },
@@ -925,8 +983,8 @@
         { "type": "benefit", "settings": { "label": "No forced vomiting" } },
         { "type": "benefit", "settings": { "label": "Dosed by the pound" } },
         { "type": "benefit", "settings": { "label": "Dogs and cats" } },
-        { "type": "doors" },
         { "type": "bundle_finder" },
+        { "type": "doors_image" },
         { "type": "calculator" },
         { "type": "notice" },
         { "type": "tier", "settings": { "title": "1 Tube", "quantity": 1, "weight_label": "Dogs under 30 lbs", "price": "$39.99", "compare_price": "$59.99", "badge": "", "preselect": false } },
@@ -934,7 +992,6 @@
         { "type": "tier", "settings": { "title": "Buy 2, Get 1 FREE", "quantity": 3, "weight_label": "Dogs 61–90 lbs", "price": "$74.97", "compare_price": "$179.97", "badge": "Most Popular", "preselect": true } },
         { "type": "tier", "settings": { "title": "Buy 3, Get 2 FREE", "quantity": 5, "weight_label": "Dogs 91–150 lbs", "price": "$99.95", "compare_price": "$299.95", "badge": "", "preselect": false } },
         { "type": "tier", "settings": { "title": "Buy 5, Get 5 FREE", "quantity": 10, "weight_label": "Multiple dogs", "price": "$149.90", "compare_price": "$599.90", "badge": "Best Value", "preselect": false } },
-        { "type": "gift", "settings": { "title": "Fast US shipping", "value": "$4.99", "unlock_qty": 3, "icon": "truck" } },
         { "type": "comment" },
         { "type": "faq" }
       ]

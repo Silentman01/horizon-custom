@@ -10,9 +10,22 @@
       assign has_img_2 = true
     endif
   endif
-  assign has_media = false
-  if has_img_1 or has_img_2
-    assign has_media = true
+  assign img_count = 0
+  if has_img_1
+    assign img_count = img_count | plus: 1
+  endif
+  if has_img_2
+    assign img_count = img_count | plus: 1
+  endif
+  assign has_content = false
+  if section.blocks.size > 0 or ss.gel_title != blank or ss.gel_text != blank or ss.button_label != blank
+    assign has_content = true
+  endif
+  assign layout = 'gallery'
+  if has_content and img_count > 0
+    assign layout = 'split'
+  elsif has_content
+    assign layout = 'text'
   endif
   assign cta_scroll = false
   if ss.button_label != blank and ss.button_link == blank
@@ -21,7 +34,7 @@
   assign acc_tint = ss.accent_color | color_modify: 'alpha', 0.1
 -%}
 <div
-  class="pawsorb-v3-ingr{% if has_media %} pawsorb-v3-ingr--img{% endif %}"
+  class="pawsorb-v3-ingr pawsorb-v3-ingr--{{ layout }}"
   style="--pawsorb-v3-ingr-bg: {{ ss.bg_color }}; --pawsorb-v3-ingr-card: {{ ss.card_color }}; --pawsorb-v3-ingr-ink: {{ ss.text_color }}; --pawsorb-v3-ingr-mut: {{ ss.muted_color }}; --pawsorb-v3-ingr-acc: {{ ss.accent_color }}; --pawsorb-v3-ingr-acct: {{ acc_tint }}; --pawsorb-v3-ingr-line: {{ ss.line_color }}; --pawsorb-v3-ingr-h: {{ ss.heading_size }}px; --pawsorb-v3-ingr-hm: {{ ss.heading_size_mobile }}px; --pawsorb-v3-ingr-pt: {{ ss.padding_top }}px; --pawsorb-v3-ingr-pb: {{ ss.padding_bottom }}px; --pawsorb-v3-ingr-ptm: {{ ss.padding_top_mobile }}px; --pawsorb-v3-ingr-pbm: {{ ss.padding_bottom_mobile }}px;"
 >
   <div class="pawsorb-v3-ingr__intro">
@@ -31,29 +44,39 @@
   </div>
 
   <div class="pawsorb-v3-ingr__grid">
-    {%- if has_media -%}
-      <div class="pawsorb-v3-ingr__media">
-        {%- if has_img_1 -%}
-          <div class="pawsorb-v3-ingr__img pawsorb-v3-ingr__img--1">
-            {%- if ss.image_1 != blank -%}
-              {{ ss.image_1 | image_url: width: 1200 | image_tag: loading: 'lazy', alt: ss.image_1_alt, sizes: '(min-width: 990px) 420px, 100vw', widths: '400, 600, 800, 1000, 1200' }}
-            {%- else -%}
-              <img src="{{ ss.image_1_asset | asset_url }}" alt="{{ ss.image_1_alt | escape }}" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.parentNode.hidden = true">
-            {%- endif -%}
+    {%- if img_count > 0 -%}
+      <pawsorb-v4-swipe class="pawsorb-v3-ingr__media">
+        <div class="pawsorb-v3-ingr__track" data-swipe-track tabindex="0" role="region" aria-label="{{ ss.heading | escape }}">
+          {%- if has_img_1 -%}
+            <div class="pawsorb-v3-ingr__img" data-swipe-slide>
+              {%- if ss.image_1 != blank -%}
+                {{ ss.image_1 | image_url: width: 1200 | image_tag: loading: 'lazy', alt: ss.image_1_alt, sizes: '(min-width: 990px) 480px, 100vw', widths: '400, 600, 800, 1000, 1200' }}
+              {%- else -%}
+                <img src="{{ ss.image_1_asset | asset_url }}" alt="{{ ss.image_1_alt | escape }}" width="1200" height="1200" loading="lazy" decoding="async">
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          {%- if has_img_2 -%}
+            <div class="pawsorb-v3-ingr__img" data-swipe-slide>
+              {%- if ss.image_2 != blank -%}
+                {{ ss.image_2 | image_url: width: 1200 | image_tag: loading: 'lazy', alt: ss.image_2_alt, sizes: '(min-width: 990px) 480px, 100vw', widths: '400, 600, 800, 1000, 1200' }}
+              {%- else -%}
+                <img src="{{ ss.image_2_asset | asset_url }}" alt="{{ ss.image_2_alt | escape }}" width="1200" height="1200" loading="lazy" decoding="async">
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+        {%- if img_count > 1 -%}
+          <div class="pawsorb-v3-ingr__dots" data-swipe-dots hidden>
+            {%- for i in (1..img_count) -%}
+              <button type="button" class="pawsorb-v3-ingr__dot" data-swipe-dot="{{ forloop.index0 }}" aria-label="{{ i }} / {{ img_count }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+            {%- endfor -%}
           </div>
         {%- endif -%}
-        {%- if has_img_2 -%}
-          <div class="pawsorb-v3-ingr__img pawsorb-v3-ingr__img--2">
-            {%- if ss.image_2 != blank -%}
-              {{ ss.image_2 | image_url: width: 1200 | image_tag: loading: 'lazy', alt: ss.image_2_alt, sizes: '(min-width: 990px) 420px, 100vw', widths: '400, 600, 800, 1000, 1200' }}
-            {%- else -%}
-              <img src="{{ ss.image_2_asset | asset_url }}" alt="{{ ss.image_2_alt | escape }}" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.parentNode.hidden = true">
-            {%- endif -%}
-          </div>
-        {%- endif -%}
-      </div>
+      </pawsorb-v4-swipe>
     {%- endif -%}
 
+    {%- if has_content -%}
     <div class="pawsorb-v3-ingr__content">
       {%- if section.blocks.size > 0 -%}
         <div class="pawsorb-v3-ingr__cards">
@@ -92,75 +115,123 @@
         </div>
       {%- endif -%}
     </div>
+    {%- endif -%}
   </div>
 </div>
 {%- if cta_scroll -%}<script src="{{ 'pawsorb-core.js' | asset_url }}" defer></script>{%- endif -%}
 
 {% stylesheet %}
-  .pawsorb-v3-ingr { padding: var(--pawsorb-v3-ingr-pt, 64px) 16px var(--pawsorb-v3-ingr-pb, 64px); background: var(--pawsorb-v3-ingr-bg, #F8F5EF); color: var(--pawsorb-v3-ingr-ink, #121614); font-family: var(--font-body--family); }
+  .pawsorb-v3-ingr { padding: var(--pawsorb-v3-ingr-pt, 56px) 16px var(--pawsorb-v3-ingr-pb, 56px); background: var(--pawsorb-v3-ingr-bg, #F8F5EF); color: var(--pawsorb-v3-ingr-ink, #121614); font-family: var(--font-body--family); }
   .pawsorb-v3-ingr p { margin: 0; }
   .pawsorb-v3-ingr [hidden] { display: none !important; }
-  .pawsorb-v3-ingr__intro { max-width: 720px; margin: 0 auto 32px; text-align: center; }
-  .pawsorb-v3-ingr__eye { margin-bottom: 12px !important; font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; color: var(--pawsorb-v3-ingr-acc, #12855A); }
-  .pawsorb-v3-ingr__h { margin: 0; font-family: var(--font-body--family); font-weight: 400; font-size: var(--pawsorb-v3-ingr-h, 40px); line-height: 1.15; letter-spacing: -.02em; }
-  .pawsorb-v3-ingr__sub { max-width: 560px; margin: 14px auto 0 !important; font-size: 16px; line-height: 1.6; letter-spacing: -.2px; color: var(--pawsorb-v3-ingr-mut, #5B625E); }
-  .pawsorb-v3-ingr__grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
-  .pawsorb-v3-ingr--img .pawsorb-v3-ingr__grid { max-width: 1140px; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 48px; }
-  .pawsorb-v3-ingr__media { display: flex; flex-direction: column; gap: 16px; }
+  .pawsorb-v3-ingr__intro { max-width: 720px; margin: 0 auto 28px; text-align: center; }
+  .pawsorb-v3-ingr__eye { margin-bottom: 10px !important; font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; color: var(--pawsorb-v3-ingr-acc, #12855A); }
+  .pawsorb-v3-ingr__h { margin: 0; font-family: var(--font-body--family); font-weight: 700; font-size: var(--pawsorb-v3-ingr-h, 36px); line-height: 1.15; letter-spacing: -.02em; }
+  .pawsorb-v3-ingr__sub { max-width: 560px; margin: 10px auto 0 !important; font-size: 17px; line-height: 1.5; }
+  .pawsorb-v3-ingr__grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: start; }
+  .pawsorb-v3-ingr--split .pawsorb-v3-ingr__grid { max-width: 1140px; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 48px; }
+  .pawsorb-v3-ingr--text .pawsorb-v3-ingr__grid { max-width: 900px; }
+  .pawsorb-v3-ingr__media { display: block; min-width: 0; }
+  .pawsorb-v3-ingr__track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; outline: none; }
+  .pawsorb-v3-ingr--split .pawsorb-v3-ingr__track { grid-auto-flow: row; gap: 16px; }
+  .pawsorb-v3-ingr__track:focus-visible { outline: 2px solid var(--pawsorb-v3-ingr-acc, #12855A); outline-offset: 4px; }
   .pawsorb-v3-ingr__img { position: relative; width: 100%; border-radius: 16px; overflow: hidden; background: #F1ECE3; }
   .pawsorb-v3-ingr__img img { display: block; width: 100%; height: auto; }
+  .pawsorb-v3-ingr__dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+  .pawsorb-v3-ingr__dot { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: rgba(18, 22, 20, .28); cursor: pointer; transition: width .2s ease, background-color .2s ease; }
+  .pawsorb-v3-ingr__dot[aria-current="true"] { width: 24px; background: var(--pawsorb-v3-ingr-acc, #12855A); }
+  .pawsorb-v3-ingr__dot:focus-visible { outline: 2px solid var(--pawsorb-v3-ingr-ink, #121614); outline-offset: 2px; }
   .pawsorb-v3-ingr__content { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
   .pawsorb-v3-ingr__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .pawsorb-v3-ingr__card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--pawsorb-v3-ingr-line, #D9D3C7); border-radius: 16px; background: var(--pawsorb-v3-ingr-card, #FFFFFF); }
-  .pawsorb-v3-ingr__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 0; }
+  .pawsorb-v3-ingr__card { display: flex; flex-direction: column; gap: 10px; padding: 22px; border: 1px solid var(--pawsorb-v3-ingr-line, #E5E3DE); border-radius: 16px; background: var(--pawsorb-v3-ingr-card, #FFFFFF); }
+  .pawsorb-v3-ingr__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .pawsorb-v3-ingr__top:empty { display: none; }
   .pawsorb-v3-ingr__ic { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--pawsorb-v3-ingr-acct, rgba(18, 133, 90, .1)); color: var(--pawsorb-v3-ingr-acc, #12855A); }
   .pawsorb-v3-ingr__tag { margin-left: auto; padding: 3px 10px; border-radius: 999px; background: var(--pawsorb-v3-ingr-acc, #12855A); color: #fff; font-size: 11px; font-weight: 700; line-height: 1.5; letter-spacing: .03em; text-transform: uppercase; }
-  .pawsorb-v3-ingr__name { margin: 4px 0 0; font-family: var(--font-body--family); font-weight: 400; font-size: 22px; line-height: 1.2; letter-spacing: -.01em; }
+  .pawsorb-v3-ingr__name { margin: 4px 0 0; font-family: var(--font-body--family); font-weight: 700; font-size: 20px; line-height: 1.2; }
   .pawsorb-v3-ingr__fig { padding-left: 10px; border-left: 3px solid var(--pawsorb-v3-ingr-acc, #12855A); font-size: 14.5px; font-weight: 600; line-height: 1.45; }
-  .pawsorb-v3-ingr__txt { font-size: 15.5px; line-height: 1.6; letter-spacing: -.2px; color: var(--pawsorb-v3-ingr-mut, #5B625E); }
+  .pawsorb-v3-ingr__txt { font-size: 15.5px; line-height: 1.55; }
   .pawsorb-v3-ingr__gel { display: flex; align-items: flex-start; gap: 16px; padding: 20px 22px; border: 1.5px solid var(--pawsorb-v3-ingr-acc, #12855A); border-radius: 16px; background: var(--pawsorb-v3-ingr-acct, rgba(18, 133, 90, .1)); }
   .pawsorb-v3-ingr__gelic { flex: 0 0 auto; display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--pawsorb-v3-ingr-acc, #12855A); color: #fff; }
   .pawsorb-v3-ingr__gelbody { min-width: 0; }
-  .pawsorb-v3-ingr__geltitle { margin: 2px 0 6px; font-family: var(--font-body--family); font-weight: 400; font-size: 19px; line-height: 1.25; }
-  .pawsorb-v3-ingr__geltxt { font-size: 15px; line-height: 1.55; }
+  .pawsorb-v3-ingr__geltitle { margin: 2px 0 6px; font-family: var(--font-body--family); font-weight: 700; font-size: 18px; line-height: 1.25; }
+  .pawsorb-v3-ingr__geltxt { font-size: 15px; line-height: 1.5; }
   .pawsorb-v3-ingr__foot { margin-top: 8px; display: flex; justify-content: flex-start; }
   .pawsorb-v3-ingr__btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; max-width: 380px; min-height: 56px; padding: 0 28px; border-radius: 32px; background: var(--pawsorb-v3-ingr-acc, #12855A); color: #fff; font-size: 16px; font-weight: 700; line-height: 1.2; text-decoration: none; box-sizing: border-box; transition: filter .15s ease; }
   .pawsorb-v3-ingr__btn:hover { filter: brightness(1.08); }
   .pawsorb-v3-ingr__btn:focus-visible { outline: 2px solid var(--pawsorb-v3-ingr-ink, #121614); outline-offset: 3px; }
   @media screen and (max-width: 989px) {
-    .pawsorb-v3-ingr--img .pawsorb-v3-ingr__grid { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 28px; }
-    .pawsorb-v3-ingr--img .pawsorb-v3-ingr__cards { grid-template-columns: minmax(0, 1fr); }
+    .pawsorb-v3-ingr--split .pawsorb-v3-ingr__grid { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 28px; }
+    .pawsorb-v3-ingr--split .pawsorb-v3-ingr__cards { grid-template-columns: minmax(0, 1fr); }
   }
   @media screen and (max-width: 749px) {
-    .pawsorb-v3-ingr { padding: var(--pawsorb-v3-ingr-ptm, 44px) 16px var(--pawsorb-v3-ingr-pbm, 44px); letter-spacing: -.3px; }
-    .pawsorb-v3-ingr__intro { margin-bottom: 22px; }
+    .pawsorb-v3-ingr { padding: var(--pawsorb-v3-ingr-ptm, 40px) 16px var(--pawsorb-v3-ingr-pbm, 40px); }
+    .pawsorb-v3-ingr__intro { margin-bottom: 20px; }
     .pawsorb-v3-ingr__eye { font-size: 11px; }
-    .pawsorb-v3-ingr__h { font-size: var(--pawsorb-v3-ingr-hm, 30px); line-height: 1.1; letter-spacing: -.9px; }
-    .pawsorb-v3-ingr__sub { font-size: 14px; line-height: 1.5; }
-    .pawsorb-v3-ingr__grid, .pawsorb-v3-ingr--img .pawsorb-v3-ingr__grid { display: flex; flex-direction: column; gap: 14px; }
-    .pawsorb-v3-ingr__media, .pawsorb-v3-ingr__content { display: contents; }
-    .pawsorb-v3-ingr__img--1 { order: 1; }
-    .pawsorb-v3-ingr__cards { order: 2; }
-    .pawsorb-v3-ingr__gel { order: 3; }
-    .pawsorb-v3-ingr__img--2 { order: 4; }
-    .pawsorb-v3-ingr__foot { order: 5; }
-    .pawsorb-v3-ingr__img { border-radius: 12px; }
-    .pawsorb-v3-ingr__grid, .pawsorb-v3-ingr--img .pawsorb-v3-ingr__grid { align-items: stretch; }
-    .pawsorb-v3-ingr__cards, .pawsorb-v3-ingr--img .pawsorb-v3-ingr__cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .pawsorb-v3-ingr__h { font-size: var(--pawsorb-v3-ingr-hm, 27px); line-height: 1.15; }
+    .pawsorb-v3-ingr__sub { font-size: 15px; line-height: 1.45; }
+    .pawsorb-v3-ingr__grid, .pawsorb-v3-ingr--split .pawsorb-v3-ingr__grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .pawsorb-v3-ingr__track, .pawsorb-v3-ingr--split .pawsorb-v3-ingr__track { grid-auto-flow: column; grid-auto-columns: 100%; gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .pawsorb-v3-ingr__track::-webkit-scrollbar { display: none; }
+    .pawsorb-v3-ingr__img { scroll-snap-align: center; scroll-snap-stop: always; border-radius: 12px; }
+    .pawsorb-v3-ingr__cards, .pawsorb-v3-ingr--split .pawsorb-v3-ingr__cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .pawsorb-v3-ingr__card { gap: 8px; padding: 18px 16px; border-radius: 14px; }
-    .pawsorb-v3-ingr__ic { width: 40px; height: 40px; }
-    .pawsorb-v3-ingr__name { font-size: 19px; }
-    .pawsorb-v3-ingr__fig { font-size: 13.5px; }
-    .pawsorb-v3-ingr__txt { font-size: 14px; line-height: 1.55; }
+    .pawsorb-v3-ingr__name { font-size: 18px; }
+    .pawsorb-v3-ingr__txt { font-size: 14.5px; }
     .pawsorb-v3-ingr__gel { gap: 12px; padding: 16px; border-radius: 14px; }
-    .pawsorb-v3-ingr__gelic { width: 42px; height: 42px; }
-    .pawsorb-v3-ingr__geltitle { font-size: 17px; }
-    .pawsorb-v3-ingr__geltxt { font-size: 14px; }
-    .pawsorb-v3-ingr__foot { margin-top: 8px; }
     .pawsorb-v3-ingr__btn { max-width: none; }
   }
 {% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    if (customElements.get('pawsorb-v4-swipe')) return;
+    class PawsorbV4Swipe extends HTMLElement {
+      connectedCallback() {
+        if (this._ready) return;
+        this._ready = true;
+        this.track = this.querySelector('[data-swipe-track]');
+        this.dotsWrap = this.querySelector('[data-swipe-dots]');
+        if (!this.track || !this.dotsWrap) return;
+        this.slides = [...this.track.querySelectorAll('[data-swipe-slide]')];
+        this.dots = [...this.dotsWrap.querySelectorAll('[data-swipe-dot]')];
+        this.dots.forEach((d, i) => d.addEventListener('click', () => this.go(i)));
+        this.track.addEventListener('scroll', () => this.sync(), { passive: true });
+        this.ro = new ResizeObserver(() => this.layout());
+        this.ro.observe(this.track);
+        this.layout();
+      }
+      disconnectedCallback() {
+        if (this.ro) this.ro.disconnect();
+      }
+      layout() {
+        const scrollable = this.track.scrollWidth > this.track.clientWidth + 2;
+        this.dotsWrap.hidden = !scrollable;
+        this.sync();
+      }
+      index() {
+        const left = this.track.scrollLeft;
+        let best = 0;
+        let dist = Infinity;
+        this.slides.forEach((s, i) => {
+          const d = Math.abs(s.offsetLeft - this.track.offsetLeft - left);
+          if (d < dist) { dist = d; best = i; }
+        });
+        return best;
+      }
+      sync() {
+        const i = this.index();
+        this.dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
+      }
+      go(i) {
+        const s = this.slides[i];
+        if (!s) return;
+        this.track.scrollTo({ left: s.offsetLeft - this.track.offsetLeft, behavior: 'smooth' });
+      }
+    }
+    customElements.define('pawsorb-v4-swipe', PawsorbV4Swipe);
+  })();
+{% endjavascript %}
 
 {% schema %}
 {
@@ -186,10 +257,10 @@
     { "type": "header", "content": "Content" },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What is inside" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Two ingredients. One job." },
-    { "type": "textarea", "id": "sub", "label": "Sub", "default": "Nothing else in the tube." },
-    { "type": "text", "id": "gel_title", "label": "Gel panel title", "default": "Premixed gel" },
-    { "type": "textarea", "id": "gel_text", "label": "Gel panel text", "default": "Ready to go. Your dog licks it off the tip." },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get PawSorb", "info": "Leave blank to hide the button." },
+    { "type": "textarea", "id": "sub", "label": "Sub" },
+    { "type": "text", "id": "gel_title", "label": "Gel panel title", "info": "Blank title, text, button and no ingredient blocks: the section shows the images only (swipe row on mobile)." },
+    { "type": "textarea", "id": "gel_text", "label": "Gel panel text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "info": "Leave blank to hide the button." },
     { "type": "url", "id": "button_link", "label": "Button link", "info": "Blank: scrolls to the bundle picker." },
     { "type": "header", "content": "Images" },
     { "type": "checkbox", "id": "show_images", "label": "Show the images", "default": true },
@@ -205,23 +276,17 @@
     { "type": "color", "id": "text_color", "label": "Text", "default": "#121614" },
     { "type": "color", "id": "muted_color", "label": "Muted text", "default": "#5B625E" },
     { "type": "color", "id": "accent_color", "label": "Accent, pills, gel panel", "default": "#12855A" },
-    { "type": "color", "id": "line_color", "label": "Card borders", "default": "#D9D3C7" },
+    { "type": "color", "id": "line_color", "label": "Card borders", "default": "#E5E3DE" },
     { "type": "header", "content": "Type and spacing" },
-    { "type": "range", "id": "heading_size", "label": "Heading size (desktop)", "min": 20, "max": 56, "step": 1, "unit": "px", "default": 40 },
-    { "type": "range", "id": "heading_size_mobile", "label": "Heading size (mobile)", "min": 18, "max": 44, "step": 1, "unit": "px", "default": 30 },
+    { "type": "range", "id": "heading_size", "label": "Heading size (desktop)", "min": 20, "max": 56, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Heading size (mobile)", "min": 18, "max": 44, "step": 1, "unit": "px", "default": 27 },
     { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 },
-    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 44 },
-    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 44 }
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 }
   ],
   "presets": [
-    {
-      "name": "PawSorb v3 two ingredients",
-      "blocks": [
-        { "type": "ingredient", "settings": { "name": "Activated charcoal", "tag": "Binder", "figure": "6,000 mg per tube.", "text": "Grabs the poison in the stomach.", "icon": "leaf" } },
-        { "type": "ingredient", "settings": { "name": "Kaolin clay", "tag": "Second layer", "figure": "Lab-tested.", "text": "Coats and holds what is left.", "icon": "shield" } }
-      ]
-    }
+    { "name": "PawSorb v3 two ingredients" }
   ]
 }
 {% endschema %}

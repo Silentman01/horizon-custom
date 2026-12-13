@@ -41,6 +41,9 @@
         <tbody>
           {%- for block in section.blocks -%}
             {%- assign bs = block.settings -%}
+            {%- assign n_tubes = bs.tubes | split: ' ' | first | plus: 0 -%}
+            {%- if bs.note_row or n_tubes < 1 -%}{%- continue -%}{%- endif -%}
+            {%- if n_tubes > 10 -%}{%- assign n_tubes = 10 -%}{%- endif -%}
             {%- assign w_kg = bs.weight_kg | default: bs.weight_lb -%}
             <tr class="pawsorb-v3-dose__row{% if bs.highlight %} is-hl{% endif %}" {{ block.shopify_attributes }}>
               <th scope="row" class="pawsorb-v3-dose__cw">
@@ -48,14 +51,34 @@
                 {%- if bs.badge != blank -%}<span class="pawsorb-v3-dose__badge">{{ bs.badge }}</span>{%- endif -%}
               </th>
               {%- if ss.col_ml != blank -%}<td class="pawsorb-v3-dose__cm">{{ bs.ml }}</td>{%- endif -%}
-              <td class="pawsorb-v3-dose__ct">{{ bs.tubes }}</td>
+              <td class="pawsorb-v3-dose__ct">
+                <span class="pawsorb-v3-dose__tubes">
+                  {%- if ss.show_tube_icons -%}
+                    <span class="pawsorb-v3-dose__glyphs" aria-hidden="true">
+                      {%- for i in (1..n_tubes) -%}<svg class="pawsorb-v3-dose__glyph" width="10" height="24" viewBox="0 0 10 24" focusable="false"><rect x="3.5" y="0" width="3" height="3.5" rx="1" fill="currentColor"/><rect x="2" y="3" width="6" height="2.5" rx="1" fill="currentColor"/><rect x="1" y="5" width="8" height="15" rx="2.2" fill="currentColor"/><rect x="2.6" y="8" width="1.6" height="9" rx=".8" fill="#fff" fill-opacity=".55"/><rect x="0" y="20" width="10" height="2" rx="1" fill="currentColor"/><rect x="3.5" y="22" width="3" height="2" rx=".8" fill="currentColor"/></svg>{%- endfor -%}
+                    </span>
+                  {%- endif -%}
+                  <span class="pawsorb-v3-dose__tlab">{{ bs.tubes }}</span>
+                </span>
+              </td>
             </tr>
           {%- endfor -%}
         </tbody>
       </table>
 
+      {%- for block in section.blocks -%}
+        {%- assign bs = block.settings -%}
+        {%- assign n_tubes = bs.tubes | split: ' ' | first | plus: 0 -%}
+        {%- if bs.note_row or n_tubes < 1 -%}
+          <p class="pawsorb-v3-dose__pet" {{ block.shopify_attributes }}>
+            {%- if bs.weight_lb != blank -%}<strong>{{ bs.weight_lb }}</strong>{%- endif -%}
+            {%- if bs.tubes != blank -%}<span class="pawsorb-v3-dose__pettxt">{{ bs.tubes }}</span>{%- endif -%}
+          </p>
+        {%- endif -%}
+      {%- endfor -%}
+
       {%- if ss.note != blank -%}
-        <p class="pawsorb-v3-dose__note"><span class="pawsorb-v3-dose__ic" aria-hidden="true">{% render 'pawsorb-icon', name: 'paw', size: 18 %}</span><span>{{ ss.note | newline_to_br }}</span></p>
+        <p class="pawsorb-v3-dose__note"><span class="pawsorb-v3-dose__ic" aria-hidden="true">{% render 'pawsorb-icon', name: 'check-circle', size: 18 %}</span><span>{{ ss.note | newline_to_br }}</span></p>
       {%- endif -%}
     </div>
 
@@ -83,39 +106,43 @@
 {%- if cta_scroll -%}<script src="{{ 'pawsorb-core.js' | asset_url }}" defer></script>{%- endif -%}
 
 {% stylesheet %}
-  .pawsorb-v3-dose { display: block; padding: var(--pawsorb-v3-dose-pt, 64px) 16px var(--pawsorb-v3-dose-pb, 64px); background: var(--pawsorb-v3-dose-bg, #F8F5EF); color: var(--pawsorb-v3-dose-ink, #121614); font-family: var(--font-body--family); }
+  .pawsorb-v3-dose { display: block; padding: var(--pawsorb-v3-dose-pt, 56px) 16px var(--pawsorb-v3-dose-pb, 56px); background: var(--pawsorb-v3-dose-bg, #FFFFFF); color: var(--pawsorb-v3-dose-ink, #121614); font-family: var(--font-body--family); }
   .pawsorb-v3-dose p { margin: 0; }
   .pawsorb-v3-dose [hidden] { display: none !important; }
-  .pawsorb-v3-dose__intro { max-width: 720px; margin: 0 auto 32px; text-align: center; }
-  .pawsorb-v3-dose__eye { margin-bottom: 12px !important; font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; color: var(--pawsorb-v3-dose-acc, #12855A); }
-  .pawsorb-v3-dose__h { margin: 0; font-family: var(--font-body--family); font-weight: 400; font-size: var(--pawsorb-v3-dose-h, 40px); line-height: 1.15; letter-spacing: -.02em; }
-  .pawsorb-v3-dose__sub { max-width: 560px; margin: 14px auto 0 !important; font-size: 16px; line-height: 1.6; letter-spacing: -.2px; color: var(--pawsorb-v3-dose-mut, #5B625E); }
-  .pawsorb-v3-dose__grid { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
+  .pawsorb-v3-dose__intro { max-width: 720px; margin: 0 auto 24px; text-align: center; }
+  .pawsorb-v3-dose__eye { margin-bottom: 10px !important; font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; color: var(--pawsorb-v3-dose-acc, #12855A); }
+  .pawsorb-v3-dose__h { margin: 0; font-family: var(--font-body--family); font-weight: 700; font-size: var(--pawsorb-v3-dose-h, 36px); line-height: 1.15; letter-spacing: -.02em; }
+  .pawsorb-v3-dose__sub { max-width: 560px; margin: 10px auto 0 !important; font-size: 17px; line-height: 1.5; }
+  .pawsorb-v3-dose__grid { max-width: 600px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
   .pawsorb-v3-dose--img .pawsorb-v3-dose__grid { max-width: 1100px; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px; }
-  .pawsorb-v3-dose__toggle { display: flex; width: max-content; margin: 0 0 14px auto; padding: 3px; border: 1px solid var(--pawsorb-v3-dose-line, #D9D3C7); border-radius: 999px; background: #fff; }
+  .pawsorb-v3-dose__toggle { display: flex; width: max-content; margin: 0 0 12px auto; padding: 3px; border: 1px solid var(--pawsorb-v3-dose-line, #E5E3DE); border-radius: 999px; background: #fff; }
   pawsorb-v3-dose:not(:defined) .pawsorb-v3-dose__toggle { display: none; }
   .pawsorb-v3-dose__unit { min-width: 52px; min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent; color: var(--pawsorb-v3-dose-ink, #121614); font: 600 14px/1 var(--font-body--family); cursor: pointer; }
   .pawsorb-v3-dose__unit[aria-pressed="true"] { background: var(--pawsorb-v3-dose-acc, #12855A); color: #fff; }
   .pawsorb-v3-dose__unit:focus-visible { outline: 2px solid var(--pawsorb-v3-dose-ink, #121614); outline-offset: 2px; }
-  .pawsorb-v3-dose__table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; border: 1px solid var(--pawsorb-v3-dose-line, #D9D3C7); border-radius: 16px; overflow: hidden; background: #fff; }
-  .pawsorb-v3-dose__table th, .pawsorb-v3-dose__table td { padding: 16px 18px; vertical-align: middle; text-align: left; font-weight: 400; overflow-wrap: break-word; }
-  .pawsorb-v3-dose__table thead th { padding-top: 14px; padding-bottom: 14px; background: var(--pawsorb-v3-dose-ink, #121614); color: #fff; font-size: 12px; font-weight: 700; line-height: 1.25; letter-spacing: .06em; text-transform: uppercase; }
-  .pawsorb-v3-dose__table tbody th, .pawsorb-v3-dose__table tbody td { border-top: 1px solid var(--pawsorb-v3-dose-line, #D9D3C7); font-size: 16px; line-height: 1.3; }
-  .pawsorb-v3-dose__table tbody tr:first-child th, .pawsorb-v3-dose__table tbody tr:first-child td { border-top: 0; }
-  .pawsorb-v3-dose__cw { width: 44%; }
-  .pawsorb-v3-dose__cm { width: 30%; }
-  .pawsorb-v3-dose__ct { width: 26%; }
-  .pawsorb-v3-dose__table tbody .pawsorb-v3-dose__cw { font-weight: 600; }
-  .pawsorb-v3-dose__table tbody .pawsorb-v3-dose__ct { font-weight: 700; color: var(--pawsorb-v3-dose-acc, #12855A); }
+  .pawsorb-v3-dose__table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; border: 1px solid var(--pawsorb-v3-dose-line, #E5E3DE); border-radius: 14px; overflow: hidden; background: #fff; }
+  .pawsorb-v3-dose__table th, .pawsorb-v3-dose__table td { padding: 13px 18px; vertical-align: middle; text-align: left; font-weight: 400; overflow-wrap: break-word; }
+  .pawsorb-v3-dose__table thead th { padding-top: 11px; padding-bottom: 11px; background: var(--pawsorb-v3-dose-hl, #E7F5EE); color: var(--pawsorb-v3-dose-ink, #121614); font-size: 12px; font-weight: 700; line-height: 1.25; letter-spacing: .06em; text-transform: uppercase; }
+  .pawsorb-v3-dose__table tbody th, .pawsorb-v3-dose__table tbody td { border-top: 1px solid var(--pawsorb-v3-dose-line, #E5E3DE); font-size: 16px; line-height: 1.3; }
+  .pawsorb-v3-dose__cw { width: 48%; }
+  .pawsorb-v3-dose__cm { width: 24%; }
+  .pawsorb-v3-dose__ct { width: 52%; }
+  .pawsorb-v3-dose__table tbody .pawsorb-v3-dose__cw { font-weight: 700; }
+  .pawsorb-v3-dose__tubes { display: flex; align-items: center; gap: 10px; }
+  .pawsorb-v3-dose__glyphs { display: inline-flex; align-items: center; gap: 3px; color: var(--pawsorb-v3-dose-acc, #12855A); }
+  .pawsorb-v3-dose__glyph { display: block; flex: 0 0 auto; }
+  .pawsorb-v3-dose__tlab { font-weight: 700; white-space: nowrap; color: var(--pawsorb-v3-dose-ink, #121614); }
   .pawsorb-v3-dose__w { display: block; }
-  .pawsorb-v3-dose__row.is-hl th, .pawsorb-v3-dose__row.is-hl td { background: var(--pawsorb-v3-dose-hl, #E3F5EC); }
-  .pawsorb-v3-dose__row.is-hl th { box-shadow: inset 4px 0 0 var(--pawsorb-v3-dose-acc, #12855A); }
-  .pawsorb-v3-dose__badge { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; background: var(--pawsorb-v3-dose-acc, #12855A); color: #fff; font-size: 11px; font-weight: 700; line-height: 1.5; letter-spacing: .02em; white-space: nowrap; }
-  .pawsorb-v3-dose__note { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px !important; padding: 14px 16px; border: 1px dashed var(--pawsorb-v3-dose-acc, #12855A); border-radius: 12px; font-size: 15px; font-weight: 500; line-height: 1.45; }
-  .pawsorb-v3-dose__ic { flex: 0 0 auto; margin-top: 1px; color: var(--pawsorb-v3-dose-acc, #12855A); }
+  .pawsorb-v3-dose__row.is-hl th, .pawsorb-v3-dose__row.is-hl td { background: var(--pawsorb-v3-dose-hl, #E7F5EE); }
+  .pawsorb-v3-dose__badge { display: inline-block; margin-top: 6px; padding: 2px 9px; border-radius: 999px; background: var(--pawsorb-v3-dose-acc, #12855A); color: #fff; font-size: 11px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
+  .pawsorb-v3-dose__pet { margin-top: 12px !important; padding: 10px 14px; border-left: 3px solid var(--pawsorb-v3-dose-acc, #12855A); background: var(--pawsorb-v3-dose-hl, #E7F5EE); border-radius: 0 10px 10px 0; font-size: 15px; line-height: 1.4; }
+  .pawsorb-v3-dose__pet strong { font-weight: 700; }
+  .pawsorb-v3-dose__pet strong + .pawsorb-v3-dose__pettxt::before { content: " "; }
+  .pawsorb-v3-dose__note { display: flex; align-items: center; gap: 10px; margin-top: 12px !important; font-size: 14.5px; font-weight: 500; line-height: 1.45; }
+  .pawsorb-v3-dose__ic { flex: 0 0 auto; color: var(--pawsorb-v3-dose-acc, #12855A); }
   .pawsorb-v3-dose__media { position: relative; border-radius: 16px; overflow: hidden; background: #F1ECE3; }
   .pawsorb-v3-dose__media img { display: block; width: 100%; height: auto; }
-  .pawsorb-v3-dose__foot { max-width: 640px; margin: 32px auto 0; display: flex; justify-content: center; }
+  .pawsorb-v3-dose__foot { max-width: 600px; margin: 28px auto 0; display: flex; justify-content: center; }
   .pawsorb-v3-dose__btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; max-width: 380px; min-height: 56px; padding: 0 28px; border-radius: 32px; background: var(--pawsorb-v3-dose-acc, #12855A); color: #fff; font-size: 16px; font-weight: 700; line-height: 1.2; text-decoration: none; box-sizing: border-box; transition: filter .15s ease; }
   .pawsorb-v3-dose__btn:hover { filter: brightness(1.08); }
   .pawsorb-v3-dose__btn:focus-visible { outline: 2px solid var(--pawsorb-v3-dose-ink, #121614); outline-offset: 3px; }
@@ -123,26 +150,27 @@
     .pawsorb-v3-dose--img .pawsorb-v3-dose__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: 28px; }
   }
   @media screen and (max-width: 749px) {
-    .pawsorb-v3-dose { padding: var(--pawsorb-v3-dose-ptm, 44px) 16px var(--pawsorb-v3-dose-pbm, 44px); letter-spacing: -.3px; }
-    .pawsorb-v3-dose__intro { margin-bottom: 22px; }
+    .pawsorb-v3-dose { padding: var(--pawsorb-v3-dose-ptm, 40px) 16px var(--pawsorb-v3-dose-pbm, 40px); }
+    .pawsorb-v3-dose__intro { margin-bottom: 18px; }
     .pawsorb-v3-dose__eye { font-size: 11px; }
-    .pawsorb-v3-dose__h { font-size: var(--pawsorb-v3-dose-hm, 30px); line-height: 1.1; letter-spacing: -.9px; }
-    .pawsorb-v3-dose__sub { font-size: 14px; line-height: 1.5; }
-    .pawsorb-v3-dose__grid, .pawsorb-v3-dose--img .pawsorb-v3-dose__grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-    .pawsorb-v3-dose__toggle { margin: 0 auto 12px; }
+    .pawsorb-v3-dose__h { font-size: var(--pawsorb-v3-dose-hm, 27px); }
+    .pawsorb-v3-dose__sub { font-size: 15px; line-height: 1.45; }
+    .pawsorb-v3-dose__grid, .pawsorb-v3-dose--img .pawsorb-v3-dose__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .pawsorb-v3-dose__toggle { margin: 0 auto 10px; }
     .pawsorb-v3-dose__unit { min-width: 56px; min-height: 40px; }
     .pawsorb-v3-dose__table { border-radius: 12px; }
-    .pawsorb-v3-dose__table th, .pawsorb-v3-dose__table td { padding: 12px 8px; }
-    .pawsorb-v3-dose__table thead th { padding-top: 11px; padding-bottom: 11px; font-size: 10.5px; letter-spacing: .03em; }
-    .pawsorb-v3-dose__table tbody th, .pawsorb-v3-dose__table tbody td { font-size: 13.5px; }
-    .pawsorb-v3-dose__table th:first-child, .pawsorb-v3-dose__table td:first-child { padding-left: 12px; }
+    .pawsorb-v3-dose__table th, .pawsorb-v3-dose__table td { padding: 11px 12px; }
+    .pawsorb-v3-dose__table thead th { padding-top: 10px; padding-bottom: 10px; font-size: 11px; letter-spacing: .04em; }
+    .pawsorb-v3-dose__table tbody th, .pawsorb-v3-dose__table tbody td { font-size: 14.5px; }
     .pawsorb-v3-dose__cw { width: 42%; }
-    .pawsorb-v3-dose__cm { width: 31%; }
-    .pawsorb-v3-dose__ct { width: 27%; }
+    .pawsorb-v3-dose__ct { width: 58%; }
+    .pawsorb-v3-dose__tubes { gap: 8px; }
+    .pawsorb-v3-dose__glyph { width: 9px; height: 22px; }
     .pawsorb-v3-dose__badge { margin-top: 4px; padding: 1px 7px; font-size: 10px; }
-    .pawsorb-v3-dose__note { padding: 12px 14px; font-size: 13.5px; }
+    .pawsorb-v3-dose__pet { font-size: 14px; padding: 9px 12px; }
+    .pawsorb-v3-dose__note { font-size: 13.5px; }
     .pawsorb-v3-dose__media { border-radius: 12px; }
-    .pawsorb-v3-dose__foot { margin-top: 24px; }
+    .pawsorb-v3-dose__foot { margin-top: 22px; }
     .pawsorb-v3-dose__btn { max-width: none; }
   }
 {% endstylesheet %}
@@ -187,7 +215,8 @@
         { "type": "text", "id": "ml", "label": "Dose (mL)", "default": "up to 30 mL" },
         { "type": "text", "id": "tubes", "label": "Tubes", "default": "1 tube" },
         { "type": "checkbox", "id": "highlight", "label": "Highlight this row", "default": false },
-        { "type": "text", "id": "badge", "label": "Badge (optional)", "info": "Small pill under the weight, such as Most dogs." }
+        { "type": "text", "id": "badge", "label": "Badge (optional)", "info": "Small pill under the weight, such as Most dogs." },
+        { "type": "checkbox", "id": "note_row", "label": "Show as a note under the table", "default": false, "info": "Rows whose tubes text does not start with a number (such as One dose per pet.) are shown as a note too." }
       ]
     }
   ],
@@ -197,33 +226,34 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "1 mL per pound. Twist to their weight." },
     { "type": "textarea", "id": "sub", "label": "Sub", "default": "Find your dog's weight, twist the dial, give the dose." },
     { "type": "text", "id": "col_weight", "label": "Weight column", "default": "Dog's weight" },
-    { "type": "text", "id": "col_ml", "label": "Dose column", "default": "Dose" },
+    { "type": "text", "id": "col_ml", "label": "Dose column", "info": "Blank hides the column." },
     { "type": "text", "id": "col_tubes", "label": "Tubes column", "default": "Tubes" },
     { "type": "text", "id": "unit_lb", "label": "Pounds button", "default": "lb" },
-    { "type": "text", "id": "unit_kg", "label": "Kilograms button", "default": "kg" },
+    { "type": "text", "id": "unit_kg", "label": "Kilograms button", "info": "Blank hides the lb / kg toggle." },
     { "type": "text", "id": "toggle_label", "label": "Unit toggle (screen readers)", "default": "Weight unit" },
-    { "type": "textarea", "id": "note", "label": "Note", "default": "More than one pet? Keep one tube per pet." },
-    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get PawSorb", "info": "Leave blank to hide the button." },
+    { "type": "checkbox", "id": "show_tube_icons", "label": "Show tube icons", "default": true, "info": "One small tube per tube in the row (from the number at the start of the tubes text, up to 10)." },
+    { "type": "textarea", "id": "note", "label": "Note" },
+    { "type": "text", "id": "button_label", "label": "Button label", "info": "Leave blank to hide the button." },
     { "type": "url", "id": "button_link", "label": "Button link", "info": "Blank: scrolls to the bundle picker." },
     { "type": "header", "content": "Image" },
-    { "type": "checkbox", "id": "show_image", "label": "Show the image", "default": true },
+    { "type": "checkbox", "id": "show_image", "label": "Show the image", "default": false, "info": "Leave off when the image repeats the table." },
     { "type": "image_picker", "id": "image", "label": "Image" },
-    { "type": "text", "id": "image_asset", "label": "Image theme file", "default": "pawsorb-v3-gallery-09.jpg", "info": "File in assets/, used when no image is picked." },
+    { "type": "text", "id": "image_asset", "label": "Image theme file", "info": "File in assets/, used when no image is picked." },
     { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "PawSorb tube dial set to a dog's weight" },
     { "type": "header", "content": "Colours" },
-    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F8F5EF" },
-    { "type": "color", "id": "text_color", "label": "Text and table header", "default": "#121614" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#FFFFFF" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#121614" },
     { "type": "color", "id": "muted_color", "label": "Muted text", "default": "#5B625E" },
     { "type": "color", "id": "accent_color", "label": "Accent, toggle, button", "default": "#12855A" },
-    { "type": "color", "id": "line_color", "label": "Table lines", "default": "#D9D3C7" },
-    { "type": "color", "id": "row_highlight", "label": "Highlighted row", "default": "#E3F5EC" },
+    { "type": "color", "id": "line_color", "label": "Table lines", "default": "#E5E3DE" },
+    { "type": "color", "id": "row_highlight", "label": "Table header, note, highlighted row", "default": "#E7F5EE" },
     { "type": "header", "content": "Type and spacing" },
-    { "type": "range", "id": "heading_size", "label": "Heading size (desktop)", "min": 20, "max": 56, "step": 1, "unit": "px", "default": 40 },
-    { "type": "range", "id": "heading_size_mobile", "label": "Heading size (mobile)", "min": 18, "max": 44, "step": 1, "unit": "px", "default": 30 },
+    { "type": "range", "id": "heading_size", "label": "Heading size (desktop)", "min": 20, "max": 56, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Heading size (mobile)", "min": 18, "max": 44, "step": 1, "unit": "px", "default": 27 },
     { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 },
-    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 44 },
-    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 44 }
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 }
   ],
   "presets": [
     {
