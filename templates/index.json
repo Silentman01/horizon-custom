@@ -29,8 +29,8 @@
         "tier_1": {
           "type": "tier",
           "settings": {
-            "title": "1 Tube",
-            "label": "Dogs < 30lbs",
+            "title": "Buy 1",
+            "label": "Dogs under 30 lbs",
             "shipping": "+$4.99 shipping",
             "free": false,
             "badge": "",
@@ -42,52 +42,52 @@
         "tier_2": {
           "type": "tier",
           "settings": {
-            "title": "Buy 1, Get 1 FREE",
-            "label": "Dogs 31–60lbs",
+            "title": "Buy 2",
+            "label": "Dogs 31–60 lbs",
             "shipping": "+$4.99 shipping",
             "free": false,
             "badge": "",
-            "price": "$59.98",
-            "each": "$29.99 each",
+            "price": "$59.99",
+            "each": "$30.00 each",
             "highlight": false
           }
         },
         "tier_3": {
           "type": "tier",
           "settings": {
-            "title": "Buy 2, Get 1 FREE",
-            "label": "Dogs 61–90lbs",
+            "title": "Buy 3",
+            "label": "Dogs 61–90 lbs",
             "shipping": "FREE shipping",
             "free": true,
             "badge": "MOST POPULAR",
-            "price": "$74.97",
-            "each": "$24.99 each",
+            "price": "$74.99",
+            "each": "$25.00 each",
             "highlight": true
           }
         },
         "tier_4": {
           "type": "tier",
           "settings": {
-            "title": "Buy 3, Get 2 FREE",
-            "label": "Dogs 91–150lbs",
+            "title": "Buy 5",
+            "label": "Dogs 91–150 lbs",
             "shipping": "FREE shipping",
             "free": true,
             "badge": "",
-            "price": "$99.95",
-            "each": "$19.99 each",
+            "price": "$99.99",
+            "each": "$20.00 each",
             "highlight": false
           }
         },
         "tier_5": {
           "type": "tier",
           "settings": {
-            "title": "Buy 5, Get 5 FREE",
-            "label": "Multiple Dogs",
+            "title": "Buy 10",
+            "label": "Multiple dogs",
             "shipping": "FREE shipping",
             "free": true,
             "badge": "BEST VALUE",
-            "price": "$149.90",
-            "each": "$14.99 each",
+            "price": "$149.99",
+            "each": "$15.00 each",
             "highlight": false
           }
         }
@@ -101,7 +101,7 @@
       ],
       "settings": {
         "heading": "Holiday Sale: Up to 75% Off",
-        "body": "Most homes keep three: one for the kitchen, one for the car, one for the sitter. 3 tubes cover one dog up to 90 lbs, with FREE shipping.",
+        "body": "Most homes keep three: one for the kitchen, one for the car, one for the sitter. Buy 3 covers one dog up to 90 lbs, with FREE shipping.",
         "badge": "MOST POPULAR",
         "button_label": "Pick my tubes",
         "product_handle": "pawsorb",
