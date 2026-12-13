@@ -94,8 +94,8 @@
       {%- if fs.result_eyebrow != blank -%}<p class="pawsorb-v3-bf__eyebrow">{% render 'pawsorb-icon', name: 'check-circle', size: 16 %}<span>{{ fs.result_eyebrow }}</span></p>{%- endif -%}
       <p class="pawsorb-v3-bf__headline" data-bf-headline></p>
       <div class="pawsorb-v3-bf__tier">
-        <span class="pawsorb-v3-bf__tubes" aria-hidden="true"><span data-bf-qty></span>{% render 'pawsorb-icon', name: 'tube', size: 18 %}</span>
-        <span class="pawsorb-v3-bf__tiertxt"><strong data-bf-tier></strong><span data-bf-weight></span></span>
+        <span class="pawsorb-v3-bf__tubes"><span class="pawsorb-v3-bf__tubes-ic" aria-hidden="true">{% render 'pawsorb-icon', name: 'tube', size: 16 %}</span><span data-bf-qty></span></span>
+        <span class="pawsorb-v3-bf__tiertxt"><strong data-bf-tier></strong><span data-bf-mix></span></span>
         <span class="pawsorb-v3-bf__price"><strong data-bf-price></strong><s data-bf-compare></s></span>
       </div>
       <ul class="pawsorb-v3-bf__reasons" data-bf-reasons></ul>
@@ -130,7 +130,10 @@
         "reason_2": {{ fs.reason_2 | json }},
         "reason_ship": {{ fs.reason_ship | json }},
         "reason_ship_below": {{ fs.reason_ship_below | json }},
-        "save": {{ fs.save_line | json }}
+        "save": {{ fs.save_line | json }},
+        "mix_item": {{ fs.mix_item | json }},
+        "mix_cat": {{ fs.mix_cat | json }},
+        "mix_join": {{ fs.mix_join | json }}
       }
     }
   </script>
@@ -152,9 +155,13 @@
   .pawsorb-v3-bf__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .7) 50%, transparent 70%); transform: translateX(-100%); animation: pawsorb-v3-bf-shine 1.1s .25s ease-out both; pointer-events: none; }
   .pawsorb-v3-bf__eyebrow { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #12855A; }
   .pawsorb-v3-bf__headline { margin: 0 0 12px; font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
-  .pawsorb-v3-bf__tier { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border: 2px solid #121614; border-radius: 10px; background: #fff; }
-  .pawsorb-v3-bf__tubes { display: inline-flex; align-items: center; gap: 2px; min-width: 52px; height: 40px; padding: 0 8px; border-radius: 8px; background: #12855A; color: #fff; font-size: 18px; font-weight: 700; }
-  .pawsorb-v3-bf__tiertxt { display: flex; flex-direction: column; min-width: 0; }
+  .pawsorb-v3-bf__tier { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "badge price" "txt price"; row-gap: 6px; align-items: center; gap: 12px; padding: 10px 12px; border: 2px solid #121614; border-radius: 10px; background: #fff; }
+  .pawsorb-v3-bf__tubes { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 10px 0 7px; border-radius: 999px; background: #12855A; color: #fff; font-size: 14px; font-weight: 700; line-height: 1; white-space: nowrap; }
+  .pawsorb-v3-bf__tubes-ic { display: grid; place-items: center; }
+  .pawsorb-v3-bf__tubes-ic .pawsorb-icon { stroke-width: 2; }
+  .pawsorb-v3-bf__tubes { grid-area: badge; justify-self: start; }
+  .pawsorb-v3-bf__price { grid-area: price; align-self: center; }
+  .pawsorb-v3-bf__tiertxt { grid-area: txt; display: flex; flex-direction: column; min-width: 0; }
   .pawsorb-v3-bf__tiertxt strong { font-size: 15px; font-weight: 600; line-height: 1.3; }
   .pawsorb-v3-bf__tiertxt span { font-size: 12.5px; color: #5B625E; }
   .pawsorb-v3-bf__price { display: flex; flex-direction: column; align-items: flex-end; }
@@ -234,6 +241,7 @@
   .pawsorb-v3-bf .is-done .pawsorb-v3-bf__lbl { min-height: 34px; padding: 6px 14px; }
   .pawsorb-v3-bf .is-done .pawsorb-v3-bf__lbl strong { font-size: 13px; white-space: nowrap; }
   .pawsorb-v3-bf .is-done.pawsorb-v3-bf__dog { margin-bottom: 8px; }
+  .pawsorb-v3-bf__mixpart { white-space: nowrap; }
 {% endstylesheet %}
 
 {% javascript %}
@@ -306,6 +314,19 @@
           if (r.bottom > window.innerHeight - 40 || r.top < 0) el.scrollIntoView({ behavior: this.reduce() ? 'auto' : 'smooth', block: 'center' });
         });
       }
+      mix() {
+        const t = this.cfg.t || {}, st = this.state, counts = new Map();
+        for (let d = 1; d <= st.dogs; d++) {
+          const i = this.q('input[name="' + this.id + '-size-' + d + '"]:checked');
+          if (!i) continue;
+          const lbl = i.closest('label').querySelector('.pawsorb-v3-bf__lbl strong');
+          const k = lbl ? lbl.textContent.trim() : '';
+          counts.set(k, (counts.get(k) || 0) + 1);
+        }
+        const parts = [...counts].map(([size, n]) => this.fill(t.mix_item, { n, size }));
+        if (st.cat && t.mix_cat) parts.push(t.mix_cat);
+        return parts;
+      }
       sizesDone() {
         const s = this.state.sizes.slice(0, this.state.dogs);
         return s.length === this.state.dogs && s.every((x) => x);
@@ -346,9 +367,14 @@
         const map = { tier: pick.title, qty: pick.qty, need, pets, tubes: pick.qty === 1 ? t.tube_one : t.tube_many, weight: pick.weight, price: pick.price, compare: pick.compare, save: this.money(save), pct: c > p ? Math.round((save / c) * 100) : 0, each: this.money(Math.floor(p / pick.qty)), left: Math.max(0, free - pick.qty) };
         this.q('[data-bf-headline]').textContent = fallback ? '' : this.fill(t.headline, map);
         this.q('[data-bf-headline]').hidden = fallback;
-        this.q('[data-bf-qty]').textContent = pick.qty;
+        this.q('[data-bf-qty]').textContent = pick.qty + ' ' + (pick.qty === 1 ? t.tube_one : t.tube_many);
         this.q('[data-bf-tier]').textContent = pick.title;
-        this.q('[data-bf-weight]').textContent = pick.weight || '';
+        const mixEl = this.q('[data-bf-mix]'), sep = ' ' + (String(t.mix_join || '').trim() || '·') + ' ';
+        mixEl.textContent = '';
+        this.mix().forEach((part, n) => {
+          if (n) mixEl.appendChild(document.createTextNode(sep));
+          const sp = document.createElement('span'); sp.className = 'pawsorb-v3-bf__mixpart'; sp.textContent = part; mixEl.appendChild(sp);
+        });
         this.q('[data-bf-price]').textContent = pick.price;
         this.q('[data-bf-compare]').textContent = c > p ? pick.compare : '';
         const reasons = fallback ? [] : [t.reason_1, t.reason_2];

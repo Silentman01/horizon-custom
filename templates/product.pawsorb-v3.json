@@ -105,6 +105,9 @@
             "pets_cat": "+ Cat",
             "tube_one": "Tube",
             "tube_many": "Tubes",
+            "mix_item": "[n] × [size]",
+            "mix_cat": "1 cat",
+            "mix_join": "·",
             "reason_1": "One dose per pet, matched to weight. 1 mL per lb.",
             "reason_2": "",
             "save_line": "You save [save].",
@@ -251,6 +254,24 @@
             "question": "How long does it keep?",
             "answer": "<p>2-year shelf life. The tube re-caps after a dose and stays shelf-stable in the drawer, the car or the leash bag. Buy it now and it is ready when you need it, even two years from now.</p>"
           }
+        },
+        "comment": {
+          "type": "comment",
+          "settings": {
+            "avatar_asset": "pawsorb-v2-avatar.jpg",
+            "name": "Tasha Greene",
+            "text": "<p>Sunday night, I turned around to grab the pizza from the oven and the grape bowl on the coffee table was empty. Two dogs, no idea which one ate them. Pearl is 25 pounds, so one tube dialed to 25. Rocky is 70, so three tubes. Gave both right there on the rug, then called the vet. Both fine by bedtime. Learn from me: it's 1 mL per pound and a tube holds 30, so count tubes for every dog in the house, not just one.</p>",
+            "reactions": "214",
+            "heart_color": "#e5484d",
+            "meta": "Like · Reply · 6d"
+          }
+        },
+        "notice": {
+          "type": "notice",
+          "settings": {
+            "title": "Genuine PawSorb ships only from this site, never from marketplaces",
+            "body": "Look-alike tubes turn up on marketplace listings. Ordering here means a fresh, sealed tube with the full 2-year life and our 90-day guarantee."
+          }
         }
       },
       "block_order": [
@@ -273,7 +294,9 @@
         "faq_3",
         "faq_4",
         "faq_5",
-        "faq_6"
+        "faq_6",
+        "comment",
+        "notice"
       ],
       "settings": {
         "title_override": "Your Dog Grabbed Something Off the Counter. The First Step Is in the Drawer.",
@@ -310,10 +333,13 @@
         "tier_border": "#b5b3ad",
         "title_size": 36,
         "title_size_mobile": 29,
-        "heading_weight": "400",
+        "heading_weight": "700",
         "padding_top": 24,
         "padding_bottom": 56,
         "padding_bottom_mobile": 32,
+        "notice_position": "below_review",
+        "font_enabled": true,
+        "page_font": "poppins_n4",
         "chrome_enabled": true,
         "hide_header_sale_bar": true,
         "footer_bg": "#12855a",
@@ -661,7 +687,7 @@
         "accent_color": "#12855a",
         "heading_size": 36,
         "heading_size_mobile": 30,
-        "heading_weight": "400",
+        "heading_weight": "700",
         "padding_top": 56,
         "padding_bottom": 56,
         "padding_top_mobile": 48,
@@ -1112,7 +1138,7 @@
         "answer_bg": "#f8f5ef",
         "heading_size": 38,
         "heading_size_mobile": 32,
-        "heading_weight": "400",
+        "heading_weight": "700",
         "padding_top": 60,
         "padding_bottom": 60,
         "padding_top_mobile": 48,

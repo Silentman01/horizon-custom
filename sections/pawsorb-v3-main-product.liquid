@@ -39,6 +39,27 @@
   assign finder = section.blocks | where: 'type', 'bundle_finder' | first
 -%}
 <script src="{{ 'pawsorb-core.js' | asset_url }}" defer></script>
+{%- comment -%} Fixes for reused v2 sections on this template only. {%- endcomment -%}
+<style>
+  #MainContent .pawsorb-v2-gt__checks { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  #MainContent .pawsorb-v2-gt__checks li { justify-content: center; padding: 0; text-align: left; }
+</style>
+{%- if ss.font_enabled and ss.page_font != blank -%}
+  {%- liquid
+    assign f_bold = ss.page_font | font_modify: 'weight', '700'
+    assign f_med = ss.page_font | font_modify: 'weight', '500'
+  -%}
+  {%- comment -%} Page font for this template only: the main content's font variables, so header, footer, cart drawer and other templates keep the theme fonts. {%- endcomment -%}
+  <style>
+    {{ ss.page_font | font_face: font_display: 'swap' }}
+    {%- if f_bold -%}{{ f_bold | font_face: font_display: 'swap' }}{%- endif -%}
+    {%- if f_med -%}{{ f_med | font_face: font_display: 'swap' }}{%- endif -%}
+    #MainContent { --font-body--family: {{ ss.page_font.family }}, {{ ss.page_font.fallback_families }}; --font-heading--family: {{ ss.page_font.family }}, {{ ss.page_font.fallback_families }}; --font-body--weight: 400; font-family: var(--font-body--family); }
+    #MainContent h1, #MainContent h2, #MainContent h3,
+    #MainContent .pawsorb-v3-bf__title, #MainContent .pawsorb-v3-bf__headline, #MainContent .pawsorb-v3-clock__title,
+    #MainContent .pawsorb-v3-rev__name strong, #MainContent .pawsorb-v2-an__title { font-weight: 700 !important; }
+  </style>
+{%- endif -%}
 {%- if ss.chrome_enabled -%}
   {%- comment -%} Page chrome for this template only (header line, footer colour, cart drawer canvas). Never affects other templates. {%- endcomment -%}
   <style>
@@ -173,7 +194,7 @@
         <button type="button" class="pawsorb-v3-pdp__calcbtn" data-v2-calc-open {{ calc.shopify_attributes }}>{% render 'pawsorb-icon', name: 'paw', size: 18 %}<span>{{ calc.settings.button_label }}</span></button>
       {%- endif -%}
 
-      {%- if notice -%}
+      {%- if notice and ss.notice_position == 'above_bundles' -%}
         <div class="pawsorb-v3-pdp__notice" {{ notice.shopify_attributes }}>
           <svg class="pawsorb-v3-pdp__notice-ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 10.5v7M12 6.6v.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
           <div>
@@ -247,6 +268,16 @@
         </div>
       {%- endif -%}
 
+      {%- if notice and ss.notice_position != 'above_bundles' -%}
+        <div class="pawsorb-v3-pdp__notice" {{ notice.shopify_attributes }}>
+          <svg class="pawsorb-v3-pdp__notice-ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M12 10.5v7M12 6.6v.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <div>
+            {%- if notice.settings.title != blank -%}<p class="pawsorb-v3-pdp__notice-t">{{ notice.settings.title }}</p>{%- endif -%}
+            {%- if notice.settings.body != blank -%}<p class="pawsorb-v3-pdp__notice-b">{{ notice.settings.body }}</p>{%- endif -%}
+          </div>
+        </div>
+      {%- endif -%}
+
       {%- if faqs.size > 0 -%}
         <div class="pawsorb-v3-pdp__faq">
           {%- for f in faqs -%}
@@ -303,7 +334,7 @@
   .pawsorb-v3-pdp__desc { font-size: 15px; line-height: 1.55; letter-spacing: -.2px; color: #2E3431; }
   .pawsorb-v3-pdp__desc p { margin: 0; }
   .pawsorb-v3-pdp__desc p + p { margin-top: 8px; }
-  .pawsorb-v3-pdp__benefits { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, max-content); gap: 14px 28px; }
+  .pawsorb-v3-pdp__benefits { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
   .pawsorb-v3-pdp__benefits li { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; line-height: 1.25; }
   .pawsorb-v3-pdp__bic { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--pawsorb-v2-pdp-acc, #12855A) 12%, transparent); }
   .pawsorb-v3-pdp__bic > span { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--pawsorb-v2-pdp-acc, #12855A); color: #fff; }
@@ -758,16 +789,16 @@
         { "type": "text", "id": "q_size_many", "label": "Question (2-3 dogs)", "default": "How big is each?" },
         { "type": "text", "id": "size_row_label", "label": "Row label per dog (2-3 dogs)", "default": "Dog [n]", "info": "[n] = the dog's number" },
         { "type": "text", "id": "size_1_label", "label": "Size 1", "default": "Under 30 lbs" },
-        { "type": "text", "id": "size_1_note", "label": "Size 1 note", "default": "" },
+        { "type": "text", "id": "size_1_note", "label": "Size 1 note" },
         { "type": "range", "id": "size_1_tubes", "label": "Size 1 tubes", "min": 1, "max": 10, "step": 1, "default": 1 },
         { "type": "text", "id": "size_2_label", "label": "Size 2", "default": "31-60 lbs" },
-        { "type": "text", "id": "size_2_note", "label": "Size 2 note", "default": "" },
+        { "type": "text", "id": "size_2_note", "label": "Size 2 note" },
         { "type": "range", "id": "size_2_tubes", "label": "Size 2 tubes", "min": 1, "max": 10, "step": 1, "default": 2 },
         { "type": "text", "id": "size_3_label", "label": "Size 3", "default": "61-90 lbs" },
-        { "type": "text", "id": "size_3_note", "label": "Size 3 note", "default": "" },
+        { "type": "text", "id": "size_3_note", "label": "Size 3 note" },
         { "type": "range", "id": "size_3_tubes", "label": "Size 3 tubes", "min": 1, "max": 10, "step": 1, "default": 3 },
         { "type": "text", "id": "size_4_label", "label": "Size 4 (blank hides)", "default": "91-150 lbs" },
-        { "type": "text", "id": "size_4_note", "label": "Size 4 note", "default": "" },
+        { "type": "text", "id": "size_4_note", "label": "Size 4 note" },
         { "type": "range", "id": "size_4_tubes", "label": "Size 4 tubes", "min": 1, "max": 10, "step": 1, "default": 5 },
         { "type": "text", "id": "size_more_label", "label": "Chip: bigger dog (fallback, blank hides)", "default": "Over 150 lbs" },
         { "type": "header", "content": "Question 3: cat" },
@@ -792,22 +823,25 @@
         { "type": "image_picker", "id": "img_cat_yes", "label": "Cat: yes image", "info": "Fallback: pawsorb-v3-finder-cat-yes.jpg" },
         { "type": "image_picker", "id": "img_cat_no", "label": "Cat: no image", "info": "Fallback: pawsorb-v3-finder-cat-no.jpg" },
         { "type": "header", "content": "Result card" },
-        { "type": "text", "id": "result_eyebrow", "label": "Eyebrow (optional)", "default": "" },
+        { "type": "text", "id": "result_eyebrow", "label": "Eyebrow (optional)" },
         { "type": "text", "id": "headline", "label": "Headline", "default": "Your [pets]. [qty] [tubes]. Covered." },
         { "type": "text", "id": "pets_dog_one", "label": "Pets: one dog", "default": "Dog" },
         { "type": "text", "id": "pets_dog_many", "label": "Pets: several dogs", "default": "[n] Dogs", "info": "[n] = number of dogs" },
         { "type": "text", "id": "pets_cat", "label": "Pets: cat added", "default": "+ Cat", "info": "Appended after the dogs with a space." },
+        { "type": "text", "id": "mix_item", "label": "Pet line under the bundle: per size", "default": "[n] × [size]", "info": "[n] = dogs of that size, [size] = the size chip label" },
+        { "type": "text", "id": "mix_cat", "label": "Pet line: cat", "default": "1 cat" },
+        { "type": "text", "id": "mix_join", "label": "Pet line separator", "default": "·", "info": "Spaces are added around it." },
         { "type": "text", "id": "tube_one", "label": "Tube (singular)", "default": "Tube" },
         { "type": "text", "id": "tube_many", "label": "Tubes (plural)", "default": "Tubes" },
         { "type": "text", "id": "reason_1", "label": "Reason 1", "default": "One dose per pet." },
-        { "type": "text", "id": "reason_2", "label": "Reason 2 (optional)", "default": "" },
+        { "type": "text", "id": "reason_2", "label": "Reason 2 (optional)" },
         { "type": "text", "id": "save_line", "label": "Savings line", "default": "You save [save]." },
         { "type": "text", "id": "reason_ship", "label": "Reason: free shipping reached", "default": "Ships free." },
-        { "type": "text", "id": "reason_ship_below", "label": "Reason: below free shipping (optional)", "default": "", "info": "[left] = tubes missing" },
+        { "type": "text", "id": "reason_ship_below", "label": "Reason: below free shipping (optional)", "info": "[left] = tubes missing" },
         { "type": "range", "id": "free_ship_qty", "label": "Free shipping from (tubes)", "min": 0, "max": 10, "step": 1, "default": 3, "info": "Must match the cart drawer. 0 hides the shipping line." },
         { "type": "textarea", "id": "tip_next", "label": "Tip when a bigger tier exists", "default": "Pick one tier up for a backup." },
         { "type": "textarea", "id": "fallback_text", "label": "Fallback line", "default": "More pets? Take the biggest bundle." },
-        { "type": "text", "id": "cta_label", "label": "Add-to-cart button (blank hides)", "default": "" },
+        { "type": "text", "id": "cta_label", "label": "Add-to-cart button (blank hides)" },
         { "type": "text", "id": "reset_label", "label": "Change answers link", "default": "Change answers" }
       ]
     },
@@ -831,6 +865,7 @@
     { "type": "text", "id": "title_override", "label": "Title (blank = product title)" },
     { "type": "text", "id": "rating_text", "label": "Rating line", "default": "115,000+ homes ready" },
     { "type": "richtext", "id": "paragraph", "label": "Paragraph", "default": "<p>Chocolate off the counter. A toad at the water bowl at 11 p.m. Most homes have nothing on hand. PawSorb is the first move from your kitchen drawer.</p>" },
+    { "type": "select", "id": "notice_position", "label": "Authenticity notice position", "default": "below_review", "options": [ { "value": "below_review", "label": "Under the in-box review" }, { "value": "above_bundles", "label": "Above the bundles" } ] },
     { "type": "header", "content": "Offer" },
     { "type": "text", "id": "bundle_heading", "label": "Heading above the bundles", "default": "Choose your bundle" },
     { "type": "checkbox", "id": "cd_enabled", "label": "Sale divider with timer", "default": true },
@@ -872,6 +907,9 @@
     { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
     { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 56 },
     { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 40 },
+    { "type": "header", "content": "Page font on this template" },
+    { "type": "checkbox", "id": "font_enabled", "label": "Use this font for the page content", "default": true, "info": "Applies to every section of this template's main content (not the header, footer or cart drawer). Titles bold, body regular." },
+    { "type": "font_picker", "id": "page_font", "label": "Font", "default": "poppins_n4" },
     { "type": "header", "content": "Page chrome on this template" },
     { "type": "checkbox", "id": "chrome_enabled", "label": "Restyle header line, footer and cart drawer", "default": true, "info": "Applies only on pages using this template." },
     { "type": "checkbox", "id": "hide_header_sale_bar", "label": "Hide the header-group sale bar", "default": true, "info": "Use when this template has its own sale bar section. Applies only on pages using this template." },
