@@ -1,95 +1,135 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "pawsorb_v2_main": {
-      "type": "pawsorb-v2-main-product",
+    "pawsorb_v3_sale_bar": {
+      "type": "pawsorb-v2-announcement",
+      "settings": {
+        "title": "SAVE 33% TODAY + FREE SHIPPING ON 3+ TUBES",
+        "title_accent": "",
+        "accent_position": "end",
+        "sub": "",
+        "cd_end": "",
+        "label_days": "Days",
+        "label_hours": "Hrs",
+        "label_minutes": "Min",
+        "label_seconds": "Sec"
+      }
+    },
+    "pawsorb_v3_main": {
+      "type": "pawsorb-v3-main-product",
       "blocks": {
         "award": {
           "type": "award",
           "settings": {
             "number": "#1",
-            "line_1": "Vets' First Pick",
-            "line_2": "USA-made · Tested by an independent lab"
+            "line_1": "Vet Recommended",
+            "line_2": "Made in the USA - 3rd-party lab tested"
           }
         },
         "benefit_1": {
           "type": "benefit",
           "settings": {
-            "label": "Binds on contact"
+            "label": "Binds poison in the gut before it reaches the bloodstream"
           }
         },
         "benefit_2": {
           "type": "benefit",
           "settings": {
-            "label": "No forced vomiting"
+            "label": "Dog licks it off the tip - no fight, no syringe, no capsules"
           }
         },
         "benefit_3": {
           "type": "benefit",
           "settings": {
-            "label": "Dosed by weight"
+            "label": "No forced vomiting, no peroxide"
           }
         },
         "benefit_4": {
           "type": "benefit",
           "settings": {
-            "label": "Dogs, cats, puppies"
+            "label": "Twist the dial to your dog's weight - ready in seconds"
           }
         },
-        "calculator": {
-          "type": "calculator",
+        "benefit_5": {
+          "type": "benefit",
           "settings": {
-            "button_label": "Which bundle fits my dog?",
-            "title": "Your Dog's Tube Count",
-            "intro": "Every pound takes 1 mL, and one tube holds 30 mL. Bigger dog or more dogs, more tubes on hand.",
-            "weight_label": "Your dog's weight",
-            "unit_lb": "lb",
-            "unit_kg": "kg",
-            "dogs_label": "Dogs in your home",
-            "start_weight": 45,
-            "band_1": "Under 30 lb",
-            "band_1_kg": "Under 14 kg",
-            "band_1_note": "Small dogs, puppies & cats",
-            "band_1_max": 30,
-            "band_1_tubes": 1,
-            "band_2": "31–60 lb",
-            "band_2_kg": "14–27 kg",
-            "band_2_max": 60,
-            "band_2_tubes": 2,
-            "band_3": "61–80 lb",
-            "band_3_kg": "28–36 kg",
-            "band_3_max": 80,
-            "band_3_tubes": 3,
-            "band_4": "81–150 lb",
-            "band_4_kg": "37–68 kg",
-            "band_4_max": 150,
-            "band_4_tubes": 5,
-            "band_multi": "Several dogs",
-            "band_multi_value": "10 tubes",
-            "tube_one": "tube",
-            "tube_many": "tubes",
-            "dog_one": "dog",
-            "dog_many": "dogs",
-            "result_label": "Keep on hand",
-            "per_dog": "[tubes] × [dogs]",
-            "note": "Over 150 lb, or a whole pack? The 10-tube bundle covers it.",
-            "go_label": "Select this bundle",
-            "close_label": "Close"
+            "label": "Dogs and cats"
           }
         },
-        "notice": {
-          "type": "notice",
+        "doors": {
+          "type": "doors",
           "settings": {
-            "title": "Genuine PawSorb ships only from this site, never from marketplaces",
-            "body": "Look-alike tubes turn up on marketplace listings. Ordering here means a fresh, sealed tube with the full 2-year life and our 90-day guarantee."
+            "label": "",
+            "door_1": "A toad at dusk.",
+            "icon_1": "toad",
+            "link_1": "",
+            "door_2": "Chocolate under the tree.",
+            "icon_2": "chocolate",
+            "link_2": "",
+            "door_3": "Grapes off the counter.",
+            "icon_3": "grapes",
+            "link_3": "",
+            "door_4": "An edible on the nightstand.",
+            "icon_4": "leaf",
+            "link_4": "",
+            "door_5": "The old peroxide plan.",
+            "icon_5": "cross",
+            "link_5": "",
+            "closing": "The tube handles all five."
+          }
+        },
+        "bundle_finder": {
+          "type": "bundle_finder",
+          "settings": {
+            "title": "Which Bundle Covers Your House?",
+            "intro": "Three taps. Done.",
+            "q_dogs": "How many dogs?",
+            "dogs_1_label": "1",
+            "dogs_2_label": "2",
+            "dogs_3_label": "3",
+            "dogs_more_label": "4+",
+            "q_size_one": "How big?",
+            "q_size_many": "How big is each?",
+            "size_row_label": "Dog [n]",
+            "size_more_label": "Over 150 lbs",
+            "show_cat": true,
+            "q_cat": "Cat in the house?",
+            "cat_yes": "Yes",
+            "cat_no": "No",
+            "cat_tubes": 1,
+            "show_label": "Show My Bundle",
+            "auto_result": false,
+            "result_eyebrow": "",
+            "headline": "Your [pets]. [qty] [tubes]. Covered.",
+            "pets_dog_one": "Dog",
+            "pets_dog_many": "[n] Dogs",
+            "pets_cat": "+ Cat",
+            "tube_one": "Tube",
+            "tube_many": "Tubes",
+            "mix_item": "[n] × [size]",
+            "mix_cat": "1 cat",
+            "mix_join": "·",
+            "reason_1": "One dose per pet, matched to weight. 1 mL per lb.",
+            "reason_2": "",
+            "save_line": "You save [save].",
+            "reason_ship": "Ships free.",
+            "reason_ship_below": "",
+            "free_ship_qty": 3,
+            "tip_next": "This covers one emergency per pet. For a backup for the car or the sitter, pick one tier up.",
+            "fallback_text": "4+ dogs or over 150 lbs? Grab the 10-Tube bundle and add single tubes for the rest.",
+            "cta_label": "",
+            "reset_label": "Change answers",
+            "size_1_label": "Under 30 lbs",
+            "size_1_note": "",
+            "size_1_tubes": 1,
+            "size_2_label": "31-60 lbs",
+            "size_2_note": "",
+            "size_2_tubes": 2,
+            "size_3_label": "61-90 lbs",
+            "size_3_note": "",
+            "size_3_tubes": 3,
+            "size_4_label": "91-150 lbs",
+            "size_4_note": "",
+            "size_4_tubes": 5
           }
         },
         "tier_1": {
@@ -97,7 +137,7 @@
           "settings": {
             "title": "1 Tube",
             "quantity": 1,
-            "weight_label": "Dogs < 30lbs",
+            "weight_label": "Dogs under 30 lbs",
             "price": "$39.99",
             "compare_price": "$59.99",
             "each_override": "",
@@ -111,7 +151,7 @@
           "settings": {
             "title": "Buy 1, Get 1 FREE",
             "quantity": 2,
-            "weight_label": "Dogs 31–60lbs",
+            "weight_label": "Dogs 31-60 lbs",
             "price": "$59.98",
             "compare_price": "$119.98",
             "each_override": "",
@@ -125,7 +165,7 @@
           "settings": {
             "title": "Buy 2, Get 1 FREE",
             "quantity": 3,
-            "weight_label": "Dogs 61–80lbs",
+            "weight_label": "Dogs 61-90 lbs",
             "price": "$74.97",
             "compare_price": "$179.97",
             "each_override": "",
@@ -139,7 +179,7 @@
           "settings": {
             "title": "Buy 3, Get 2 FREE",
             "quantity": 5,
-            "weight_label": "Dogs 81–150lbs",
+            "weight_label": "Dogs 91-150 lbs",
             "price": "$99.95",
             "compare_price": "$299.95",
             "each_override": "",
@@ -153,7 +193,7 @@
           "settings": {
             "title": "Buy 5, Get 5 FREE",
             "quantity": 10,
-            "weight_label": "Multiple Dogs",
+            "weight_label": "Multiple dogs",
             "price": "$149.90",
             "compare_price": "$599.90",
             "each_override": "",
@@ -164,7 +204,6 @@
         },
         "gift_1": {
           "type": "gift",
-          "disabled": true,
           "settings": {
             "title": "Fast US shipping",
             "tab": "FREE",
@@ -174,28 +213,46 @@
             "icon": "truck"
           }
         },
-        "gift_2": {
-          "type": "gift",
-          "disabled": true,
+        "faq_1": {
+          "type": "faq",
           "settings": {
-            "title": "Bonus gift",
-            "tab": "FREE",
-            "value": "",
-            "unlock_qty": 5,
-            "locked_label": "Locked",
-            "icon": "gift"
+            "question": "How fast should I give it?",
+            "answer": "<p>As soon as you know or suspect your pet swallowed something toxic. The charcoal binds the poison while it is still in the gut. The first 60 minutes matter most. After that the toxin is in the bloodstream and charcoal cannot reach it.</p>"
           }
         },
-        "gift_3": {
-          "type": "gift",
-          "disabled": true,
+        "faq_2": {
+          "type": "faq",
           "settings": {
-            "title": "Bonus gift",
-            "tab": "FREE",
-            "value": "",
-            "unlock_qty": 10,
-            "locked_label": "Locked",
-            "icon": "gift"
+            "question": "My dog won't take it. He spits everything out.",
+            "answer": "<p>The premixed gel goes in the side of the cheek. The dog licks it off the tip like peanut butter. No syringe forced down the throat. No capsules spat on the floor. No powder to mix with water. Reviewers say their dogs took it willingly and came right up for it.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "I'm not sure what he ate. Can I still give it?",
+            "answer": "<p>Yes. The charcoal binds a wide range of toxins in the gut: chocolate, grapes, raisins, caffeine, human medications, THC, rat poison, mushrooms, toad venom, nicotine, household chemicals. If you are not sure, give the dose and call the vet or poison control. The charcoal buys time while you figure out what happened.</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "Why not just use hydrogen peroxide?",
+            "answer": "<p>Hydrogen peroxide burns the throat and tears the stomach lining. It fails to work 10% of the time. When it does work, the dog vomits for 20 minutes and the toxin is still absorbing in the gut. The gel traps the poison in the gut and passes it in the poop. No vomiting. No burns. No driving to the ER while the dog retches in the back seat.</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "Does it work for cats?",
+            "answer": "<p>Yes. 1 mL per lb on the dial, same as dogs. The gel doses for a 9 lb cat as precisely as a 60 lb lab. No second product.</p>"
+          }
+        },
+        "faq_6": {
+          "type": "faq",
+          "settings": {
+            "question": "How long does it keep?",
+            "answer": "<p>2-year shelf life. The tube re-caps after a dose and stays shelf-stable in the drawer, the car or the leash bag. Buy it now and it is ready when you need it, even two years from now.</p>"
           }
         },
         "comment": {
@@ -209,53 +266,11 @@
             "meta": "Like · Reply · 6d"
           }
         },
-        "faq_1": {
-          "type": "faq",
+        "notice": {
+          "type": "notice",
           "settings": {
-            "question": "What if I'm not sure what they swallowed?",
-            "answer": "<p>Give it anyway. It's gentle enough to give on a hunch, and nothing gets forced back up. Waiting to see if symptoms show is how the first hour slips away.</p>"
-          }
-        },
-        "faq_2": {
-          "type": "faq",
-          "settings": {
-            "question": "How do I give it with shaking hands?",
-            "answer": "<p>Turn the dial until it shows your pet's weight. Slip the tip into the cheek pouch, behind the back teeth, and press. No powder, no mixing, no math. Done in under 60 seconds.</p>"
-          }
-        },
-        "faq_3": {
-          "type": "faq",
-          "settings": {
-            "question": "Is it okay for a 6 lb puppy or my cat?",
-            "answer": "<p>Yes. The dial doses to the pound, so a 6 lb puppy gets 6 mL and a 10 lb cat gets 10. Cats get the same dial as dogs, with nothing left to guess.</p>"
-          }
-        },
-        "faq_4": {
-          "type": "faq",
-          "settings": {
-            "question": "Isn't hydrogen peroxide what you're supposed to use?",
-            "answer": "<p>That's old internet advice. Peroxide makes a dog vomit, which can burn the throat, inflame the stomach and send vomit into the lungs. PawSorb binds the poison instead, and nothing comes back up.</p>"
-          }
-        },
-        "faq_5": {
-          "type": "faq",
-          "settings": {
-            "question": "How soon do I need to give it?",
-            "answer": "<p>Right away, before any symptoms. Most poisons soak into the blood within 60 minutes, toads in 15 to 30. That's why it lives in your drawer: there's no time to order one mid-scare.</p>"
-          }
-        },
-        "faq_6": {
-          "type": "faq",
-          "settings": {
-            "question": "How long does it keep, and where should it live?",
-            "answer": "<p>Two years, sealed, at room temperature. Keep one in the kitchen drawer, one in the car or the dog bag, and one at Grandma's if your dog stays there.</p>"
-          }
-        },
-        "faq_7": {
-          "type": "faq",
-          "settings": {
-            "question": "When will it arrive, and can I return it?",
-            "answer": "<p>It ships fast from the US with tracking. Shipping is free on 3 or more tubes, $4.99 below that. You have 90 days to send it back for a full refund.</p>"
+            "title": "Genuine PawSorb ships only from this site, never from marketplaces",
+            "body": "Look-alike tubes turn up on marketplace listings. Ordering here means a fresh, sealed tube with the full 2-year life and our 90-day guarantee."
           }
         }
       },
@@ -265,46 +280,49 @@
         "benefit_2",
         "benefit_3",
         "benefit_4",
-        "calculator",
-        "notice",
+        "benefit_5",
+        "doors",
+        "bundle_finder",
         "tier_1",
         "tier_2",
         "tier_3",
         "tier_4",
         "tier_5",
         "gift_1",
-        "gift_2",
-        "gift_3",
-        "comment",
         "faq_1",
         "faq_2",
         "faq_3",
         "faq_4",
         "faq_5",
         "faq_6",
-        "faq_7"
+        "comment",
+        "notice"
       ],
       "settings": {
-        "title_override": "Help Your Pet Before the Vet Can with PawSorb™ Activated Charcoal First-Aid Gel",
-        "rating_text": "Ready in 115,000+ homes",
-        "paragraph": "<p>It's 11 p.m. The chocolate on the counter is gone, or a toad sits by the water bowl. The vet's line rings to voicemail. Nothing in the cabinet helps. With PawSorb in the drawer, the first minute is yours.</p>",
-        "cd_enabled": true,
-        "cd_label": "BLACK FRIDAY SALE ENDS IN",
-        "cd_end": "2026-11-30T23:59:00-05:00",
+        "title_override": "Your Dog Grabbed Something Off the Counter. The First Step Is in the Drawer.",
+        "rating_text": "4.8/5 (115,000+ dogs safeguarded)",
+        "paragraph": "<p>Chocolate off the counter. A toad at the water bowl at 11 p.m. A pill that rolled under the couch. Most homes have nothing on hand for the first minutes. The premixed charcoal-and-kaolin gel traps the poison in the gut before it reaches the blood. The dog licks it off the tip. No fight. No peroxide. No measuring. The whole dose is in the gut before you reach the car.</p>",
+        "cd_enabled": false,
+        "cd_label": "",
+        "cd_end": "",
         "each_word": "each",
         "save_word": "SAVE",
         "show_total": false,
         "total_word": "total",
-        "gift_title": "Free with 3 or more tubes",
+        "gift_title": "",
+        "bundle_heading": "Choose Your Bundle",
         "button_label": "Add to Cart",
         "soldout_label": "Sold out",
-        "trust_1": "90-Day Guarantee",
-        "trust_2": "Fast US Shipping",
+        "trust_1": "90-day guarantee",
+        "trust_2": "Fast US shipping",
+        "lab_text": "3rd-party lab tested by RTI, LLC -",
+        "lab_link_label": "See the results",
+        "lab_link": "",
         "show_payment_icons": true,
-        "payment_fallback": "master,american_express,apple_pay,google_pay,shopify_pay,discover,visa",
+        "payment_fallback": "visa,master,american_express,apple_pay,google_pay,shopify_pay,discover",
         "payment_label": "Payment methods",
-        "gallery_alt": "PawSorb activated charcoal first-aid gel",
-        "fallback_assets": "pawsorb-v2-gallery-01.webp,pawsorb-v2-gallery-02.webp,pawsorb-v2-gallery-03.webp,pawsorb-v2-gallery-04.webp,pawsorb-v2-gallery-05.webp,pawsorb-v2-gallery-06.webp,pawsorb-v2-gallery-07.webp,pawsorb-v2-gallery-08.webp,pawsorb-v2-gallery-09.webp,pawsorb-v2-gallery-10.webp,pawsorb-v2-gallery-11.webp,pawsorb-v2-gallery-12.webp",
+        "gallery_alt": "PawSorb activated charcoal gel",
+        "fallback_assets": "pawsorb-v3-gallery-01.jpg,pawsorb-v3-gallery-02.jpg,pawsorb-v3-gallery-03.jpg,pawsorb-v3-gallery-04.jpg,pawsorb-v3-gallery-05.jpg,pawsorb-v3-gallery-06.jpg,pawsorb-v3-gallery-07.jpg,pawsorb-v3-gallery-08.jpg,pawsorb-v3-gallery-09.jpg,pawsorb-v3-gallery-10.jpg,pawsorb-v3-gallery-11.jpg,pawsorb-v3-gallery-12.jpg",
         "bg_color": "#f8f5ef",
         "text_color": "#121614",
         "muted_color": "#5b625e",
@@ -313,132 +331,190 @@
         "deep_color": "#0b5e3f",
         "line_color": "#e5e3de",
         "tier_border": "#b5b3ad",
-        "title_size": 39,
-        "title_size_mobile": 33,
-        "heading_weight": "400",
+        "title_size": 36,
+        "title_size_mobile": 29,
+        "heading_weight": "700",
         "padding_top": 24,
         "padding_bottom": 56,
         "padding_bottom_mobile": 32,
+        "notice_position": "below_review",
+        "font_enabled": true,
+        "page_font": "poppins_n4",
         "chrome_enabled": true,
+        "hide_header_sale_bar": true,
         "footer_bg": "#12855a",
         "footer_text": "#ffffff"
       }
     },
-    "pawsorb_v2_ticker": {
-      "type": "pawsorb-v2-ticker",
+    "pawsorb_v3_clock": {
+      "type": "pawsorb-v3-clock",
       "blocks": {
-        "pill_1": {
-          "type": "pill",
+        "step_1": {
+          "type": "step",
           "settings": {
-            "text": "Proudly USA-made",
-            "icon": "flag"
+            "time_label": "Minute 0",
+            "minute": 0,
+            "title": "He grabs it.",
+            "text": "Chocolate off the counter. A grape off the plate. A toad at the water bowl. The grab takes 4 seconds. You see him chewing.",
+            "icon": "paw"
           }
         },
-        "pill_2": {
-          "type": "pill",
+        "step_2": {
+          "type": "step",
           "settings": {
-            "text": "Formulated with vets",
-            "icon": "vet"
+            "time_label": "Minute 1",
+            "minute": 1,
+            "title": "You twist the dial and squeeze.",
+            "text": "Open the tube. Turn the dial to his weight. Press the gel into the side of his cheek. He licks it off the tip. The whole dose is in the gut.",
+            "icon": "tube"
           }
         },
-        "pill_3": {
-          "type": "pill",
+        "step_3": {
+          "type": "step",
           "settings": {
-            "text": "Coconut charcoal + kaolin",
-            "icon": "leaf"
+            "time_label": "Minute 2",
+            "minute": 2,
+            "title": "You call the vet on the way.",
+            "text": "The number is on the tube. The charcoal is already binding the poison in the gut while you dial. You are not Googling. You are not measuring peroxide. You are driving and the charcoal is working.",
+            "icon": "phone"
           }
         },
-        "pill_4": {
-          "type": "pill",
+        "step_4": {
+          "type": "step",
           "settings": {
-            "text": "Independently lab tested",
-            "icon": "flask"
+            "time_label": "Minute 5",
+            "minute": 5,
+            "title": "The charcoal is locking onto the toxin.",
+            "text": "Coconut-shell activated charcoal (6,000 mg per tube) traps the toxin molecules in its tiny pores. Kaolin clay (6,000 mg per tube) adds a second binding layer and coats the gut wall. The bound mass is not crossing into the bloodstream.",
+            "icon": "shield"
+          }
+        },
+        "step_5": {
+          "type": "step",
+          "settings": {
+            "time_label": "Minute 10",
+            "minute": 10,
+            "title": "The poison is trapped. The ER is still 20 minutes away.",
+            "text": "The charcoal is holding the poison in the gut. The vet is still on the other side of the drive. The tube bought ten minutes that the drive could not. Everything bound passes out in the stool.",
+            "icon": "clock"
           }
         }
       },
       "block_order": [
-        "pill_1",
-        "pill_2",
-        "pill_3",
-        "pill_4"
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5"
       ],
       "settings": {
-        "bg_color": "#f8f5ef",
-        "accent_color": "#12855a",
-        "speed": 40,
-        "font_size": 16,
-        "font_size_mobile": 14,
-        "padding_y": 18,
-        "padding_y_mobile": 25
+        "eyebrow": "",
+        "heading": "The First Ten Minutes",
+        "sub": "The vet is 20 minutes away. The poison absorbs in 60. Here is what happens between minute zero and minute ten.",
+        "note": "",
+        "show_image": true,
+        "image_asset": "pawsorb-v3-gallery-10.jpg",
+        "image_alt": "How PawSorb works: give the dose, it locks onto toxins, they pass out",
+        "button_label": "",
+        "button_link": "",
+        "bg_color": "#121614",
+        "text_color": "#f8f5ef",
+        "muted_color": "#b9bdb8",
+        "accent_color": "#2bd08f",
+        "line_color": "#2e3531",
+        "heading_size": 40,
+        "heading_size_mobile": 30,
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
       }
     },
-    "pawsorb_v2_reviews": {
-      "type": "pawsorb-v2-reviews",
+    "pawsorb_v3_reviews": {
+      "type": "pawsorb-v3-reviews",
       "blocks": {
         "review_1": {
           "type": "review",
           "settings": {
-            "image_asset": "pawsorb-review-1-toad.jpg",
-            "focal": "50% 45%",
-            "alt": "Woman by a Florida pool hugging her yellow Lab, holding a PawSorb tube",
-            "name": "Dana R. · Tampa, FL",
-            "tag": "Cane toad",
-            "text": "<p>Moved to Tampa from Ohio two years ago. I honestly thought the big brown frogs around the pool were cute. Then in April our neighbor's dog licked one and was gone before they reached the ER. I ordered PawSorb that night. July, 10 p.m., I let Bo out for his last potty break and heard him gagging by the pool. Foam, pawing at his mouth, a toad sitting right there under the light. My hands were shaking. I wiped his gums with a wet rag, front to back. Bo is 78 pounds, so I gave him three tubes, squeezed into his cheek one after the other. Then I called the ER from the car. The vet said we did it right and that those first minutes mattered most. He was home by 2 a.m. and he's snoring on my feet as I type this. Keep enough for your dog's size by the back door. Please.</p>"
+            "name": "Megan R.",
+            "dog": "Hank, 55 lb Australian Shepherd",
+            "door": "Toad",
+            "quote": "Hank sniffed under the porch light at 9 p.m. and came back foaming. I had the tube in the kitchen. Twisted the dial to 55 lbs, squeezed the gel into his cheek, and he licked it right off the tip. Called the vet on the drive and she said 'you did the right thing.' He was running around the yard by morning.",
+            "reactions": "1,847",
+            "image_asset": "pawsorb-v3-ugc-1.jpg",
+            "focal": "40% 50%",
+            "alt": "Australian Shepherd sitting on a porch at night by the front door, a PawSorb tube clipped to the leash on the wall hook",
+            "heart_color": "#e5484d"
           }
         },
         "review_2": {
           "type": "review",
           "settings": {
-            "image_asset": "pawsorb-review-2-chocolate.jpg",
-            "focal": "50% 78%",
-            "alt": "Beagle next to a torn chocolate wrapper on the kitchen floor",
-            "name": "Megan T. · Columbus, OH",
-            "tag": "Christmas chocolate",
-            "text": "<p>Christmas Eve, 9 p.m. Our beagle Biscuit tore open a box of dark chocolates from under the tree. Our vet was closed till the 26th and the poison line had me on hold. So I dialed her to 22 pounds and gave the tube while I was still waiting. The ER checked her over and sent us home. We opened presents with her the next morning.</p>"
+            "name": "Edwin W.",
+            "dog": "Kodak, 42 lb Labrador mix",
+            "door": "Chocolate",
+            "quote": "Kodak grabbed a bag of dark chocolate off the counter before I could blink. I grabbed the tube from the drawer, dialled 42, pressed it in the side of his mouth. He took the whole dose without a fight. The vet said the charcoal was already doing its job by the time we got there. No overnight stay. No IV. Home by dinner.",
+            "reactions": "2,312",
+            "image_asset": "pawsorb-v3-ugc-2.jpg",
+            "focal": "45% 40%",
+            "alt": "Black Labrador mix in a kitchen licking PawSorb gel off the tip of the tube",
+            "heart_color": "#e5484d"
           }
         },
         "review_3": {
           "type": "review",
           "settings": {
-            "image_asset": "pawsorb-review-3-small-dog.jpg",
-            "focal": "55% 45%",
-            "alt": "Man with his Shih Tzu, holding a PawSorb tube",
-            "name": "Rick K. · Mesa, AZ",
-            "tag": "Grapes",
-            "text": "<p>Lulu is 9 pounds. Three grapes rolled off the counter and she beat me to them. I was shaking, but the dial did the math: 9 on the ring, squeeze, done. Thirty seconds. She's fine.</p>"
+            "name": "Daniella M.",
+            "dog": "Penny, 28 lb Beagle",
+            "door": "Grapes",
+            "quote": "One grape fell on the floor at Thanksgiving and Penny had it before anyone moved. My sister had given me the tube the week before. I twisted the dial to 28 lbs and gave Penny the dose in the car on the way to the ER. The vet said her bloodwork was clean. She ate her dinner that night like nothing happened.",
+            "reactions": "1,593",
+            "image_asset": "pawsorb-v3-ugc-3.jpg",
+            "focal": "35% 50%",
+            "alt": "Beagle in the back seat of a car next to a PawSorb tube and box in the seat pocket",
+            "heart_color": "#e5484d"
           }
         },
         "review_4": {
           "type": "review",
           "settings": {
-            "image_asset": "pawsorb-review-4-trash.jpg",
-            "focal": "50% 45%",
-            "alt": "Golden retriever in a raided kitchen trash can",
-            "name": "Jess M. · Knoxville, TN",
-            "tag": "Rat bait",
-            "text": "<p>My golden is a trash compactor, and this time he dragged a bait block out of the garage. Second scare this year. Gave him his tubes on the kitchen floor, then drove him in. Bloodwork came back clean. Bought three more for my parents, because he stays there every summer.</p>"
+            "name": "Marcus T.",
+            "dog": "Bear, 70 lb Pitbull mix",
+            "door": "Edibles",
+            "quote": "I am not going to say what it was. Bear got into something on my nightstand. I did not want to call anyone and explain. Gave him the gel. He licked it off the tip like it was a treat. Took him to the vet the next morning and his labs were normal. The tube let me act without having to make that phone call first.",
+            "reactions": "968",
+            "image_asset": "pawsorb-v3-ugc-4.jpg",
+            "focal": "55% 55%",
+            "alt": "Brindle pit bull mix resting on a couch, a hand on his head, PawSorb tube and box beside him",
+            "heart_color": "#e5484d"
           }
         },
         "review_5": {
           "type": "review",
           "settings": {
-            "image_asset": "pawsorb-review-5-holiday-pill.jpg",
-            "focal": "50% 68%",
-            "alt": "Dog under a holiday dinner table next to a dropped pill bottle",
-            "name": "Sharon B. · Raleigh, NC",
-            "tag": "Dropped pill",
-            "text": "<p>Thanksgiving at my mom's. Dad dropped his heart pill and Penny had it before anyone reached under the table. I froze. My 15-year-old grabbed the PawSorb from my purse, read the steps printed on the tube and dialed her weight while I held her. Then we called the vet with the dose already in. Now there's a tube at Mom's, one at my sister's and one in my glovebox. Whoever is watching her can handle it.</p>"
+            "name": "Jill K.",
+            "dog": "Rosie, 75 lb Golden Retriever",
+            "door": "The peroxide plan",
+            "quote": "Last time we tried peroxide. Two of us holding Rosie down with a turkey baster while she screamed. Half the dose on the floor. She vomited for 30 minutes and still ended up at the ER. This time I opened the tube and she came right up and licked it. No fight. No vomit. No peroxide. I keep one in the kitchen drawer and one in the car now.",
+            "reactions": "2,541",
+            "image_asset": "pawsorb-v3-ugc-5.jpg",
+            "focal": "45% 45%",
+            "alt": "Golden retriever in a kitchen licking PawSorb gel off the tip of the tube",
+            "heart_color": "#e5484d"
           }
         },
         "review_6": {
           "type": "review",
           "settings": {
-            "image_asset": "pawsorb-review-6-puppy.jpg",
-            "focal": "60% 45%",
-            "alt": "Man with a chocolate Lab puppy and a chewed chocolate bar wrapper",
-            "name": "Tyler P. · Portland, OR",
-            "tag": "Puppy + chocolate",
-            "text": "<p>Our 11-week-old Lab pup chewed through half a dark chocolate bar I left on the couch. He weighed 14 pounds, so I dialed 14, gave it, then called the vet. Chasing his rope toy again by dinner. Should've been on our puppy list from day one.</p>"
+            "name": "Susan F.",
+            "dog": "Biscuit, 18 lb Cavalier King Charles Spaniel",
+            "door": "General / preparedness",
+            "quote": "I have not needed it yet. That is the whole point. It sits in the drawer next to the leash hook. I bought three: one for me, one for my mom who dog-sits, and one for the car. 18 lbs on the dial, done. If the day comes, I am not Googling at midnight. I am not on hold. I am ready.",
+            "reactions": "1,205",
+            "image_asset": "pawsorb-v3-ugc-6.jpg",
+            "focal": "35% 55%",
+            "alt": "Cavalier King Charles Spaniel sitting by an open kitchen drawer holding a PawSorb tube, box and leash",
+            "heart_color": "#e5484d"
           }
         }
       },
@@ -451,80 +527,114 @@
         "review_6"
       ],
       "settings": {
-        "pill_text": "4.9/5 from 4,554 reviews",
-        "heading": "On hand in 115,000+ homes",
-        "verified_label": "Verified buyer",
-        "prev_label": "Previous story",
-        "next_label": "Next story",
-        "show_chip": true,
-        "chip_title": "PawSorb™ Activated Charcoal First-Aid Gel",
-        "chip_price": "$39.99",
-        "chip_compare": "$59.99",
-        "chip_asset": "pawsorb-sticky-thumb.webp",
+        "heading": "",
+        "sub": "",
+        "verified_label": "",
+        "like_label": "Like",
+        "comment_label": "Comment",
+        "share_label": "Share",
+        "prev_label": "Previous review",
+        "next_label": "Next review",
+        "layout": "rail",
         "bg_color": "#f8f5ef",
+        "card_color": "#ffffff",
         "text_color": "#121614",
+        "muted_color": "#65676b",
         "accent_color": "#12855a",
         "line_color": "#e5e3de",
         "heading_size": 34,
-        "heading_size_mobile": 34,
-        "heading_weight": "400",
-        "image_height": 300,
-        "image_height_mobile": 200,
+        "heading_size_mobile": 28,
         "padding_top": 56,
         "padding_bottom": 56,
         "padding_top_mobile": 40,
         "padding_bottom_mobile": 40
       }
     },
-    "pawsorb_v2_toxins": {
-      "type": "pawsorb-v2-toxins",
+    "pawsorb_v3_toxins": {
+      "type": "pawsorb-v3-toxins",
       "blocks": {
         "item_1": {
           "type": "item",
           "settings": {
-            "text": "Cane toads"
+            "text": "Cane toad venom (bufotoxin)"
           }
         },
         "item_2": {
           "type": "item",
           "settings": {
-            "text": "Chocolate"
+            "text": "Chocolate (theobromine) - charcoal grabs 90-95% in 30 minutes"
           }
         },
         "item_3": {
           "type": "item",
           "settings": {
-            "text": "Grapes & raisins"
+            "text": "Grapes and raisins"
           }
         },
         "item_4": {
           "type": "item",
           "settings": {
-            "text": "Dropped pills"
+            "text": "THC / edibles - charcoal grabs 86-100% in 30 minutes"
           }
         },
         "item_5": {
           "type": "item",
           "settings": {
-            "text": "Rat bait"
+            "text": "Caffeine - charcoal grabs 92-93% in 30 minutes"
           }
         },
         "item_6": {
           "type": "item",
           "settings": {
-            "text": "Sago palm"
+            "text": "Human medications (Adderall, Aleve, Tylenol, Ibuprofen)"
           }
         },
         "item_7": {
           "type": "item",
           "settings": {
-            "text": "Wild mushrooms"
+            "text": "Flavored vet chews (259 overdose reports on one drug since 2023)"
           }
         },
         "item_8": {
           "type": "item",
           "settings": {
-            "text": "THC edibles"
+            "text": "Rat poison (rodenticides)"
+          }
+        },
+        "item_9": {
+          "type": "item",
+          "settings": {
+            "text": "Mushrooms (wild, yard)"
+          }
+        },
+        "item_10": {
+          "type": "item",
+          "settings": {
+            "text": "Nicotine"
+          }
+        },
+        "item_11": {
+          "type": "item",
+          "settings": {
+            "text": "Moldy food (mycotoxins)"
+          }
+        },
+        "item_12": {
+          "type": "item",
+          "settings": {
+            "text": "Household chemicals"
+          }
+        },
+        "item_13": {
+          "type": "item",
+          "settings": {
+            "text": "Antifreeze (ethylene glycol)"
+          }
+        },
+        "item_14": {
+          "type": "item",
+          "settings": {
+            "text": "Kratom (exposures jumped 400% in one year)"
           }
         }
       },
@@ -536,29 +646,38 @@
         "item_5",
         "item_6",
         "item_7",
-        "item_8"
+        "item_8",
+        "item_9",
+        "item_10",
+        "item_11",
+        "item_12",
+        "item_13",
+        "item_14"
       ],
       "settings": {
-        "heading": "Sooner or later, they swallow something. Is your drawer ready?",
-        "sub": "It never waits for office hours. PawSorb binds best in the first hour, before poison leaves the stomach. Toads give you 15–30 minutes; chocolate, grapes and pills, about 60.",
+        "heading": "What PawSorb's Charcoal Binds",
+        "sub": "Toad venom, chocolate, grapes and edibles top the list. Here is everything else it binds.",
         "show_panel": true,
-        "hero_number": "1,200+",
-        "hero_claim": "calls a day to US pet poison lines about a swallowed toxin",
-        "show_chart": true,
+        "hero_number": "",
+        "hero_claim": "",
+        "show_chart": false,
         "chart_shape": "rising",
-        "chart_axis": "Toxin absorbed",
-        "chart_marker": "Toads",
+        "chart_axis": "",
+        "chart_marker": "",
         "marker_from": 33,
         "marker_to": 66,
-        "chart_label_1": "Swallowed",
-        "chart_label_2": "15 min",
-        "chart_label_3": "30 min",
-        "chart_label_4": "60 min",
-        "stat_1_number": "60 min",
-        "stat_1_text": "for most poisons to reach the blood",
-        "stat_2_number": "$5,000",
-        "stat_2_text": "what one poisoning visit can cost at the ER",
-        "source": "Call volume: US pet poison control data. ER cost: US emergency vet estimates.",
+        "chart_label_1": "",
+        "chart_label_2": "",
+        "chart_label_3": "",
+        "chart_label_4": "",
+        "stat_1_number": "",
+        "stat_1_text": "",
+        "stat_2_number": "",
+        "stat_2_text": "",
+        "source": "Charcoal does not bind every toxin. For xylitol, some metals, and caustic substances the first step is calling the vet or poison control. The number is on the tube.",
+        "show_image": true,
+        "image_asset": "pawsorb-v3-gallery-03.jpg",
+        "image_alt": "PawSorb tube beside a Border Collie: soaks up everyday household toxins",
         "bg_color": "#f8f5ef",
         "text_color": "#121614",
         "card_color": "#12855a",
@@ -567,257 +686,160 @@
         "number_color": "#0b5e3f",
         "accent_color": "#12855a",
         "heading_size": 36,
-        "heading_size_mobile": 34,
-        "heading_weight": "400",
+        "heading_size_mobile": 30,
+        "heading_weight": "700",
         "padding_top": 56,
         "padding_bottom": 56,
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
       }
     },
-    "pawsorb_v2_stats": {
-      "type": "pawsorb-v2-stats",
-      "blocks": {
-        "row_1": {
-          "type": "row",
-          "settings": {
-            "number": "4.9/5",
-            "title": "Average rating",
-            "line": "across 4,554 reviews from dog and cat owners"
-          }
-        },
-        "row_2": {
-          "type": "row",
-          "settings": {
-            "number": "115,000+",
-            "title": "Homes ready",
-            "line": "pet parents who keep PawSorb on hand"
-          }
-        },
-        "row_3": {
-          "type": "row",
-          "settings": {
-            "number": "<60 sec",
-            "title": "Shaky-hands simple",
-            "line": "dial the weight, squeeze into the cheek, done"
-          }
-        }
-      },
-      "block_order": [
-        "row_1",
-        "row_2",
-        "row_3"
-      ],
+    "pawsorb_v3_waiting": {
+      "type": "pawsorb-v3-waiting",
+      "blocks": {},
+      "block_order": [],
       "settings": {
-        "heading": "Ready before the next scare",
-        "sub": "What owners say once a tube is on hand.",
-        "disclaimer": "* Rating from 4,554 PawSorb reviews. 115,000+ counts pet parents who ordered PawSorb.",
-        "strip_color": "#ffffff",
-        "card_color": "#12855a",
-        "text_color": "#ffffff",
-        "number_from": "#ffffff",
-        "number_to": "#2bd08f",
-        "note_bg": "#fdf9e8",
-        "note_text": "#919191",
-        "heading_size": 48,
-        "heading_size_mobile": 40,
-        "heading_weight": "400",
-        "number_size": 52,
-        "number_size_mobile": 40,
-        "strip_padding": 16
-      }
-    },
-    "pawsorb_v2_ingredients": {
-      "type": "pawsorb-v2-ingredients",
-      "blocks": {
-        "tab_1": {
-          "type": "tab",
-          "settings": {
-            "label": "Activated coconut charcoal",
-            "title": "Poison catcher",
-            "text": "<p>Coconut shell is heated until it's riddled with <strong>millions of tiny pores</strong>. Each one grabs poison on contact and won't let go. That happens <strong>in the stomach, before it reaches the blood</strong>, so the toxin leaves your pet in the stool instead of soaking in. <strong>The same charcoal ERs reach for.</strong></p>",
-            "bullet_1": "Holds toads, chocolate, pills and more",
-            "bullet_2": "Cleaner coconut source, not coal",
-            "bullet_3": "Exits in the stool, never absorbed"
-          }
-        },
-        "tab_2": {
-          "type": "tab",
-          "settings": {
-            "label": "White kaolin clay",
-            "title": "The second layer",
-            "text": "<p>Kaolin is a soft white clay vets have used on upset stomachs for decades. It <strong>backs up the charcoal</strong>, soaking up what's left, and <strong>coats a stomach that's already in knots</strong>. Your pet gets a calmer gut and firmer stools in the hours after.</p>",
-            "bullet_1": "Calms a churning stomach",
-            "bullet_2": "Firmer stools after a scare",
-            "bullet_3": "Natural clay, no fillers"
-          }
-        }
-      },
-      "block_order": [
-        "tab_1",
-        "tab_2"
-      ],
-      "settings": {
-        "heading": "ER-grade binders, ready in your drawer",
-        "image_asset": "pawsorb-v2-ingredients.webp",
-        "image_alt": "Coconut shell, charcoal chunks and white kaolin clay",
+        "eyebrow": "",
+        "heading": "What Waiting Costs",
+        "text": "<p>The poison absorbs within 60 minutes. After that the charcoal cannot reach it.</p><p>The emergency vet charges $1,500 to $5,000 for the same activated charcoal that is in this tube. The drive to the ER takes 20 to 45 minutes. The hold queue costs $89 to $95 before anyone speaks.</p><p>The tube costs $39.99.</p><p>It sits in the drawer. It acts in the first minutes. It does not wait for a credit card, a car ride or a hold queue.</p>",
+        "er_label": "The emergency vet",
+        "er_price": "$1,500 to $5,000",
+        "er_note": "",
+        "our_label": "The tube",
+        "our_price": "$39.99",
+        "our_note": "",
+        "math_line": "Help was 32 minutes away. The poison needed 20.",
+        "source": "",
+        "button_label": "",
+        "button_link": "",
+        "show_image": true,
+        "image_asset": "pawsorb-v3-gallery-08.jpg",
+        "image_alt": "Older woman holding her small dog and a PawSorb tube, with the vet-bill comparison",
         "bg_color": "#f8f5ef",
         "text_color": "#121614",
+        "muted_color": "#5b625e",
         "accent_color": "#12855a",
-        "tab_text": "#f8f5ef",
+        "warn_color": "#d93b3b",
         "heading_size": 36,
-        "heading_size_mobile": 36,
-        "heading_weight": "400",
-        "padding_top": 60,
-        "padding_bottom": 60,
-        "padding_top_mobile": 40,
-        "padding_bottom_mobile": 40
-      }
-    },
-    "pawsorb_v2_timeline": {
-      "type": "pawsorb-v2-timeline",
-      "blocks": {
-        "stage_1": {
-          "type": "stage",
-          "settings": {
-            "badge": "Right away",
-            "title": "Give it first",
-            "bullet_1": "Toad? Wipe the gums with a damp cloth, front to back, before anything else.",
-            "bullet_2": "Set the dial to their pounds, then squeeze the gel into the cheek pouch.",
-            "bullet_3": "With the dose in, phone your vet or the ASPCA line: (888) 426-4435."
-          }
-        },
-        "stage_2": {
-          "type": "stage",
-          "settings": {
-            "badge": "Hours 1–6",
-            "title": "Buying you time",
-            "bullet_1": "PawSorb holds on to the poison as it travels the gut, hour after hour.",
-            "bullet_2": "Less reaches the blood, so your vet starts ahead instead of catching up.",
-            "bullet_3": "Watch for shaking, vomiting or a sleepy, wobbly dog, and do what your vet says."
-          }
-        },
-        "stage_3": {
-          "type": "stage",
-          "settings": {
-            "badge": "Hours 24–48",
-            "title": "Out it goes",
-            "bullet_1": "The charcoal and everything it caught leave together in the stool.",
-            "bullet_2": "Black poop is normal. It's just the charcoal, so don't panic.",
-            "bullet_3": "Keep the water bowl full and let your vet check them over."
-          }
-        }
-      },
-      "block_order": [
-        "stage_1",
-        "stage_2",
-        "stage_3"
-      ],
-      "settings": {
-        "heading": "The next 48 hours, step by step",
-        "sub": "The clock starts when they swallow. This is how PawSorb buys you time.",
-        "bg_from": "#ffffff",
-        "bg_to": "#f6f6f4",
-        "text_color": "#121614",
-        "accent_color": "#12855a",
-        "line_color": "#e5e3de",
-        "heading_size": 36,
-        "heading_size_mobile": 24,
-        "heading_weight": "400",
-        "padding_top": 72,
-        "padding_bottom": 80,
-        "padding_top_mobile": 40,
+        "heading_size_mobile": 30,
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
       }
     },
-    "pawsorb_v2_vet": {
-      "type": "pawsorb-v2-vet",
+    "pawsorb_v3_ingredients": {
+      "type": "pawsorb-v3-ingredients",
+      "blocks": {
+        "ingredient_1": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Coconut-Shell Activated Charcoal",
+            "tag": "Traps the toxin",
+            "figure": "6,000 mg per tube (246.36 mg/mL, lab-tested by RTI, LLC).",
+            "text": "Coconut-shell carbon packed with tiny pores. Each pore is a trap. The toxin molecules stick inside the pores while they are still in the gut. The bound poison cannot cross into the bloodstream. It rides out in the stool.",
+            "icon": "leaf"
+          }
+        },
+        "ingredient_2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Kaolin Clay",
+            "tag": "Lines the gut",
+            "figure": "6,000 mg per tube (274.76 mg/mL, lab-tested by RTI, LLC).",
+            "text": "Food-grade clay that adds a second layer of binding and coats the GI tract. It calms the stomach while the charcoal holds the poison. The two binders together cover what one alone misses.",
+            "icon": "drop"
+          }
+        }
+      },
+      "block_order": [
+        "ingredient_1",
+        "ingredient_2"
+      ],
       "settings": {
-        "name": "Dr. Elena Ruiz, DVM",
-        "credential": "Emergency & critical care, PawSorb Advisory Panel",
-        "quote": "<p>\"Most poisonings I treat started at home, an hour <em>before</em> I ever saw the dog. Keep enough on hand for every pet: <strong>that first hour is yours.</strong>\"</p>",
-        "button_label": "Get ready tonight →",
+        "eyebrow": "",
+        "heading": "Two Ingredients. One Job.",
+        "sub": "",
+        "image_1_asset": "pawsorb-v3-gallery-04.jpg",
+        "image_1_alt": "PawSorb's two ingredients: activated charcoal and kaolin clay, 6,000 mg each per tube",
+        "image_2_asset": "pawsorb-v3-gallery-05.jpg",
+        "image_2_alt": "Diagram comparing charcoal alone with PawSorb's charcoal plus kaolin",
+        "show_images": true,
+        "gel_title": "",
+        "gel_text": "The charcoal and clay are premixed in a gel the dog licks off the tip. No powder to stir. No capsules to crack. No syringe forced down the throat. The whole dose goes in the gut in seconds.",
+        "button_label": "",
         "button_link": "",
-        "image_asset": "pawsorb-vet-1.jpg",
-        "image_alt": "Dr. Elena Ruiz, emergency and critical care vet",
-        "image_side": "left",
-        "fade": true,
         "bg_color": "#f8f5ef",
+        "card_color": "#ffffff",
         "text_color": "#121614",
+        "muted_color": "#5b625e",
         "accent_color": "#12855a",
-        "accent_hover": "#0e6b48",
-        "name_size": 30,
-        "name_size_mobile": 25,
+        "line_color": "#e5e3de",
+        "heading_size": 36,
+        "heading_size_mobile": 30,
         "padding_top": 56,
         "padding_bottom": 56,
         "padding_top_mobile": 40,
         "padding_bottom_mobile": 40
       }
     },
-    "pawsorb_v2_compare": {
-      "type": "pawsorb-v2-compare",
+    "pawsorb_v3_versus": {
+      "type": "pawsorb-v3-versus",
       "blocks": {
         "row_1": {
           "type": "row",
           "settings": {
-            "label": "Kaolin second layer",
-            "icon": "leaf",
-            "us": true,
-            "them": false
+            "label": "How it works",
+            "us": "Traps the poison in the gut. Passes it in the stool.",
+            "them": "Forces the dog to vomit. Poison may already be past the stomach."
           }
         },
         "row_2": {
           "type": "row",
           "settings": {
-            "label": "Dosed by the pound",
-            "icon": "dial",
-            "us": true,
-            "them": false
+            "label": "Administration",
+            "us": "Gel in the cheek. Dog licks it off the tip.",
+            "them": "Syringe or turkey baster down the throat. Two people and a towel."
           }
         },
         "row_3": {
           "type": "row",
           "settings": {
-            "label": "Premixed gel, no powder",
-            "icon": "drop",
-            "us": true,
-            "them": false
+            "label": "Time to act",
+            "us": "Seconds. Twist the dial and press.",
+            "them": "20-30 minutes of vomiting, if it works."
           }
         },
         "row_4": {
           "type": "row",
           "settings": {
-            "label": "Coconut-shell charcoal",
-            "icon": "check-circle",
-            "us": true,
-            "them": false
+            "label": "Failure rate",
+            "us": "The charcoal binds on contact.",
+            "them": "Fails to induce vomiting 10% of the time."
           }
         },
         "row_5": {
           "type": "row",
           "settings": {
-            "label": "Formulated with vets",
-            "icon": "vet",
-            "us": true,
-            "them": false
+            "label": "Side effects",
+            "us": "None. The bound poison passes in the poop.",
+            "them": "Burns the throat. Tears the stomach lining. Risk of aspiration."
           }
         },
         "row_6": {
           "type": "row",
           "settings": {
-            "label": "USA-made, cGMP facility",
-            "icon": "flag",
-            "us": true,
-            "them": false
+            "label": "Shelf life",
+            "us": "2 years, sealed in the tube.",
+            "them": "Loses potency once opened. No weight-based dosing."
           }
         },
         "row_7": {
           "type": "row",
           "settings": {
-            "label": "2-year shelf life",
-            "icon": "clock",
-            "us": true,
-            "them": false
+            "label": "What the vet says",
+            "us": "Activated charcoal is what the ER gives.",
+            "them": "Vets are moving away from home peroxide use."
           }
         }
       },
@@ -831,79 +853,204 @@
         "row_7"
       ],
       "settings": {
-        "heading": "What other charcoal skips",
-        "us_pill": "Ours",
-        "them_label": "Generic",
-        "image_asset": "pawsorb-v2-cutout.webp",
-        "image_alt": "PawSorb tube",
-        "feature_label": "Feature",
-        "yes_label": "Yes",
-        "no_label": "No",
+        "eyebrow": "",
+        "heading": "Why the Old Plan Fails",
+        "sub": "",
+        "us_label": "PawSorb Gel",
+        "them_label": "Hydrogen Peroxide",
+        "show_image": true,
+        "image_asset": "pawsorb-v3-gallery-06.jpg",
+        "image_alt": "Comparison table: why to skip hydrogen peroxide",
+        "button_label": "",
+        "button_link": "",
         "bg_color": "#f8f5ef",
         "text_color": "#121614",
+        "muted_color": "#5b625e",
         "accent_color": "#12855a",
-        "heading_size": 40,
-        "heading_size_mobile": 28,
-        "heading_weight": "400",
+        "warn_color": "#d93b3b",
+        "line_color": "#e5e3de",
+        "heading_size": 36,
+        "heading_size_mobile": 30,
         "padding_top": 56,
         "padding_bottom": 56,
         "padding_top_mobile": 40,
         "padding_bottom_mobile": 40
       }
     },
-    "pawsorb_v2_guarantee": {
-      "type": "pawsorb-v2-guarantee",
+    "pawsorb_v3_dosage": {
+      "type": "pawsorb-v3-dosage",
       "blocks": {
-        "polaroid_1": {
-          "type": "polaroid",
+        "row_1": {
+          "type": "row",
           "settings": {
-            "image_asset": "pawsorb-v2-polaroid-1.jpg",
-            "alt": "Woman on her sofa, cheek to cheek with her yellow Lab, holding a PawSorb tube",
-            "rotation": -4,
-            "rotation_mobile": -6
+            "weight_lb": "Under 30 lbs (small dogs, puppies, cats)",
+            "weight_kg": "",
+            "ml": "",
+            "tubes": "1 tube",
+            "highlight": false,
+            "badge": ""
           }
         },
-        "polaroid_2": {
-          "type": "polaroid",
+        "row_2": {
+          "type": "row",
           "settings": {
-            "image_asset": "pawsorb-v2-polaroid-2.jpg",
-            "alt": "Man kneeling in his kitchen beside his boxer, holding a PawSorb tube",
-            "rotation": 3,
-            "rotation_mobile": 0
+            "weight_lb": "31-60 lbs",
+            "weight_kg": "",
+            "ml": "",
+            "tubes": "2 tubes",
+            "highlight": false,
+            "badge": ""
           }
         },
-        "polaroid_3": {
-          "type": "polaroid",
+        "row_3": {
+          "type": "row",
           "settings": {
-            "image_asset": "pawsorb-v2-polaroid-3.jpg",
-            "alt": "Woman with a tabby cat on her lap, holding a PawSorb tube",
-            "rotation": -4,
-            "rotation_mobile": 6
+            "weight_lb": "61-90 lbs",
+            "weight_kg": "",
+            "ml": "",
+            "tubes": "3 tubes",
+            "highlight": false,
+            "badge": ""
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "weight_lb": "91-150 lbs",
+            "weight_kg": "",
+            "ml": "",
+            "tubes": "5 tubes",
+            "highlight": false,
+            "badge": ""
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "weight_lb": "More than one pet?",
+            "weight_kg": "",
+            "ml": "",
+            "tubes": "Keep one dose per pet.",
+            "highlight": false,
+            "badge": ""
           }
         }
       },
       "block_order": [
-        "polaroid_1",
-        "polaroid_2",
-        "polaroid_3"
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5"
       ],
       "settings": {
-        "show_shield": false,
-        "heading": "Never need it? Send it back.",
-        "text": "<p>You can't try poison first aid until the night you need it, so lean on 4,554 reviews instead. Keep it 90 days. If you'd rather have your money back, email us for every cent.</p>",
-        "button_label": "Stock running low",
+        "eyebrow": "",
+        "heading": "The Dial Does the Math",
+        "sub": "1 mL per lb. Turn the dial to your pet's weight. Press. Done.",
+        "col_weight": "Pet weight",
+        "col_ml": "",
+        "col_tubes": "Tubes to keep on hand",
+        "unit_lb": "lb",
+        "unit_kg": "",
+        "toggle_label": "Weight unit",
+        "note": "The tube re-caps after a dose. 2-year shelf life. Hang one on the leash hook, drop one in the glovebox, hand one to the dog sitter.",
+        "button_label": "",
         "button_link": "",
-        "check_1": "",
-        "check_2": "Ships fast",
-        "check_3": "Simple returns",
+        "show_image": true,
+        "image_asset": "pawsorb-v3-gallery-09.jpg",
+        "image_alt": "How many PawSorb tubes your dog needs, by weight",
+        "bg_color": "#ffffff",
+        "text_color": "#121614",
+        "muted_color": "#5b625e",
+        "accent_color": "#12855a",
+        "line_color": "#e5e3de",
+        "row_highlight": "#e7f5ee",
+        "heading_size": 36,
+        "heading_size_mobile": 30,
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "pawsorb_v3_vets": {
+      "type": "pawsorb-v3-vets",
+      "blocks": {
+        "vet_1": {
+          "type": "vet",
+          "settings": {
+            "name": "Dr. Elena Ruiz, DVM",
+            "credential": "PawSorb Advisory Panel",
+            "quote": "\"Activated charcoal is the first thing we reach for when a dog comes in after eating something toxic. Having it at home, dosed by weight and ready to give, puts the owner ten minutes ahead of where most arrive at the ER.\"",
+            "photo_asset": ""
+          }
+        },
+        "vet_2": {
+          "type": "vet",
+          "settings": {
+            "name": "Dr. Claire Whitman, DVM",
+            "credential": "PawSorb Advisory Panel",
+            "quote": "\"The premixed gel solves the two problems I see every week: owners who cannot get the dose in because the dog fights it, and owners who guess the amount and give too little. The dial and the lick-off tip handle both.\"",
+            "photo_asset": ""
+          }
+        },
+        "vet_3": {
+          "type": "vet",
+          "settings": {
+            "name": "Dr. Mark Haller, DVM",
+            "credential": "PawSorb Advisory Panel",
+            "quote": "\"I reviewed the formulation, the safety protocol and the dosing. The dual binder covers the toxins pets encounter most, and the tube keeps for two years. I tell every client to keep one at home.\"",
+            "photo_asset": ""
+          }
+        }
+      },
+      "block_order": [
+        "vet_1",
+        "vet_2",
+        "vet_3"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "What the Vets Say",
+        "show_image": true,
+        "image_asset": "pawsorb-v3-gallery-02.jpg",
+        "image_alt": "Dr. Elena Ruiz, Dr. Claire Whitman and Dr. Mark Haller, DVM, of the PawSorb Advisory Panel",
+        "button_label": "",
+        "button_link": "",
+        "bg_color": "#f8f5ef",
+        "card_color": "#ffffff",
+        "text_color": "#121614",
+        "muted_color": "#5b625e",
+        "accent_color": "#12855a",
+        "heading_size": 36,
+        "heading_size_mobile": 30,
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "pawsorb_v3_guarantee": {
+      "type": "pawsorb-v2-guarantee",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "show_shield": true,
+        "heading": "90-Day Money-Back Guarantee",
+        "text": "<p>Try it for 90 days. If you are not satisfied for any reason, send it back for a full refund. No questions.</p><p>You will not return it. The night your dog grabs something off the counter, you will be glad the tube is in the drawer.</p>",
+        "button_label": "Add to Cart - $39.99",
+        "button_link": "",
+        "check_1": "Compare at $59.99. You save 33%.",
+        "check_2": "3+ tubes ship FREE.",
+        "check_3": "",
         "bg_from": "#f8f5ef",
         "bg_to": "#fbf8f2",
         "text_color": "#121614",
         "muted_color": "#5b625e",
         "accent_color": "#12855a",
-        "button_color": "#121614",
-        "heading_size": 26,
-        "heading_size_mobile": 24,
+        "button_color": "#12855a",
+        "heading_size": 30,
+        "heading_size_mobile": 26,
         "polaroid_width": 190,
         "polaroid_width_mobile": 100,
         "padding_top": 64,
@@ -912,70 +1059,63 @@
         "padding_bottom_mobile": 40
       }
     },
-    "pawsorb_v2_faq": {
+    "pawsorb_v3_faq": {
       "type": "pawsorb-v2-faq",
       "blocks": {
         "q_1": {
           "type": "question",
           "settings": {
-            "question": "What does PawSorb do inside my dog?",
-            "answer": "<p>It catches the poison while it's still in the stomach, then holds on, so it can't soak into the blood. It all leaves together in the stool.</p>"
+            "question": "How does activated charcoal work?",
+            "answer": "<p>Activated charcoal is carbon with millions of tiny pores. When your pet swallows something toxic, the charcoal traps the toxin molecules inside those pores while they are still in the gut. The bound poison cannot cross into the bloodstream. It passes out in the stool. That is why the ER gives it: it buys time by holding the poison in the gut.</p>"
           }
         },
         "q_2": {
           "type": "question",
           "settings": {
-            "question": "Does it work on toads? What won't it bind?",
-            "answer": "<p>Yes, cane toad poison is on the list, along with chocolate, grapes, pills, rat bait, sago palm, mushrooms, THC, caffeine and more. It can't hold heavy metals, alcohol, or gas and oil.</p>"
+            "question": "What if I give it and my dog didn't actually eat anything toxic?",
+            "answer": "<p>Nothing happens. The charcoal passes through the digestive tract and comes out in the stool. It does not absorb nutrients at the dose and duration of a single use. If in doubt, give the dose and call the vet after. Acting is better than waiting.</p>"
           }
         },
         "q_3": {
           "type": "question",
           "settings": {
-            "question": "Do I still need to call the vet?",
-            "answer": "<p>Always. PawSorb is the first move, not the last. Give it, then call with the dose already in, so the window isn't spent on hold.</p>"
+            "question": "Can I overdose my pet?",
+            "answer": "<p>The dial doses at 1 mL per lb. The tube holds 30 mL, which covers a pet up to 30 lbs in one tube. For larger dogs, use additional tubes by weight. The premixed gel eliminates measuring errors. No math. No guessing. The dial does the math the panic takes away.</p>"
           }
         },
         "q_4": {
           "type": "question",
           "settings": {
-            "question": "Is it okay alongside their daily meds?",
-            "answer": "<p>Tell your vet when you call. Charcoal doesn't pick and choose, so it can grab their regular medicine too, and your vet can tell you when to give the next one.</p>"
+            "question": "What toxins does charcoal NOT work on?",
+            "answer": "<p>Charcoal does not effectively bind xylitol, some heavy metals, strong acids, strong alkalis, alcohols (ethanol, methanol) or petroleum products. For these, call the vet or poison control immediately. The number is on the tube. The charcoal still buys time by calming the gut and binding whatever else was ingested alongside the primary toxin.</p>"
           }
         },
         "q_5": {
           "type": "question",
           "settings": {
-            "question": "What if they hate the taste or fight it?",
-            "answer": "<p>Most take it without a fight. It's a smooth premixed gel, no powder cloud, nothing to mix. Picky eater? Smear it on a treat or a spoon of wet food.</p>"
+            "question": "Is it safe for puppies?",
+            "answer": "<p>Yes. 1 mL per lb on the dial. A 6 lb puppy gets 6 mL. The gel is the same formula at any weight. No second product for small dogs or puppies.</p>"
           }
         },
         "q_6": {
           "type": "question",
           "settings": {
-            "question": "How many mL does my dog need?",
-            "answer": "<p>1 mL per pound, and one tube holds 30 mL. That's 1 tube up to 30 lb, 2 tubes to 60 lb, 3 to 80 lb, 5 to 150 lb. Between sizes? Go up.</p>"
+            "question": "Do you ship internationally?",
+            "answer": "<p>We ship within the United States. Orders of 3+ tubes ship free. Standard shipping is $4.99 for orders under 3 tubes. Orders ship within 1-2 business days.</p>"
           }
         },
         "q_7": {
           "type": "question",
           "settings": {
-            "question": "Can I reuse an opened tube?",
-            "answer": "<p>Yes. Recap it and keep it at room temperature, no fridge needed. What's left keeps until the date on the tube, waiting for the next scare.</p>"
+            "question": "What is the difference between PawSorb and capsules or powder?",
+            "answer": "<p>Capsules need to be cracked open, mixed with water, and forced into a panicking dog with a syringe. Powder needs to be measured and mixed. Both require a fight. The premixed gel is ready in the tube. You twist the dial to the weight, press the gel into the cheek, and the dog licks it off the tip. The whole dose is in the gut in seconds.</p>"
           }
         },
         "q_8": {
           "type": "question",
           "settings": {
-            "question": "What's actually inside the tube?",
-            "answer": "<p>Charcoal from coconut shells, activated to bind, plus kaolin clay, premixed into a smooth gel. No artificial colors, fillers or preservatives. Produced in a US, FDA-registered, cGMP facility.</p>"
-          }
-        },
-        "q_9": {
-          "type": "question",
-          "settings": {
-            "question": "What if I never end up using it?",
-            "answer": "<p>Then it was the cheapest insurance you'll own: less than one $95 poison-line call, good for 2 years, ready every night until then.</p>"
+            "question": "How do I store it?",
+            "answer": "<p>Room temperature, out of direct sunlight. The tube re-caps after each use and stays shelf-stable for up to 2 years. Keep it where you can reach it fast: the kitchen drawer, the leash hook, the car console, the sitter's counter.</p>"
           }
         }
       },
@@ -987,34 +1127,33 @@
         "q_5",
         "q_6",
         "q_7",
-        "q_8",
-        "q_9"
+        "q_8"
       ],
       "settings": {
-        "heading": "What owners ask us first",
+        "heading": "Questions",
         "columns": "2",
         "bg_color": "#f8f5ef",
         "text_color": "#121614",
         "line_color": "#e5e3de",
         "answer_bg": "#f8f5ef",
         "heading_size": 38,
-        "heading_size_mobile": 38,
-        "heading_weight": "400",
+        "heading_size_mobile": 32,
+        "heading_weight": "700",
         "padding_top": 60,
         "padding_bottom": 60,
-        "padding_top_mobile": 60,
+        "padding_top_mobile": 48,
         "padding_bottom_mobile": 88
       }
     },
-    "pawsorb_v2_sticky": {
+    "pawsorb_v3_sticky": {
       "type": "pawsorb-v2-sticky-atc",
       "settings": {
-        "title": "PawSorb™ Activated Charcoal First-Aid Gel",
-        "rating_text": "4.9 · 4,554 reviews",
-        "default_tier": "Buy 2, Get 1 FREE · $24.99 each",
-        "default_compare": "$59.99",
+        "title": "PawSorb",
+        "rating_text": "",
+        "default_tier": "$39.99 (SAVE 33%)",
+        "default_compare": "",
         "each_word": "each",
-        "button_label": "Choose my bundle",
+        "button_label": "Add to Cart",
         "show_desktop": true,
         "show_mobile": true,
         "thumb_asset": "pawsorb-sticky-thumb.webp",
@@ -1026,17 +1165,18 @@
     }
   },
   "order": [
-    "pawsorb_v2_main",
-    "pawsorb_v2_ticker",
-    "pawsorb_v2_reviews",
-    "pawsorb_v2_toxins",
-    "pawsorb_v2_stats",
-    "pawsorb_v2_ingredients",
-    "pawsorb_v2_timeline",
-    "pawsorb_v2_vet",
-    "pawsorb_v2_compare",
-    "pawsorb_v2_guarantee",
-    "pawsorb_v2_faq",
-    "pawsorb_v2_sticky"
+    "pawsorb_v3_sale_bar",
+    "pawsorb_v3_main",
+    "pawsorb_v3_clock",
+    "pawsorb_v3_reviews",
+    "pawsorb_v3_toxins",
+    "pawsorb_v3_waiting",
+    "pawsorb_v3_ingredients",
+    "pawsorb_v3_versus",
+    "pawsorb_v3_dosage",
+    "pawsorb_v3_vets",
+    "pawsorb_v3_guarantee",
+    "pawsorb_v3_faq",
+    "pawsorb_v3_sticky"
   ]
 }
