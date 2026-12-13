@@ -12,15 +12,15 @@
     "pawsorb_hero": {
       "type": "pawsorb-home-hero",
       "settings": {
-        "heading": "Stop the poison before it reaches the blood.",
-        "subheading": "PawSorb is ER-style charcoal first aid, set by the pound and given at home in under 60 seconds.",
+        "heading": "He Grabbed It. The First Step Is in the Drawer.",
+        "subheading": "The gel traps poison in the gut. Your dog licks it off the tip. No fight.",
         "button_label": "Get PawSorb",
         "product_handle": "pawsorb",
-        "proof_line": "4.9 ★ from 4,554 reviews · 90-day guarantee",
+        "proof_line": "4.8/5 · 115,000+ dogs safeguarded · 90-day guarantee",
         "image_asset": "pawsorb-home-hero.jpg",
         "image_alt": "Woman at the back door at night giving a golden retriever the PawSorb tube",
-        "chip_1": "1 mL per lb",
-        "chip_2": "Under 60 seconds"
+        "chip_1": "Licks It Right Off",
+        "chip_2": "Dogs and Cats"
       }
     },
     "pawsorb_offer": {
@@ -56,7 +56,7 @@
           "type": "tier",
           "settings": {
             "title": "Buy 2, Get 1 FREE",
-            "label": "Dogs 61–80lbs",
+            "label": "Dogs 61–90lbs",
             "shipping": "FREE shipping",
             "free": true,
             "badge": "MOST POPULAR",
@@ -69,7 +69,7 @@
           "type": "tier",
           "settings": {
             "title": "Buy 3, Get 2 FREE",
-            "label": "Dogs 81–150lbs",
+            "label": "Dogs 91–150lbs",
             "shipping": "FREE shipping",
             "free": true,
             "badge": "",
@@ -100,139 +100,14 @@
         "tier_5"
       ],
       "settings": {
-        "heading": "Most homes keep three.",
-        "body": "Buy 2, get 1 FREE: 3 tubes at $24.99 each with FREE shipping. Covers one dog to 80 lb, or one for the car, the kitchen and Mom's place.",
+        "heading": "Holiday Sale: Up to 75% Off",
+        "body": "Most homes keep three: one for the kitchen, one for the car, one for the sitter. 3 tubes cover one dog up to 90 lbs, with FREE shipping.",
         "badge": "MOST POPULAR",
         "button_label": "Pick my tubes",
         "product_handle": "pawsorb",
         "trust_line": "90-day money-back guarantee · Fast US shipping",
         "image_asset": "pawsorb-home-offer.webp",
         "image_alt": "Three PawSorb tubes"
-      }
-    },
-    "pawsorb_toxins": {
-      "type": "pawsorb-home-toxins",
-      "blocks": {
-        "tile_1": {
-          "type": "tile",
-          "settings": {
-            "title": "Cane toads",
-            "icon": "toad",
-            "image_asset": "pawsorb-toad-feature.jpg"
-          }
-        },
-        "tile_2": {
-          "type": "tile",
-          "settings": {
-            "title": "Chocolate",
-            "icon": "chocolate",
-            "image_asset": "pawsorb-toxin-chocolate.jpg"
-          }
-        },
-        "tile_3": {
-          "type": "tile",
-          "settings": {
-            "title": "Grapes & raisins",
-            "icon": "grapes",
-            "image_asset": "pawsorb-toxin-grapes.jpg"
-          }
-        },
-        "tile_4": {
-          "type": "tile",
-          "settings": {
-            "title": "Dropped pills",
-            "icon": "pills",
-            "image_asset": "pawsorb-toxin-meds.jpg"
-          }
-        },
-        "tile_5": {
-          "type": "tile",
-          "settings": {
-            "title": "Sago palm",
-            "icon": "plant",
-            "image_asset": "pawsorb-toxin-sago.jpg"
-          }
-        },
-        "tile_6": {
-          "type": "tile",
-          "settings": {
-            "title": "Rat bait",
-            "icon": "bait",
-            "image_asset": "pawsorb-toxin-rodenticide.jpg"
-          }
-        },
-        "tile_7": {
-          "type": "tile",
-          "settings": {
-            "title": "Wild mushrooms",
-            "icon": "mushroom",
-            "image_asset": "pawsorb-toxin-mushrooms.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "tile_1",
-        "tile_2",
-        "tile_3",
-        "tile_4",
-        "tile_5",
-        "tile_6",
-        "tile_7"
-      ],
-      "settings": {
-        "heading": "What your dog finds, PawSorb binds.",
-        "footer_line": "Plus caffeine, THC, nicotine, onions and moldy food."
-      }
-    },
-    "pawsorb_steps": {
-      "type": "pawsorb-home-steps",
-      "blocks": {
-        "step_1": {
-          "type": "step",
-          "settings": {
-            "title": "Wipe",
-            "text": "Toad? Wipe the gums with a damp cloth, front to back.",
-            "icon": "wipe",
-            "image_asset": "pawsorb-step-1-wipe.jpg"
-          }
-        },
-        "step_2": {
-          "type": "step",
-          "settings": {
-            "title": "Dial",
-            "text": "Twist until the ring shows his pounds. 1 mL per lb, done.",
-            "icon": "dial",
-            "image_asset": "pawsorb-step-2-dial.jpg"
-          }
-        },
-        "step_3": {
-          "type": "step",
-          "settings": {
-            "title": "Squeeze",
-            "text": "Tip behind the back teeth, press. Picky eater? Smear it on a treat.",
-            "icon": "squeeze",
-            "image_asset": "pawsorb-step-3-squeeze.jpg"
-          }
-        },
-        "step_4": {
-          "type": "step",
-          "settings": {
-            "title": "Call",
-            "text": "Now phone the vet or a poison line, with the help already in.",
-            "icon": "phone",
-            "image_asset": "pawsorb-step-4-call.jpg"
-          }
-        }
-      },
-      "block_order": [
-        "step_1",
-        "step_2",
-        "step_3",
-        "step_4"
-      ],
-      "settings": {
-        "heading": "Four moves. One minute. Then the vet.",
-        "footer_line": "Anyone in your house can do it."
       }
     },
     "pawsorb_proof": {
@@ -287,80 +162,16 @@
       ],
       "settings": {
         "heading": "Real scares. Dogs still here.",
-        "rating_line": "4.9 average · 4,554 reviews",
+        "rating_line": "4.8/5 · 115,000+ dogs safeguarded",
         "verified_label": "Verified buyer",
         "button_label": "Read more stories",
         "product_handle": "pawsorb"
-      }
-    },
-    "pawsorb_guarantee": {
-      "type": "pawsorb-home-guarantee",
-      "settings": {
-        "heading": "If you never need it, send it back.",
-        "body": "90 days, full refund, no questions. Fast tracked US shipping.",
-        "chip_1": "90-day money-back guarantee",
-        "chip_2": "Fast US shipping",
-        "button_label": "Get PawSorb",
-        "product_handle": "pawsorb",
-        "seal_top": "MONEY-BACK",
-        "seal_bottom": "GUARANTEE",
-        "seal_number": "90",
-        "seal_unit": "DAYS",
-        "image_asset": "pawsorb-home-guarantee.jpg",
-        "image_alt": "Open shipping box with a PawSorb tube on a porch"
-      }
-    },
-    "pawsorb_faq": {
-      "type": "pawsorb-home-faq",
-      "blocks": {
-        "question_1": {
-          "type": "question",
-          "settings": {
-            "question": "What if I never use it?",
-            "answer": "<p>That's the best outcome. It's good for 2 years, and you have 90 days to return it for a full refund.</p>"
-          }
-        },
-        "question_2": {
-          "type": "question",
-          "settings": {
-            "question": "How many tubes for my dog?",
-            "answer": "<p>1 mL per pound, 30 mL per tube. Keep 1 tube under 30 lb, 2 for 31–60 lb, 3 for 61–80 lb, 5 for 81–150 lb, and 10 for a house with several dogs. Two dogs? Add their weights.</p>"
-          }
-        },
-        "question_3": {
-          "type": "question",
-          "settings": {
-            "question": "Is it safe for small dogs, puppies and cats?",
-            "answer": "<p>Yes. The dial sets the dose to the pound, so a 6 lb puppy or a cat gets 6 mL. Nothing to guess.</p>"
-          }
-        },
-        "question_4": {
-          "type": "question",
-          "settings": {
-            "question": "Should I still call the vet?",
-            "answer": "<p>Always. Give PawSorb first so you're not losing the window on hold, then phone your vet or a poison line.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "question_1",
-        "question_2",
-        "question_3",
-        "question_4"
-      ],
-      "settings": {
-        "heading": "Quick answers",
-        "open_first": true
       }
     }
   },
   "order": [
     "pawsorb_hero",
-    "pawsorb_offer",
-    "pawsorb_toxins",
-    "pawsorb_steps",
     "pawsorb_proof",
-    "pawsorb_guarantee",
-    "pawsorb_faq"
+    "pawsorb_offer"
   ]
 }

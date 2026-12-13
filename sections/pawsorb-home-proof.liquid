@@ -31,6 +31,22 @@
         </figure>
       {%- endfor -%}
     </div>
+    {%- assign ps_n = section.blocks | where: 'type', 'review' | size -%}
+    {%- if ps_n > 1 -%}
+      <div class="pawsorb-hp__dots" data-ps-dots>
+        {%- for i in (1..ps_n) -%}<button type="button" class="pawsorb-hp__dot{% if forloop.first %} is-active{% endif %}" aria-label="Review {{ i }}"></button>{%- endfor -%}
+      </div>
+      <script>
+        (function(){
+          var root=document.currentScript.closest('section'); if(!root) return;
+          var rail=root.querySelector('.pawsorb-hp__list'), dots=[].slice.call(root.querySelectorAll('.pawsorb-hp__dot'));
+          if(!rail||!dots.length) return;
+          function idx(){ var w=rail.clientWidth||1; return Math.round(rail.scrollLeft/w); }
+          rail.addEventListener('scroll',function(){ var i=idx(); dots.forEach(function(d,k){ d.classList.toggle('is-active',k===i); }); },{passive:true});
+          dots.forEach(function(d,k){ d.addEventListener('click',function(){ var c=rail.children[k]; if(c) rail.scrollTo({left:c.offsetLeft-rail.offsetLeft-16,behavior:'smooth'}); }); });
+        })();
+      </script>
+    {%- endif -%}
     {%- if section.settings.button_label != blank -%}
       <div class="pawsorb-h__center pawsorb-hp__cta"><a class="pawsorb-h__btn pawsorb-h__btn--ghost" href="{{ ps_url }}">{{ section.settings.button_label }}</a></div>
     {%- endif -%}
@@ -38,6 +54,14 @@
 </section>
 
 {% stylesheet %}
+  /* mobile: one full review per view, no peek of the next; dots below (operator 2026-12-13) */
+  @media (max-width: 749px) {
+    .pawsorb-hp__list > .pawsorb-hp__card { flex: 0 0 100%; width: 100%; max-width: none; }
+    .pawsorb-hp__dots { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+    .pawsorb-hp__dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: #c9d6cf; cursor: pointer; }
+    .pawsorb-hp__dot.is-active { background: #12855A; width: 20px; border-radius: 4px; }
+  }
+  @media (min-width: 750px) { .pawsorb-hp__dots { display: none; } }
 .pawsorb-hp__rating{text-align:center;margin:0 0 20px;font-size:15px;color:#5D6A63}
 .pawsorb-hp__rating span{color:#F5B400;letter-spacing:1px}
 .pawsorb-hp__card{width:78%;max-width:320px;margin:0;background:#fff;border:1px solid #DCE6E0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
