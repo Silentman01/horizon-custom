@@ -97,6 +97,7 @@
             "cat_no": "No",
             "cat_tubes": 1,
             "show_label": "Show My Bundle",
+            "auto_result": false,
             "result_eyebrow": "",
             "headline": "Your [pets]. [qty] [tubes]. Covered.",
             "pets_dog_one": "Dog",

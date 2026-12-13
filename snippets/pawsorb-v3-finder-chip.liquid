@@ -1,0 +1,25 @@
+{%- doc -%}
+  One tap card of the v3 bundle finder: image on top (image_picker, else the theme asset), label under it.
+  The radio input stays the real control (keyboard and screen readers); the card is its styled label.
+  @param {string} name - radio group name
+  @param {string} value - radio value
+  @param {string} label - visible label
+  @param {string} [note] - small line under the label
+  @param {object} [image] - image_picker value
+  @param {string} [asset] - theme asset file used when no image is picked
+  @param {string} [modifier] - extra class suffix, e.g. "more"
+{%- enddoc -%}
+<label class="pawsorb-v3-bf__chip{% if modifier != blank %} pawsorb-v3-bf__chip--{{ modifier }}{% endif %}">
+  <input type="radio" name="{{ name }}" value="{{ value }}">
+  <span class="pawsorb-v3-bf__card-in">
+    <span class="pawsorb-v3-bf__pic" aria-hidden="true">
+      {%- if image != blank -%}
+        {{ image | image_url: width: 300 | image_tag: loading: 'lazy', alt: '', width: 150, height: 150, sizes: '(min-width: 750px) 120px, 30vw', widths: '150, 225, 300' }}
+      {%- elsif asset != blank -%}
+        <img src="{{ asset | asset_url }}" alt="" width="150" height="150" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('is-empty'); this.remove();">
+      {%- endif -%}
+      <span class="pawsorb-v3-bf__tick">{% render 'pawsorb-icon', name: 'check', size: 14 %}</span>
+    </span>
+    <span class="pawsorb-v3-bf__lbl"><strong>{{ label }}</strong>{%- if note != blank -%}<em>{{ note }}</em>{%- endif -%}</span>
+  </span>
+</label>
