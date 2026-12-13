@@ -1086,10 +1086,10 @@
       "settings": {
         "title": "PawSorb",
         "rating_text": "",
-        "default_tier": "$39.99 (SAVE 33%)",
-        "default_compare": "",
+        "default_tier": "Buy 3 · $74.99",
+        "default_compare": "$179.97",
         "each_word": "each",
-        "button_label": "Add to Cart",
+        "button_label": "Choose My Bundle",
         "show_desktop": true,
         "show_mobile": true,
         "thumb_asset": "pawsorb-sticky-thumb.webp",
