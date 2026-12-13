@@ -1,0 +1,211 @@
+{%- assign ss = section.settings -%}
+{%- liquid
+  assign has_img = false
+  if ss.show_image
+    if ss.image != blank or ss.image_asset != blank
+      assign has_img = true
+    endif
+  endif
+  assign cta_scroll = false
+  if ss.button_label != blank and ss.button_link == blank
+    assign cta_scroll = true
+  endif
+  assign acc_tint = ss.accent_color | color_modify: 'alpha', 0.09
+  assign warn_tint = ss.warn_color | color_modify: 'alpha', 0.12
+-%}
+<div
+  class="pawsorb-v3-vs{% if has_img %} pawsorb-v3-vs--img{% endif %}"
+  style="--pawsorb-v3-vs-bg: {{ ss.bg_color }}; --pawsorb-v3-vs-ink: {{ ss.text_color }}; --pawsorb-v3-vs-mut: {{ ss.muted_color }}; --pawsorb-v3-vs-acc: {{ ss.accent_color }}; --pawsorb-v3-vs-acct: {{ acc_tint }}; --pawsorb-v3-vs-warn: {{ ss.warn_color }}; --pawsorb-v3-vs-warnt: {{ warn_tint }}; --pawsorb-v3-vs-line: {{ ss.line_color }}; --pawsorb-v3-vs-h: {{ ss.heading_size }}px; --pawsorb-v3-vs-hm: {{ ss.heading_size_mobile }}px; --pawsorb-v3-vs-pt: {{ ss.padding_top }}px; --pawsorb-v3-vs-pb: {{ ss.padding_bottom }}px; --pawsorb-v3-vs-ptm: {{ ss.padding_top_mobile }}px; --pawsorb-v3-vs-pbm: {{ ss.padding_bottom_mobile }}px;"
+>
+  <div class="pawsorb-v3-vs__intro">
+    {%- if ss.eyebrow != blank -%}<p class="pawsorb-v3-vs__eye">{{ ss.eyebrow }}</p>{%- endif -%}
+    {%- if ss.heading != blank -%}<h2 class="pawsorb-v3-vs__h">{{ ss.heading }}</h2>{%- endif -%}
+    {%- if ss.sub != blank -%}<p class="pawsorb-v3-vs__sub">{{ ss.sub | newline_to_br }}</p>{%- endif -%}
+  </div>
+
+  <div class="pawsorb-v3-vs__grid">
+    {%- if has_img -%}
+      <div class="pawsorb-v3-vs__media">
+        {%- if ss.image != blank -%}
+          {{ ss.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: ss.image_alt, sizes: '(min-width: 990px) 400px, 100vw', widths: '400, 600, 800, 1000, 1200' }}
+        {%- else -%}
+          <img src="{{ ss.image_asset | asset_url }}" alt="{{ ss.image_alt | escape }}" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.parentNode.hidden = true">
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="pawsorb-v3-vs__main">
+      <table class="pawsorb-v3-vs__table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <td role="cell" class="pawsorb-v3-vs__lab"></td>
+            <th scope="col" role="columnheader" class="pawsorb-v3-vs__us">
+              <span class="pawsorb-v3-vs__colh">{% render 'pawsorb-icon', name: 'check-circle', size: 16 %}<span>{{ ss.us_label }}</span></span>
+            </th>
+            <th scope="col" role="columnheader" class="pawsorb-v3-vs__them">
+              <span class="pawsorb-v3-vs__colh">{% render 'pawsorb-icon', name: 'cross', size: 14 %}<span>{{ ss.them_label }}</span></span>
+            </th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {%- for block in section.blocks -%}
+            {%- assign bs = block.settings -%}
+            <tr role="row" class="pawsorb-v3-vs__row" {{ block.shopify_attributes }}>
+              <th scope="row" role="rowheader" class="pawsorb-v3-vs__lab">{{ bs.label }}</th>
+              <td role="cell" class="pawsorb-v3-vs__us">
+                <span class="pawsorb-v3-vs__mini" aria-hidden="true">{{ ss.us_label }}</span>
+                <span class="pawsorb-v3-vs__cell"><span class="pawsorb-v3-vs__yes">{% render 'pawsorb-icon', name: 'check', size: 12 %}</span><span class="pawsorb-v3-vs__txt">{{ bs.us | newline_to_br }}</span></span>
+              </td>
+              <td role="cell" class="pawsorb-v3-vs__them">
+                <span class="pawsorb-v3-vs__mini" aria-hidden="true">{{ ss.them_label }}</span>
+                <span class="pawsorb-v3-vs__cell"><span class="pawsorb-v3-vs__no">{% render 'pawsorb-icon', name: 'cross', size: 10 %}</span><span class="pawsorb-v3-vs__txt">{{ bs.them | newline_to_br }}</span></span>
+              </td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+
+      {%- if ss.button_label != blank -%}
+        <div class="pawsorb-v3-vs__foot">
+          {%- if cta_scroll -%}
+            <a class="pawsorb-v3-vs__btn" href="#pawsorb-bundle-picker" data-pawsorb-cta>{{ ss.button_label }}</a>
+          {%- else -%}
+            <a class="pawsorb-v3-vs__btn" href="{{ ss.button_link }}">{{ ss.button_label }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{%- if cta_scroll -%}<script src="{{ 'pawsorb-core.js' | asset_url }}" defer></script>{%- endif -%}
+
+{% stylesheet %}
+  .pawsorb-v3-vs { padding: var(--pawsorb-v3-vs-pt, 64px) 16px var(--pawsorb-v3-vs-pb, 64px); background: var(--pawsorb-v3-vs-bg, #F8F5EF); color: var(--pawsorb-v3-vs-ink, #121614); font-family: var(--font-body--family); }
+  .pawsorb-v3-vs p { margin: 0; }
+  .pawsorb-v3-vs [hidden] { display: none !important; }
+  .pawsorb-v3-vs__intro { max-width: 720px; margin: 0 auto 32px; text-align: center; }
+  .pawsorb-v3-vs__eye { margin-bottom: 12px !important; font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; color: var(--pawsorb-v3-vs-acc, #12855A); }
+  .pawsorb-v3-vs__h { margin: 0; font-family: var(--font-body--family); font-weight: 400; font-size: var(--pawsorb-v3-vs-h, 40px); line-height: 1.15; letter-spacing: -.02em; }
+  .pawsorb-v3-vs__sub { max-width: 560px; margin: 14px auto 0 !important; font-size: 16px; line-height: 1.6; letter-spacing: -.2px; color: var(--pawsorb-v3-vs-mut, #5B625E); }
+  .pawsorb-v3-vs__grid { max-width: 860px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
+  .pawsorb-v3-vs--img .pawsorb-v3-vs__grid { max-width: 1140px; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 48px; }
+  .pawsorb-v3-vs__media { position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #F1ECE3; }
+  .pawsorb-v3-vs__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pawsorb-v3-vs__table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  .pawsorb-v3-vs__table th, .pawsorb-v3-vs__table td { padding: 16px 18px; vertical-align: top; text-align: left; font-weight: 400; overflow-wrap: break-word; }
+  .pawsorb-v3-vs__table thead th { padding-top: 14px; padding-bottom: 14px; vertical-align: bottom; font-size: 13px; font-weight: 700; line-height: 1.25; letter-spacing: .06em; text-transform: uppercase; }
+  .pawsorb-v3-vs__table tbody th, .pawsorb-v3-vs__table tbody td { border-top: 1px solid var(--pawsorb-v3-vs-line, #D9D3C7); font-size: 15.5px; line-height: 1.45; }
+  .pawsorb-v3-vs__lab { width: 28%; }
+  .pawsorb-v3-vs__us, .pawsorb-v3-vs__them { width: 36%; }
+  .pawsorb-v3-vs__table tbody .pawsorb-v3-vs__lab { font-weight: 600; }
+  .pawsorb-v3-vs__table .pawsorb-v3-vs__us { background: var(--pawsorb-v3-vs-acct, rgba(18, 133, 90, .09)); border-left: 2px solid var(--pawsorb-v3-vs-acc, #12855A); border-right: 2px solid var(--pawsorb-v3-vs-acc, #12855A); }
+  .pawsorb-v3-vs__table tbody td.pawsorb-v3-vs__us { border-top-color: rgba(18, 133, 90, .18); }
+  .pawsorb-v3-vs__table thead .pawsorb-v3-vs__us { border-top: 2px solid var(--pawsorb-v3-vs-acc, #12855A); border-radius: 16px 16px 0 0; background: var(--pawsorb-v3-vs-acc, #12855A); color: #fff; }
+  .pawsorb-v3-vs__table tbody tr:last-child .pawsorb-v3-vs__us { border-bottom: 2px solid var(--pawsorb-v3-vs-acc, #12855A); border-radius: 0 0 16px 16px; }
+  .pawsorb-v3-vs__table thead .pawsorb-v3-vs__them { color: var(--pawsorb-v3-vs-mut, #5B625E); }
+  .pawsorb-v3-vs__table tbody .pawsorb-v3-vs__them { color: var(--pawsorb-v3-vs-mut, #5B625E); }
+  .pawsorb-v3-vs__colh { display: inline-flex; align-items: center; gap: 7px; }
+  .pawsorb-v3-vs__colh .pawsorb-icon { flex: 0 0 auto; stroke-width: 2.2; }
+  .pawsorb-v3-vs__them .pawsorb-v3-vs__colh .pawsorb-icon { color: var(--pawsorb-v3-vs-warn, #D64545); stroke-width: 2.6; }
+  .pawsorb-v3-vs__cell { display: flex; align-items: flex-start; gap: 10px; }
+  .pawsorb-v3-vs__yes, .pawsorb-v3-vs__no { flex: 0 0 auto; display: inline-grid; place-items: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; }
+  .pawsorb-v3-vs__yes { background: var(--pawsorb-v3-vs-acc, #12855A); color: #fff; }
+  .pawsorb-v3-vs__yes .pawsorb-icon { stroke-width: 3; }
+  .pawsorb-v3-vs__no { background: var(--pawsorb-v3-vs-warnt, rgba(214, 69, 69, .12)); color: var(--pawsorb-v3-vs-warn, #D64545); }
+  .pawsorb-v3-vs__no .pawsorb-icon { stroke-width: 3.2; }
+  .pawsorb-v3-vs__txt { min-width: 0; }
+  .pawsorb-v3-vs__mini { display: none; }
+  .pawsorb-v3-vs__foot { margin-top: 28px; display: flex; justify-content: center; }
+  .pawsorb-v3-vs__btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; max-width: 380px; min-height: 56px; padding: 0 28px; border-radius: 32px; background: var(--pawsorb-v3-vs-acc, #12855A); color: #fff; font-size: 16px; font-weight: 700; line-height: 1.2; text-decoration: none; box-sizing: border-box; transition: filter .15s ease; }
+  .pawsorb-v3-vs__btn:hover { filter: brightness(1.08); }
+  .pawsorb-v3-vs__btn:focus-visible { outline: 2px solid var(--pawsorb-v3-vs-ink, #121614); outline-offset: 3px; }
+  @media screen and (max-width: 989px) {
+    .pawsorb-v3-vs--img .pawsorb-v3-vs__grid { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px; }
+    .pawsorb-v3-vs__table th, .pawsorb-v3-vs__table td { padding: 14px 12px; }
+  }
+  @media screen and (max-width: 749px) {
+    .pawsorb-v3-vs { padding: var(--pawsorb-v3-vs-ptm, 44px) 16px var(--pawsorb-v3-vs-pbm, 44px); letter-spacing: -.3px; }
+    .pawsorb-v3-vs__intro { margin-bottom: 22px; }
+    .pawsorb-v3-vs__eye { font-size: 11px; }
+    .pawsorb-v3-vs__h { font-size: var(--pawsorb-v3-vs-hm, 30px); line-height: 1.1; letter-spacing: -.9px; }
+    .pawsorb-v3-vs__sub { font-size: 14px; line-height: 1.5; }
+    .pawsorb-v3-vs__grid, .pawsorb-v3-vs--img .pawsorb-v3-vs__grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .pawsorb-v3-vs__media { aspect-ratio: 4 / 3; border-radius: 12px; }
+    .pawsorb-v3-vs__table, .pawsorb-v3-vs__table tbody, .pawsorb-v3-vs__table tr { display: block; width: 100%; }
+    .pawsorb-v3-vs__table thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .pawsorb-v3-vs__row { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-bottom: 12px; border: 1px solid var(--pawsorb-v3-vs-line, #D9D3C7); border-radius: 14px; overflow: hidden; background: #fff; }
+    .pawsorb-v3-vs__row:last-child { margin-bottom: 0; }
+    .pawsorb-v3-vs__table tbody th, .pawsorb-v3-vs__table tbody td { display: block; width: auto; padding: 12px; border: 0 !important; border-radius: 0 !important; font-size: 13.5px; line-height: 1.4; }
+    .pawsorb-v3-vs__table tbody .pawsorb-v3-vs__lab { grid-column: 1 / -1; padding: 12px 14px 10px; border-bottom: 1px solid var(--pawsorb-v3-vs-line, #D9D3C7) !important; font-size: 14.5px; }
+    .pawsorb-v3-vs__table tbody .pawsorb-v3-vs__us { background: var(--pawsorb-v3-vs-acct, rgba(18, 133, 90, .09)); box-shadow: inset 0 3px 0 var(--pawsorb-v3-vs-acc, #12855A); color: var(--pawsorb-v3-vs-ink, #121614); }
+    .pawsorb-v3-vs__table tbody .pawsorb-v3-vs__them { border-left: 1px solid var(--pawsorb-v3-vs-line, #D9D3C7) !important; }
+    .pawsorb-v3-vs__mini { display: block; margin-bottom: 6px; font-size: 10.5px; font-weight: 700; line-height: 1.2; letter-spacing: .06em; text-transform: uppercase; }
+    .pawsorb-v3-vs__us .pawsorb-v3-vs__mini { color: var(--pawsorb-v3-vs-acc, #12855A); }
+    .pawsorb-v3-vs__them .pawsorb-v3-vs__mini { color: var(--pawsorb-v3-vs-mut, #5B625E); }
+    .pawsorb-v3-vs__cell { gap: 7px; }
+    .pawsorb-v3-vs__yes, .pawsorb-v3-vs__no { width: 18px; height: 18px; }
+    .pawsorb-v3-vs__foot { margin-top: 22px; }
+    .pawsorb-v3-vs__btn { max-width: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PawSorb v3 versus",
+  "tag": "section",
+  "class": "pawsorb-v3-section-vs",
+  "max_blocks": 10,
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "limit": 10,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Row label", "default": "When it works" },
+        { "type": "textarea", "id": "us", "label": "Our text", "default": "Right away, at home." },
+        { "type": "textarea", "id": "them", "label": "Their text", "default": "After the drive to the ER." }
+      ]
+    }
+  ],
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The old plan" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why the old plan fails" },
+    { "type": "textarea", "id": "sub", "label": "Sub", "default": "Side by side, row by row." },
+    { "type": "text", "id": "us_label", "label": "Our column label", "default": "PawSorb" },
+    { "type": "text", "id": "them_label", "label": "Their column label", "default": "The old plan" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get PawSorb", "info": "Leave blank to hide the button." },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Blank: scrolls to the bundle picker." },
+    { "type": "header", "content": "Image" },
+    { "type": "checkbox", "id": "show_image", "label": "Show the image", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Image theme file", "default": "pawsorb-v3-gallery-06.jpg", "info": "File in assets/, used when no image is picked." },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "PawSorb tube next to a dog" },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F8F5EF" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#121614" },
+    { "type": "color", "id": "muted_color", "label": "Muted text, their column", "default": "#5B625E" },
+    { "type": "color", "id": "accent_color", "label": "Our column, checks, button", "default": "#12855A" },
+    { "type": "color", "id": "warn_color", "label": "Cross marks", "default": "#D64545" },
+    { "type": "color", "id": "line_color", "label": "Lines and card borders", "default": "#D9D3C7" },
+    { "type": "header", "content": "Type and spacing" },
+    { "type": "range", "id": "heading_size", "label": "Heading size (desktop)", "min": 20, "max": 56, "step": 1, "unit": "px", "default": 40 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Heading size (mobile)", "min": 18, "max": 44, "step": 1, "unit": "px", "default": 30 },
+    { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 44 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 44 }
+  ],
+  "presets": [
+    {
+      "name": "PawSorb v3 versus (old plan)",
+      "blocks": [
+        { "type": "row", "settings": { "label": "When it works", "us": "Right away, at home.", "them": "After the drive to the ER." } },
+        { "type": "row", "settings": { "label": "How you give it", "us": "Your dog licks it off the tip.", "them": "Mix powder, force it down." } },
+        { "type": "row", "settings": { "label": "What is inside", "us": "Charcoal plus kaolin.", "them": "Charcoal only." } },
+        { "type": "row", "settings": { "label": "Dose", "us": "Set by weight.", "them": "Guesswork." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

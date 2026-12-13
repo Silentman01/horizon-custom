@@ -1,0 +1,213 @@
+{%- assign ss = section.settings -%}
+{%- liquid
+  assign has_img = false
+  if ss.show_image
+    if ss.image != blank or ss.image_asset != blank
+      assign has_img = true
+    endif
+  endif
+  assign cta_scroll = false
+  if ss.button_label != blank and ss.button_link == blank
+    assign cta_scroll = true
+  endif
+-%}
+<div
+  class="pawsorb-v3-wait{% if has_img %} pawsorb-v3-wait--img{% endif %}"
+  style="--pawsorb-v3-wait-bg: {{ ss.bg_color }}; --pawsorb-v3-wait-ink: {{ ss.text_color }}; --pawsorb-v3-wait-mut: {{ ss.muted_color }}; --pawsorb-v3-wait-acc: {{ ss.accent_color }}; --pawsorb-v3-wait-warn: {{ ss.warn_color }}; --pawsorb-v3-wait-h: {{ ss.heading_size }}px; --pawsorb-v3-wait-hm: {{ ss.heading_size_mobile }}px; --pawsorb-v3-wait-pt: {{ ss.padding_top }}px; --pawsorb-v3-wait-pb: {{ ss.padding_bottom }}px; --pawsorb-v3-wait-ptm: {{ ss.padding_top_mobile }}px; --pawsorb-v3-wait-pbm: {{ ss.padding_bottom_mobile }}px;"
+>
+  <div class="pawsorb-v3-wait__intro">
+    {%- if ss.eyebrow != blank -%}<p class="pawsorb-v3-wait__eye">{{ ss.eyebrow }}</p>{%- endif -%}
+    {%- if ss.heading != blank -%}<h2 class="pawsorb-v3-wait__h">{{ ss.heading }}</h2>{%- endif -%}
+    {%- if ss.text != blank -%}<div class="pawsorb-v3-wait__txt">{{ ss.text }}</div>{%- endif -%}
+  </div>
+
+  <div class="pawsorb-v3-wait__grid">
+    <div class="pawsorb-v3-wait__main">
+      {%- if ss.er_price != blank or ss.our_price != blank -%}
+      <div class="pawsorb-v3-wait__cards">
+        <div class="pawsorb-v3-wait__card pawsorb-v3-wait__card--er">
+          <p class="pawsorb-v3-wait__lab"><span class="pawsorb-v3-wait__ic" aria-hidden="true">{% render 'pawsorb-icon', name: 'clock', size: 16 %}</span>{{ ss.er_label }}</p>
+          {%- if ss.er_price != blank -%}<p class="pawsorb-v3-wait__price">{{ ss.er_price }}</p>{%- endif -%}
+          {%- if ss.er_note != blank -%}<p class="pawsorb-v3-wait__note">{{ ss.er_note }}</p>{%- endif -%}
+        </div>
+        <div class="pawsorb-v3-wait__card pawsorb-v3-wait__card--us">
+          <p class="pawsorb-v3-wait__lab"><span class="pawsorb-v3-wait__ic" aria-hidden="true">{% render 'pawsorb-icon', name: 'shield', size: 16 %}</span>{{ ss.our_label }}</p>
+          {%- if ss.our_price != blank -%}<p class="pawsorb-v3-wait__price">{{ ss.our_price }}</p>{%- endif -%}
+          {%- if ss.our_note != blank -%}<p class="pawsorb-v3-wait__note">{{ ss.our_note }}</p>{%- endif -%}
+        </div>
+      </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="pawsorb-v3-wait__stats">
+          {%- for block in section.blocks -%}
+            <li class="pawsorb-v3-wait__stat" {{ block.shopify_attributes }}>
+              {%- if block.settings.number != blank -%}<span class="pawsorb-v3-wait__num">{{ block.settings.number }}</span>{%- endif -%}
+              {%- if block.settings.label != blank -%}<span class="pawsorb-v3-wait__slab">{{ block.settings.label }}</span>{%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if ss.math_line != blank -%}<p class="pawsorb-v3-wait__math">{{ ss.math_line }}</p>{%- endif -%}
+    </div>
+
+    {%- if has_img -%}
+      <div class="pawsorb-v3-wait__media">
+        {%- if ss.image != blank -%}
+          {{ ss.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: ss.image_alt, sizes: '(min-width: 990px) 440px, 100vw', widths: '400, 600, 800, 1000, 1200' }}
+        {%- else -%}
+          <img src="{{ ss.image_asset | asset_url }}" alt="{{ ss.image_alt | escape }}" width="1200" height="1200" loading="lazy" decoding="async" onerror="this.parentNode.hidden = true">
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if ss.button_label != blank or ss.source != blank -%}
+    <div class="pawsorb-v3-wait__foot">
+      {%- if ss.button_label != blank -%}
+        {%- if cta_scroll -%}
+          <a class="pawsorb-v3-wait__btn" href="#pawsorb-bundle-picker" data-pawsorb-cta>{{ ss.button_label }}</a>
+        {%- else -%}
+          <a class="pawsorb-v3-wait__btn" href="{{ ss.button_link }}">{{ ss.button_label }}</a>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if ss.source != blank -%}<p class="pawsorb-v3-wait__src">{{ ss.source }}</p>{%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+{%- if cta_scroll -%}<script src="{{ 'pawsorb-core.js' | asset_url }}" defer></script>{%- endif -%}
+
+{% stylesheet %}
+  .pawsorb-v3-wait { padding: var(--pawsorb-v3-wait-pt, 64px) 16px var(--pawsorb-v3-wait-pb, 64px); background: var(--pawsorb-v3-wait-bg, #F8F5EF); color: var(--pawsorb-v3-wait-ink, #121614); font-family: var(--font-body--family); }
+  .pawsorb-v3-wait p { margin: 0; }
+  .pawsorb-v3-wait [hidden] { display: none !important; }
+  .pawsorb-v3-wait__intro { max-width: 720px; margin: 0 auto 36px; text-align: center; }
+  .pawsorb-v3-wait__eye { margin-bottom: 12px !important; font-size: 12px; font-weight: 700; line-height: 1.3; letter-spacing: .12em; text-transform: uppercase; color: var(--pawsorb-v3-wait-warn, #D93B3B); }
+  .pawsorb-v3-wait__h { margin: 0; font-family: var(--font-body--family); font-weight: 400; font-size: var(--pawsorb-v3-wait-h, 40px); line-height: 1.15; letter-spacing: -.02em; }
+  .pawsorb-v3-wait__txt { max-width: 580px; margin: 14px auto 0; font-size: 16px; line-height: 1.6; letter-spacing: -.2px; color: var(--pawsorb-v3-wait-mut, #5B625E); }
+  .pawsorb-v3-wait__txt p { margin: 0; }
+  .pawsorb-v3-wait__txt p + p { margin-top: 10px; }
+  .pawsorb-v3-wait__txt strong { font-weight: 700; color: var(--pawsorb-v3-wait-ink, #121614); }
+  .pawsorb-v3-wait__grid { max-width: 820px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; align-items: center; }
+  .pawsorb-v3-wait--img .pawsorb-v3-wait__grid { max-width: 1100px; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; }
+  .pawsorb-v3-wait__cards { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  .pawsorb-v3-wait__card { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 20px; border-radius: 16px; box-sizing: border-box; overflow: hidden; }
+  .pawsorb-v3-wait__card--er { border: 1.5px solid var(--pawsorb-v3-wait-warn, #D93B3B); background: #fff; background: color-mix(in srgb, var(--pawsorb-v3-wait-warn, #D93B3B) 7%, #fff); }
+  .pawsorb-v3-wait__card--er::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; background: var(--pawsorb-v3-wait-warn, #D93B3B); }
+  .pawsorb-v3-wait__card--us { border: 1.5px solid var(--pawsorb-v3-wait-acc, #12855A); background: var(--pawsorb-v3-wait-acc, #12855A); color: #fff; }
+  .pawsorb-v3-wait__lab { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; }
+  .pawsorb-v3-wait__ic { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
+  .pawsorb-v3-wait__ic .pawsorb-icon { stroke-width: 2.4; }
+  .pawsorb-v3-wait__card--er .pawsorb-v3-wait__ic { background: var(--pawsorb-v3-wait-warn, #D93B3B); color: #fff; }
+  .pawsorb-v3-wait__card--us .pawsorb-v3-wait__ic { background: #fff; color: var(--pawsorb-v3-wait-acc, #12855A); }
+  .pawsorb-v3-wait__price { font-weight: 700; font-size: 38px; line-height: 1.05; letter-spacing: -.035em; overflow-wrap: anywhere; }
+  .pawsorb-v3-wait__card--er .pawsorb-v3-wait__price { color: var(--pawsorb-v3-wait-warn, #D93B3B); }
+  .pawsorb-v3-wait__note { font-size: 14px; line-height: 1.45; }
+  .pawsorb-v3-wait__card--er .pawsorb-v3-wait__note { color: var(--pawsorb-v3-wait-mut, #5B625E); }
+  .pawsorb-v3-wait__card--us .pawsorb-v3-wait__note { color: rgba(255, 255, 255, .88); }
+  .pawsorb-v3-wait__stats { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+  .pawsorb-v3-wait__stat { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px 10px; border: 1px solid rgba(18, 22, 20, .14); border-radius: 12px; background: #fff; text-align: center; }
+  .pawsorb-v3-wait__num { font-weight: 700; font-size: 24px; line-height: 1.05; letter-spacing: -.03em; color: var(--pawsorb-v3-wait-acc, #12855A); }
+  .pawsorb-v3-wait__slab { font-size: 12.5px; font-weight: 500; line-height: 1.3; color: var(--pawsorb-v3-wait-mut, #5B625E); }
+  .pawsorb-v3-wait__math { margin-top: 20px !important; padding: 14px 18px; border-left: 3px solid var(--pawsorb-v3-wait-acc, #12855A); background: rgba(18, 133, 90, .08); font-size: 17px; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; }
+  .pawsorb-v3-wait__media { position: relative; aspect-ratio: 1; border-radius: 16px; overflow: hidden; background: #F1ECE3; }
+  .pawsorb-v3-wait__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pawsorb-v3-wait__foot { max-width: 820px; margin: 32px auto 0; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+  .pawsorb-v3-wait__btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; max-width: 380px; min-height: 56px; padding: 0 28px; border-radius: 32px; background: var(--pawsorb-v3-wait-acc, #12855A); color: #fff; font-size: 16px; font-weight: 700; line-height: 1.2; text-decoration: none; box-sizing: border-box; transition: filter .15s ease; }
+  .pawsorb-v3-wait__btn:hover { filter: brightness(1.08); }
+  .pawsorb-v3-wait__btn:focus-visible { outline: 2px solid var(--pawsorb-v3-wait-ink, #121614); outline-offset: 3px; }
+  .pawsorb-v3-wait__src { font-size: 12px; font-style: italic; line-height: 1.4; color: var(--pawsorb-v3-wait-mut, #5B625E); }
+  @media screen and (max-width: 989px) {
+    .pawsorb-v3-wait--img .pawsorb-v3-wait__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 28px; }
+    .pawsorb-v3-wait__price { font-size: 32px; }
+  }
+  @media screen and (max-width: 749px) {
+    .pawsorb-v3-wait { padding: var(--pawsorb-v3-wait-ptm, 44px) 20px var(--pawsorb-v3-wait-pbm, 44px); letter-spacing: -.3px; }
+    .pawsorb-v3-wait__intro { margin-bottom: 26px; }
+    .pawsorb-v3-wait__eye { font-size: 11px; }
+    .pawsorb-v3-wait__h { font-size: var(--pawsorb-v3-wait-hm, 30px); line-height: 1.1; letter-spacing: -.9px; }
+    .pawsorb-v3-wait__txt { font-size: 14px; line-height: 1.5; }
+    .pawsorb-v3-wait__grid, .pawsorb-v3-wait--img .pawsorb-v3-wait__grid { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .pawsorb-v3-wait__cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .pawsorb-v3-wait__card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "lab price" "note note"; align-items: center; gap: 6px 12px; padding: 18px 16px 16px; border-radius: 14px; }
+    .pawsorb-v3-wait__lab { grid-area: lab; font-size: 12px; gap: 7px; }
+    .pawsorb-v3-wait__ic { flex-basis: 24px; width: 24px; height: 24px; }
+    .pawsorb-v3-wait__price { grid-area: price; font-size: 26px; text-align: right; overflow-wrap: normal; white-space: nowrap; }
+    .pawsorb-v3-wait__note { grid-area: note; font-size: 13px; line-height: 1.4; }
+    .pawsorb-v3-wait__stats { gap: 8px; margin-top: 12px; }
+    .pawsorb-v3-wait__stat { padding: 12px 6px; border-radius: 10px; }
+    .pawsorb-v3-wait__num { font-size: 19px; }
+    .pawsorb-v3-wait__slab { font-size: 11px; }
+    .pawsorb-v3-wait__math { margin-top: 14px !important; padding: 12px 14px; font-size: 14.5px; }
+    .pawsorb-v3-wait__media { aspect-ratio: 4 / 3; border-radius: 12px; }
+    .pawsorb-v3-wait__foot { margin-top: 26px; gap: 12px; }
+    .pawsorb-v3-wait__btn { max-width: none; }
+    .pawsorb-v3-wait__src { font-size: 11px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "PawSorb v3 waiting cost",
+  "tag": "section",
+  "class": "pawsorb-v3-section-wait",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "number", "label": "Number", "default": "60 min" },
+        { "type": "text", "id": "label", "label": "Label", "default": "charcoal binds best" }
+      ]
+    }
+  ],
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What waiting costs" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The clock runs. So does the bill." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Charcoal binds best in the first hour. The drive to the ER eats that hour, and the bill comes after.</p>" },
+    { "type": "header", "content": "Cost cards" },
+    { "type": "text", "id": "er_label", "label": "ER card label", "default": "ER visit" },
+    { "type": "text", "id": "er_price", "label": "ER card price", "default": "$1,500-$5,000" },
+    { "type": "text", "id": "er_note", "label": "ER card note", "default": "Induced vomiting, charcoal, overnight watch" },
+    { "type": "text", "id": "our_label", "label": "Our card label", "default": "PawSorb" },
+    { "type": "text", "id": "our_price", "label": "Our card price", "default": "$39.99" },
+    { "type": "text", "id": "our_note", "label": "Our card note", "default": "In your drawer, in the first minutes" },
+    { "type": "text", "id": "math_line", "label": "Math line", "default": "One ER visit pays for 37 tubes." },
+    { "type": "text", "id": "source", "label": "Source line", "default": "Sources: ASPCA Animal Poison Control Center, Pet Poison Helpline" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get PawSorb", "info": "Leave blank to hide the button." },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Blank: scrolls to the bundle picker." },
+    { "type": "header", "content": "Image" },
+    { "type": "checkbox", "id": "show_image", "label": "Show the image", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Image theme file", "default": "pawsorb-v3-gallery-08.jpg", "info": "File in assets/, used when no image is picked." },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "PawSorb tube next to a dog" },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "bg_color", "label": "Background", "default": "#F8F5EF" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#121614" },
+    { "type": "color", "id": "muted_color", "label": "Muted text", "default": "#5B625E" },
+    { "type": "color", "id": "accent_color", "label": "Our card, numbers, button", "default": "#12855A" },
+    { "type": "color", "id": "warn_color", "label": "ER card warning", "default": "#D93B3B" },
+    { "type": "header", "content": "Type and spacing" },
+    { "type": "range", "id": "heading_size", "label": "Heading size (desktop)", "min": 20, "max": 56, "step": 1, "unit": "px", "default": 40 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Heading size (mobile)", "min": 18, "max": 44, "step": 1, "unit": "px", "default": 30 },
+    { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 44 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 44 }
+  ],
+  "presets": [
+    {
+      "name": "PawSorb v3 what waiting costs",
+      "blocks": [
+        { "type": "stat", "settings": { "number": "60 min", "label": "charcoal binds best" } },
+        { "type": "stat", "settings": { "number": "15-30 min", "label": "toad venom acts" } },
+        { "type": "stat", "settings": { "number": "30 mL", "label": "one tube, dosed by weight" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

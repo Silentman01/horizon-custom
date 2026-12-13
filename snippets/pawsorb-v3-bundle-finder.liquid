@@ -1,0 +1,353 @@
+{%- doc -%}
+  PawSorb v3 bundle finder (PDP_COPY S5b): how many dogs, each dog's size, a cat, then "Show my bundle".
+  Logic: tubes = sum of each dog's size-band tubes + cat tubes; round up to the smallest bundle tier whose
+  quantity covers the sum. 4+ dogs, a dog over 150 lb, or a sum above the biggest tier = fallback
+  (the biggest tier is selected and the fallback line shown). The match checks the buy box's existing
+  .pawsorb-v2-tier__input radio, fires "change", scrolls to that tier and flashes its savings pill.
+  Every text is a block setting. Rendered by sections/pawsorb-v3-main-product.liquid.
+  @param {object} block - the "bundle_finder" block
+  @param {object} section - the pawsorb-v3-main-product section (its "tier" blocks feed the card)
+{%- enddoc -%}
+{%- liquid
+  assign fs = block.settings
+  assign uid = 'pawsorb-v3-bf-' | append: block.id
+-%}
+<pawsorb-v3-finder
+  class="pawsorb-v3-bf"
+  id="{{ uid }}"
+  data-free-ship="{{ fs.free_ship_qty }}"
+  data-cat-tubes="{{ fs.cat_tubes }}"
+  {{ block.shopify_attributes }}
+>
+  <div class="pawsorb-v3-bf__head">
+    <span class="pawsorb-v3-bf__badge" aria-hidden="true">{% render 'pawsorb-icon', name: 'paw', size: 18 %}</span>
+    <div>
+      {%- if fs.title != blank -%}<p class="pawsorb-v3-bf__title">{{ fs.title }}</p>{%- endif -%}
+      {%- if fs.intro != blank -%}<p class="pawsorb-v3-bf__intro">{{ fs.intro }}</p>{%- endif -%}
+    </div>
+  </div>
+
+  <div class="pawsorb-v3-bf__flow" data-bf-flow>
+    <fieldset class="pawsorb-v3-bf__q" data-bf-step="dogs">
+      <legend class="pawsorb-v3-bf__legend"><span class="pawsorb-v3-bf__num" aria-hidden="true">1</span>{{ fs.q_dogs }}</legend>
+      <div class="pawsorb-v3-bf__chips">
+        {%- for i in (1..3) -%}
+          {%- assign lk = 'dogs_' | append: i | append: '_label' -%}
+          <label class="pawsorb-v3-bf__chip"><input type="radio" name="{{ uid }}-dogs" value="{{ i }}"><span>{{ fs[lk] | default: i }}</span></label>
+        {%- endfor -%}
+        {%- if fs.dogs_more_label != blank -%}
+          <label class="pawsorb-v3-bf__chip"><input type="radio" name="{{ uid }}-dogs" value="more"><span>{{ fs.dogs_more_label }}</span></label>
+        {%- endif -%}
+      </div>
+    </fieldset>
+
+    <div class="pawsorb-v3-bf__q pawsorb-v3-bf__sizes" data-bf-step="sizes" hidden>
+      <p class="pawsorb-v3-bf__legend" aria-hidden="true"><span class="pawsorb-v3-bf__num">2</span><span data-bf-size-one>{{ fs.q_size_one }}</span><span data-bf-size-many hidden>{{ fs.q_size_many }}</span></p>
+      {%- for d in (1..3) -%}
+        <fieldset class="pawsorb-v3-bf__dog" data-bf-dog="{{ d }}" hidden>
+          <legend class="pawsorb-v3-bf__dogname">
+            <span class="visually-hidden" data-bf-dog-q>{{ fs.q_size_one }}</span>
+            <span data-bf-dog-row>{{ fs.size_row_label | replace: '[n]', d }}</span>
+          </legend>
+          <div class="pawsorb-v3-bf__chips pawsorb-v3-bf__chips--size">
+            {%- for s in (1..4) -%}
+              {%- assign sl = 'size_' | append: s | append: '_label' -%}
+              {%- assign sn = 'size_' | append: s | append: '_note' -%}
+              {%- assign st = 'size_' | append: s | append: '_tubes' -%}
+              {%- if fs[sl] == blank -%}{%- continue -%}{%- endif -%}
+              <label class="pawsorb-v3-bf__chip pawsorb-v3-bf__chip--size">
+                <input type="radio" name="{{ uid }}-size-{{ d }}" value="{{ fs[st] }}">
+                <span><strong>{{ fs[sl] }}</strong>{%- if fs[sn] != blank -%}<em>{{ fs[sn] }}</em>{%- endif -%}</span>
+              </label>
+            {%- endfor -%}
+            {%- if fs.size_more_label != blank -%}
+              <label class="pawsorb-v3-bf__chip pawsorb-v3-bf__chip--size pawsorb-v3-bf__chip--more">
+                <input type="radio" name="{{ uid }}-size-{{ d }}" value="more">
+                <span><strong>{{ fs.size_more_label }}</strong></span>
+              </label>
+            {%- endif -%}
+          </div>
+        </fieldset>
+      {%- endfor -%}
+    </div>
+
+    {%- if fs.show_cat -%}
+      <fieldset class="pawsorb-v3-bf__q" data-bf-step="cat" hidden>
+        <legend class="pawsorb-v3-bf__legend"><span class="pawsorb-v3-bf__num" aria-hidden="true">3</span>{{ fs.q_cat }}</legend>
+        <div class="pawsorb-v3-bf__chips">
+          <label class="pawsorb-v3-bf__chip"><input type="radio" name="{{ uid }}-cat" value="1"><span>{{ fs.cat_yes }}</span></label>
+          <label class="pawsorb-v3-bf__chip"><input type="radio" name="{{ uid }}-cat" value="0"><span>{{ fs.cat_no }}</span></label>
+        </div>
+      </fieldset>
+    {%- endif -%}
+
+    {%- if fs.show_label != blank -%}
+      <button type="button" class="pawsorb-v3-bf__show" data-bf-show hidden>{{ fs.show_label }}</button>
+    {%- endif -%}
+  </div>
+
+  <div class="pawsorb-v3-bf__result" data-bf-result aria-live="polite" tabindex="-1" hidden>
+    <div class="pawsorb-v3-bf__card">
+      {%- if fs.result_eyebrow != blank -%}<p class="pawsorb-v3-bf__eyebrow">{% render 'pawsorb-icon', name: 'check-circle', size: 16 %}<span>{{ fs.result_eyebrow }}</span></p>{%- endif -%}
+      <p class="pawsorb-v3-bf__headline" data-bf-headline></p>
+      <div class="pawsorb-v3-bf__tier">
+        <span class="pawsorb-v3-bf__tubes" aria-hidden="true"><span data-bf-qty></span>{% render 'pawsorb-icon', name: 'tube', size: 18 %}</span>
+        <span class="pawsorb-v3-bf__tiertxt"><strong data-bf-tier></strong><span data-bf-weight></span></span>
+        <span class="pawsorb-v3-bf__price"><strong data-bf-price></strong><s data-bf-compare></s></span>
+      </div>
+      <ul class="pawsorb-v3-bf__reasons" data-bf-reasons></ul>
+      <p class="pawsorb-v3-bf__save" data-bf-save hidden></p>
+      <p class="pawsorb-v3-bf__tip" data-bf-tip hidden>{{ fs.tip_next }}</p>
+      <p class="pawsorb-v3-bf__fallback" data-bf-fallback hidden>{{ fs.fallback_text }}</p>
+      <div class="pawsorb-v3-bf__actions">
+        {%- if fs.cta_label != blank -%}<button type="button" class="pawsorb-v3-bf__cta" data-bf-cta>{{ fs.cta_label }}</button>{%- endif -%}
+        {%- if fs.reset_label != blank -%}<button type="button" class="pawsorb-v3-bf__reset" data-bf-reset>{{ fs.reset_label }}</button>{%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-bf-config>
+    {
+      "tiers": [
+        {%- assign first = true -%}
+        {%- for b in section.blocks -%}
+          {%- if b.type != 'tier' -%}{%- continue -%}{%- endif -%}
+          {%- unless first -%},{%- endunless -%}{%- assign first = false -%}
+          {"qty": {{ b.settings.quantity | default: 1 }}, "title": {{ b.settings.title | json }}, "weight": {{ b.settings.weight_label | json }}, "price": {{ b.settings.price | json }}, "compare": {{ b.settings.compare_price | json }}}
+        {%- endfor -%}
+      ],
+      "t": {
+        "headline": {{ fs.headline | json }},
+        "dog_one": {{ fs.pets_dog_one | json }},
+        "dog_many": {{ fs.pets_dog_many | json }},
+        "cat": {{ fs.pets_cat | json }},
+        "tube_one": {{ fs.tube_one | json }},
+        "tube_many": {{ fs.tube_many | json }},
+        "reason_1": {{ fs.reason_1 | json }},
+        "reason_2": {{ fs.reason_2 | json }},
+        "reason_ship": {{ fs.reason_ship | json }},
+        "reason_ship_below": {{ fs.reason_ship_below | json }},
+        "save": {{ fs.save_line | json }}
+      }
+    }
+  </script>
+</pawsorb-v3-finder>
+
+{% stylesheet %}
+  .pawsorb-v3-bf { display: block; margin-top: 28px; padding: 16px; border-radius: 16px; background: #121614; color: #F8F5EF; font-family: var(--font-body--family); }
+  .pawsorb-v3-bf [hidden] { display: none !important; }
+  .pawsorb-v3-bf__head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+  .pawsorb-v3-bf__badge { flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #12855A; color: #fff; }
+  .pawsorb-v3-bf__badge .pawsorb-icon { fill: currentColor; stroke: none; }
+  .pawsorb-v3-bf__title { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.25; color: #fff; }
+  .pawsorb-v3-bf__intro { margin: 3px 0 0; font-size: 13.5px; line-height: 1.4; color: #B9BDB8; }
+  .pawsorb-v3-bf__q { min-width: 0; margin: 0 0 14px; padding: 0; border: 0; animation: pawsorb-v3-bf-in .32s ease both; }
+  .pawsorb-v3-bf__legend { display: flex; align-items: center; gap: 8px; padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 600; line-height: 1.3; color: #F8F5EF; }
+  .pawsorb-v3-bf__num { flex: 0 0 20px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: #2BD08F; color: #121614; font-size: 12px; font-weight: 700; }
+  .pawsorb-v3-bf__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pawsorb-v3-bf__chips--size { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pawsorb-v3-bf__chip { position: relative; flex: 1 1 0; min-width: 64px; cursor: pointer; }
+  .pawsorb-v3-bf__chip input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .pawsorb-v3-bf__chip > span { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 46px; padding: 8px 10px; border: 1.5px solid rgb(248 245 239 / .22); border-radius: 12px; background: rgb(255 255 255 / .04); font-size: 15px; font-weight: 600; line-height: 1.2; text-align: center; transition: border-color .15s, background-color .15s, transform .15s, color .15s; }
+  .pawsorb-v3-bf__chip em { font-style: normal; font-size: 12px; font-weight: 400; color: #B9BDB8; }
+  .pawsorb-v3-bf__chip:hover > span { border-color: rgb(43 208 143 / .6); }
+  .pawsorb-v3-bf__chip input:focus-visible + span { outline: 2px solid #2BD08F; outline-offset: 2px; }
+  .pawsorb-v3-bf__chip input:checked + span { border-color: #2BD08F; background: #2BD08F; color: #121614; transform: scale(1.03); }
+  .pawsorb-v3-bf__chip input:checked + span em { color: #0B3D2A; }
+  .pawsorb-v3-bf__result { animation: pawsorb-v3-bf-pop .42s cubic-bezier(.2, .9, .3, 1.2) both; }
+  .pawsorb-v3-bf__card { position: relative; padding: 16px; border-radius: 14px; background: #F8F5EF; color: #121614; box-shadow: 0 0 0 2px #2BD08F, 0 10px 30px rgb(0 0 0 / .25); overflow: hidden; }
+  .pawsorb-v3-bf__card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .7) 50%, transparent 70%); transform: translateX(-100%); animation: pawsorb-v3-bf-shine 1.1s .25s ease-out both; pointer-events: none; }
+  .pawsorb-v3-bf__eyebrow { display: flex; align-items: center; gap: 6px; margin: 0 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #12855A; }
+  .pawsorb-v3-bf__headline { margin: 0 0 12px; font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+  .pawsorb-v3-bf__tier { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 10px 12px; border: 2px solid #121614; border-radius: 10px; background: #fff; }
+  .pawsorb-v3-bf__tubes { display: inline-flex; align-items: center; gap: 2px; min-width: 52px; height: 40px; padding: 0 8px; border-radius: 8px; background: #12855A; color: #fff; font-size: 18px; font-weight: 700; }
+  .pawsorb-v3-bf__tiertxt { display: flex; flex-direction: column; min-width: 0; }
+  .pawsorb-v3-bf__tiertxt strong { font-size: 15px; font-weight: 600; line-height: 1.3; }
+  .pawsorb-v3-bf__tiertxt span { font-size: 12.5px; color: #5B625E; }
+  .pawsorb-v3-bf__price { display: flex; flex-direction: column; align-items: flex-end; }
+  .pawsorb-v3-bf__price strong { font-size: 17px; font-weight: 700; }
+  .pawsorb-v3-bf__price s { font-size: 12.5px; color: #5B625E; }
+  .pawsorb-v3-bf__reasons { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+  .pawsorb-v3-bf__reasons li { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 1.4; animation: pawsorb-v3-bf-in .3s ease both; }
+  .pawsorb-v3-bf__reasons li:nth-child(2) { animation-delay: .08s; }
+  .pawsorb-v3-bf__reasons li:nth-child(3) { animation-delay: .16s; }
+  .pawsorb-v3-bf__reasons li::before { content: ""; flex: 0 0 16px; height: 16px; margin-top: 2px; border-radius: 50%; background: #12855A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-8.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+  .pawsorb-v3-bf__save { margin: 12px 0 0; padding: 8px 12px; border-radius: 10px; background: rgb(18 133 90 / .12); color: #0B5E3F; font-size: 14px; font-weight: 700; text-align: center; }
+  .pawsorb-v3-bf__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 12px; }
+  .pawsorb-v3-bf__cta { flex: 1 1 100%; min-height: 52px; border: 0; border-radius: 32px; background: #12855A; color: #fff; font: 700 17px/1 var(--font-body--family); cursor: pointer; }
+  .pawsorb-v3-bf__cta:hover { background: #0E6B48; }
+  .pawsorb-v3-bf__cta:focus-visible, .pawsorb-v3-bf__reset:focus-visible { outline: 2px solid #121614; outline-offset: 3px; }
+  .pawsorb-v3-bf__reset { margin: 0 auto; padding: 6px; border: 0; background: none; color: #5B625E; font-size: 13px; text-decoration: underline; cursor: pointer; }
+  .pawsorb-v2-tier.is-bf-match { animation: pawsorb-v3-bf-tier 1.2s ease-out; }
+  @keyframes pawsorb-v3-bf-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes pawsorb-v3-bf-pop { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+  @keyframes pawsorb-v3-bf-shine { to { transform: translateX(100%); } }
+  @keyframes pawsorb-v3-bf-tier { 0%, 35% { box-shadow: 0 0 0 5px rgb(43 208 143 / .55); } 100% { box-shadow: 0 0 0 5px rgb(43 208 143 / 0); } }
+  @media (min-width: 750px) { .pawsorb-v3-bf__chips--size { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) {
+    .pawsorb-v3-bf__q, .pawsorb-v3-bf__result, .pawsorb-v3-bf__reasons li, .pawsorb-v2-tier.is-bf-match { animation: none; }
+    .pawsorb-v3-bf__card::after { display: none; }
+    .pawsorb-v3-bf__chip input:checked + span { transform: none; }
+  }
+  .pawsorb-v3-bf__dog { min-width: 0; margin: 0 0 10px; padding: 0; border: 0; animation: pawsorb-v3-bf-in .3s ease both; }
+  .pawsorb-v3-bf__dogname { padding: 0; margin-bottom: 6px; font-size: 12.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #B9BDB8; }
+  .pawsorb-v3-bf__dog.is-solo [data-bf-dog-row] { display: none; }
+  .pawsorb-v3-bf__dog.is-solo .pawsorb-v3-bf__dogname { margin: 0; }
+  .pawsorb-v3-bf__chip--more > span { border-style: dashed; }
+  .pawsorb-v3-bf__show { display: block; width: 100%; min-height: 52px; margin-top: 4px; border: 0; border-radius: 32px; background: #2BD08F; color: #121614; font: 700 17px/1 var(--font-body--family); cursor: pointer; }
+  .pawsorb-v3-bf__show:hover { background: #4fe0a6; }
+  .pawsorb-v3-bf__show:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .pawsorb-v3-bf__show.is-in { animation: pawsorb-v3-bf-pop .35s cubic-bezier(.2, .9, .3, 1.2) both; }
+  .pawsorb-v3-bf__result:focus { outline: none; }
+  .pawsorb-v3-bf__tip { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: #5B625E; }
+  .pawsorb-v3-bf__fallback { margin: 12px 0 0; padding: 10px 12px; border-radius: 10px; background: #FDF3E1; color: #6B4A00; font-size: 14px; font-weight: 600; line-height: 1.4; }
+  .pawsorb-v2-tier.is-bf-match .pawsorb-v2-tier__pill { animation: pawsorb-v3-bf-pill .9s .2s ease-in-out 2; }
+  @keyframes pawsorb-v3-bf-pill { 0%, 100% { transform: none; } 50% { transform: scale(1.18); background: #2BD08F; color: #121614; } }
+  @media (prefers-reduced-motion: reduce) { .pawsorb-v3-bf__dog, .pawsorb-v3-bf__show.is-in, .pawsorb-v2-tier.is-bf-match .pawsorb-v2-tier__pill { animation: none; } }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('pawsorb-v3-finder')) {
+    customElements.define('pawsorb-v3-finder', class extends HTMLElement {
+      connectedCallback() {
+        if (this._ready) return;
+        this._ready = true;
+        try { this.cfg = JSON.parse(this.querySelector('[data-bf-config]').textContent); } catch (e) { this.cfg = { tiers: [], t: {} }; }
+        this.state = { dogs: 0, more: false, sizes: [], cat: null };
+        this.hasCat = !!this.querySelector('[data-bf-step="cat"]');
+        this.showBtn = this.querySelector('[data-bf-show]');
+        this.addEventListener('change', this.onPick);
+        if (this.showBtn) this.showBtn.addEventListener('click', () => this.match());
+        const reset = this.querySelector('[data-bf-reset]');
+        if (reset) reset.addEventListener('click', () => this.reset());
+        const cta = this.querySelector('[data-bf-cta]');
+        if (cta) cta.addEventListener('click', () => {
+          const atc = this.box().querySelector('[data-pawsorb-atc]');
+          if (atc && !atc.disabled) atc.click();
+        });
+      }
+      box() { return this.closest('pawsorb-v3-buy-box') || document; }
+      reduce() { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+      q(s) { return this.querySelector(s); }
+      onPick = (e) => {
+        const i = e.target;
+        if (!(i instanceof HTMLInputElement) || !i.name || !i.name.startsWith(this.id)) return;
+        e.stopPropagation();
+        const st = this.state;
+        if (i.name.endsWith('-dogs')) {
+          st.more = i.value === 'more';
+          st.dogs = st.more ? 0 : Number(i.value) || 1;
+          st.sizes = [];
+          this.q('[data-bf-result]').hidden = true;
+          const sizes = this.q('[data-bf-step="sizes"]');
+          sizes.hidden = st.more;
+          this.q('[data-bf-size-one]').hidden = st.dogs > 1;
+          this.q('[data-bf-size-many]').hidden = st.dogs <= 1;
+          this.querySelectorAll('[data-bf-dog]').forEach((f) => {
+            const n = Number(f.dataset.bfDog);
+            f.hidden = st.more || n > st.dogs;
+            f.classList.toggle('is-solo', st.dogs === 1);
+            f.querySelectorAll('input').forEach((x) => { x.checked = false; });
+          });
+          if (st.more) { this.match(); return; }
+          this.setStep('sizes');
+        } else if (i.name.includes('-size-')) {
+          const d = Number(i.name.split('-size-')[1]);
+          st.sizes[d - 1] = i.value === 'more' ? 'more' : Number(i.value) || 1;
+          if (i.value === 'more') { this.match(); return; }
+          if (this.sizesDone()) this.setStep(this.hasCat ? 'cat' : 'show');
+        } else if (i.name.endsWith('-cat')) {
+          st.cat = i.value === '1';
+          if (this.sizesDone()) this.setStep('show');
+        }
+      };
+      sizesDone() {
+        const s = this.state.sizes.slice(0, this.state.dogs);
+        return s.length === this.state.dogs && s.every((x) => x);
+      }
+      setStep(step) {
+        const cat = this.q('[data-bf-step="cat"]');
+        if (step === 'sizes') {
+          if (cat) { cat.hidden = true; cat.querySelectorAll('input').forEach((x) => { x.checked = false; }); }
+          this.state.cat = null;
+          if (this.showBtn) this.showBtn.hidden = true;
+        } else if (step === 'cat') {
+          if (cat) cat.hidden = false;
+          if (this.state.cat !== null) this.setStep('show');
+        } else if (step === 'show') {
+          if (this.showBtn) { this.showBtn.hidden = false; this.showBtn.classList.remove('is-in'); void this.showBtn.offsetWidth; this.showBtn.classList.add('is-in'); }
+          else this.match();
+        }
+      }
+      cents(t) { return Math.round(parseFloat(String(t || '').replace(/[^0-9.]/g, '')) * 100) || 0; }
+      money(c) { const whole = c % 100 === 0; return '$' + (c / 100).toLocaleString('en-US', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 }); }
+      fill(s, map) { return String(s || '').replace(/\[(\w+)\]/g, (m, k) => (k in map ? map[k] : m)); }
+      match() {
+        const st = this.state, t = this.cfg.t || {};
+        const tiers = (this.cfg.tiers || []).slice().sort((a, b) => a.qty - b.qty);
+        if (!tiers.length) return;
+        const top = tiers[tiers.length - 1];
+        const catOn = !!st.cat;
+        const sizes = st.sizes.slice(0, st.dogs);
+        const need = sizes.reduce((a, b) => a + (typeof b === 'number' ? b : 0), 0) + (catOn ? Number(this.dataset.catTubes) || 0 : 0);
+        const fallback = st.more || sizes.includes('more') || need > top.qty;
+        const pick = fallback ? top : (tiers.find((x) => x.qty >= need) || top);
+        const dogTxt = st.dogs ? this.fill(st.dogs === 1 ? t.dog_one : t.dog_many, { n: st.dogs }) : '';
+        const catTxt = catOn ? String(t.cat || '').trim() : '';
+        const pets = dogTxt + (catTxt ? (dogTxt ? ' ' : '') + catTxt : '');
+        const p = this.cents(pick.price), c = this.cents(pick.compare);
+        const save = c > p ? c - p : 0;
+        const free = Number(this.dataset.freeShip) || 0;
+        const map = { tier: pick.title, qty: pick.qty, need, pets, tubes: pick.qty === 1 ? t.tube_one : t.tube_many, weight: pick.weight, price: pick.price, compare: pick.compare, save: this.money(save), pct: c > p ? Math.round((save / c) * 100) : 0, each: this.money(Math.floor(p / pick.qty)), left: Math.max(0, free - pick.qty) };
+        this.q('[data-bf-headline]').textContent = fallback ? '' : this.fill(t.headline, map);
+        this.q('[data-bf-headline]').hidden = fallback;
+        this.q('[data-bf-qty]').textContent = pick.qty;
+        this.q('[data-bf-tier]').textContent = pick.title;
+        this.q('[data-bf-weight]').textContent = pick.weight || '';
+        this.q('[data-bf-price]').textContent = pick.price;
+        this.q('[data-bf-compare]').textContent = c > p ? pick.compare : '';
+        const reasons = fallback ? [] : [t.reason_1, t.reason_2];
+        if (free > 0) reasons.push(pick.qty >= free ? t.reason_ship : t.reason_ship_below);
+        const ul = this.q('[data-bf-reasons]');
+        ul.innerHTML = '';
+        reasons.filter((r) => r && String(r).trim()).forEach((r) => { const li = document.createElement('li'); li.textContent = this.fill(r, map); ul.appendChild(li); });
+        const sv = this.q('[data-bf-save]');
+        sv.hidden = !(save > 0 && t.save);
+        if (save > 0) sv.textContent = this.fill(t.save, map);
+        const tip = this.q('[data-bf-tip]');
+        tip.hidden = fallback || pick === top || !tip.textContent.trim();
+        const fb = this.q('[data-bf-fallback]');
+        fb.hidden = !fallback || !fb.textContent.trim();
+        if (this.showBtn) this.showBtn.hidden = true;
+        const res = this.q('[data-bf-result]');
+        res.hidden = true;
+        void res.offsetWidth;
+        res.hidden = false;
+        this.selectTier(pick.qty);
+        this.dispatchEvent(new CustomEvent('pawsorb:bundle-match', { bubbles: true, detail: { need, qty: pick.qty, dogs: st.dogs, cat: catOn, fallback } }));
+      }
+      selectTier(qty) {
+        const input = [...this.box().querySelectorAll('.pawsorb-v2-tier__input')].find((x) => Number(x.dataset.qty) === qty);
+        if (!input) return;
+        input.checked = true;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        const label = input.closest('.pawsorb-v2-tier');
+        if (!label) return;
+        label.classList.remove('is-bf-match');
+        void label.offsetWidth;
+        label.classList.add('is-bf-match');
+        setTimeout(() => label.scrollIntoView({ behavior: this.reduce() ? 'auto' : 'smooth', block: 'center' }), 650);
+      }
+      reset() {
+        this.querySelectorAll('input').forEach((x) => { x.checked = false; });
+        this.state = { dogs: 0, more: false, sizes: [], cat: null };
+        this.q('[data-bf-step="sizes"]').hidden = true;
+        this.setStep('sizes');
+        this.q('[data-bf-result]').hidden = true;
+        const first = this.q('[data-bf-step="dogs"] input');
+        if (first) first.focus({ preventScroll: true });
+        this.scrollIntoView({ behavior: this.reduce() ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  }
+{% endjavascript %}
