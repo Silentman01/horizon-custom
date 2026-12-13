@@ -229,7 +229,13 @@
             "asset_height": 1024,
             "alt": "A toad, chocolate bar, grapes, and gummies arranged around a PawSorb tube",
             "link": "",
-            "max_width": 420
+            "max_width": 420,
+            "banner_title": "One Tube Covers All Four",
+            "banner_sub": "Toads · Chocolate · Grapes · Edibles",
+            "banner_icon_1": "pawsorb-v3-tox-toad.jpg",
+            "banner_icon_2": "pawsorb-v3-tox-chocolate.jpg",
+            "banner_icon_3": "pawsorb-v3-tox-grapes.jpg",
+            "banner_icon_4": "pawsorb-v3-tox-thc.jpg"
           }
         }
       },
@@ -239,8 +245,8 @@
         "benefit_2",
         "benefit_3",
         "benefit_4",
-        "bundle_finder",
         "doors_image",
+        "bundle_finder",
         "tier_1",
         "tier_2",
         "tier_3",

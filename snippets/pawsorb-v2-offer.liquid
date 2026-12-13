@@ -3,6 +3,7 @@
   Tiers = section blocks "tier", gifts = section blocks "gift" (disabled blocks are not rendered).
   @param {object} section - the pawsorb-v2-main-product section
   @param {number} start_qty - quantity of the tier selected on load
+  @param {boolean} [hide_divider] - true when the section renders the sale divider itself
 {%- enddoc -%}
 {%- liquid
   assign ss = section.settings
@@ -17,7 +18,7 @@
   assign gifts = section.blocks | where: 'type', 'gift'
 -%}
 <div id="pawsorb-bundle-picker" class="pawsorb-v2-offer">
-  {%- if ss.cd_enabled and ss.cd_end != blank -%}
+  {%- if ss.cd_enabled and ss.cd_end != blank and hide_divider != true -%}
     <p class="pawsorb-v2-offer__div" data-v2-cd data-end="{{ ss.cd_end | escape }}">
       <span class="pawsorb-v2-offer__divtxt">{{ ss.cd_label }} <strong data-v2-cd-out>--:--:--</strong></span>
     </p>
