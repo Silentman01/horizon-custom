@@ -11,7 +11,41 @@
   assign images = p.media | where: 'media_type', 'image'
   assign title = ss.title_override | default: p.title | default: 'PawSorb™ Activated Charcoal First Aid Gel'
   assign title_html = title | escape
-  assign fallback_list = ss.fallback_assets | split: ','
+  assign fb_files = ''
+  assign fb_raw = ss.fallback_assets | split: ','
+  for f in fb_raw
+    assign fn = f | strip
+    if fn != blank
+      assign fb_files = fb_files | append: fn | append: ','
+    endif
+  endfor
+  assign fallback_list = fb_files | split: ','
+  if images.size > 0
+    assign base_slides = images.size
+  elsif ss.fallback_image != blank
+    assign base_slides = 1
+  else
+    assign base_slides = fallback_list.size
+  endif
+  assign door_on = false
+  if ss.door_slide_after > 0 and base_slides > 0
+    if ss.door_slide_image != blank or ss.door_slide_asset != blank
+      assign door_on = true
+    endif
+  endif
+  assign door_at = ss.door_slide_after
+  if door_at > base_slides
+    assign door_at = base_slides
+  endif
+  assign n_slides = base_slides
+  if door_on
+    assign n_slides = base_slides | plus: 1
+  endif
+  assign door_alt = ss.door_slide_alt | default: ss.gallery_alt
+  assign door_ld = 'lazy'
+  if door_at == 1
+    assign door_ld = 'eager'
+  endif
   assign start_qty = 1
   assign has_pre = false
   for b in section.blocks
@@ -39,6 +73,27 @@
   assign doors_img = section.blocks | where: 'type', 'doors_image' | first
   assign finder = section.blocks | where: 'type', 'bundle_finder' | first
 -%}
+{%- comment -%} Door slide: the trigger image (toad, chocolate, grapes, gummies) shown as gallery slide door_at + 1, in the main slides and the thumbnails. {%- endcomment -%}
+{%- capture door_slide -%}
+  {%- if door_on -%}
+    <div class="pawsorb-v3-pdp__slide pawsorb-v3-pdp__slide--door" data-door-slide>
+      {%- if ss.door_slide_image != blank -%}
+        {{ ss.door_slide_image | image_url: width: 1200 | image_tag: loading: door_ld, sizes: '(min-width: 990px) 520px, 100vw', widths: '400, 600, 800, 1000, 1200', alt: door_alt, class: 'pawsorb-v3-pdp__img' }}
+      {%- else -%}
+        <img class="pawsorb-v3-pdp__img" src="{{ ss.door_slide_asset | strip | asset_url }}" alt="{{ door_alt | escape }}" width="1024" height="1024" loading="{{ door_ld }}" decoding="async" onerror="this.parentNode.classList.add('is-missing')">
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+{%- capture door_thumb_img -%}
+  {%- if door_on -%}
+    {%- if ss.door_slide_image != blank -%}
+      {{ ss.door_slide_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 56, height: 56 }}
+    {%- else -%}
+      <img src="{{ ss.door_slide_asset | strip | asset_url }}" alt="" width="56" height="56" loading="lazy" onerror="this.parentNode.hidden=true">
+    {%- endif -%}
+  {%- endif -%}
+{%- endcapture -%}
 <script src="{{ 'pawsorb-core.js' | asset_url }}" defer></script>
 {%- comment -%} Fixes for reused v2 sections on this template only. {%- endcomment -%}
 <style>
@@ -67,7 +122,7 @@
     {%- if ss.hide_header_sale_bar -%}#header-group .pawsorb-v2-section-an { display: none; }{%- endif -%}
     #header-group .header-section { border-bottom: 1px solid {{ ss.line_color }}; }
     .shopify-section-group-footer-group .section-background { background-color: {{ ss.footer_bg }} !important; }
-    .shopify-section-group-footer-group { color: {{ ss.footer_text }}; }
+    .shopify-section-group-footer-group { color: {{ ss.footer_text }}; background-color: {{ ss.footer_bg }}; }
     .pawsorb-cd__panel, .pawsorb-cd__foot, .pawsorb-cd__ship { background: {{ ss.bg_color }}; }
     .pawsorb-cd__head, .pawsorb-cd__ship, .pawsorb-cd__item, .pawsorb-cd__foot { border-color: rgba(18, 22, 20, .1); }
     .pawsorb-cd__checkout, .pawsorb-cd__emptylink { border-radius: 32px; }
@@ -94,27 +149,22 @@
                 {%- assign m_alt = m.alt | default: ss.gallery_alt -%}
                 {{ m.preview_image | image_url: width: 1200 | image_tag: loading: ld, sizes: '(min-width: 990px) 520px, 100vw', widths: '400, 600, 800, 1000, 1200', alt: m_alt, class: 'pawsorb-v3-pdp__img' }}
               </div>
+              {%- if forloop.index == door_at -%}{{ door_slide }}{%- endif -%}
             {%- endfor -%}
           {%- elsif ss.fallback_image != blank -%}
             <div class="pawsorb-v3-pdp__slide">{{ ss.fallback_image | image_url: width: 1200 | image_tag: loading: 'eager', alt: ss.gallery_alt, class: 'pawsorb-v3-pdp__img' }}</div>
+            {{ door_slide }}
           {%- else -%}
-            {%- for f in fallback_list -%}
-              {%- assign fn = f | strip -%}
-              {%- if fn == blank -%}{%- continue -%}{%- endif -%}
+            {%- for fn in fallback_list -%}
               <div class="pawsorb-v3-pdp__slide">
                 <img class="pawsorb-v3-pdp__img" src="{{ fn | asset_url }}" alt="{{ ss.gallery_alt | escape }}" width="1200" height="1200" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async" onerror="this.parentNode.classList.add('is-missing')">
               </div>
+              {%- if forloop.index == door_at -%}{{ door_slide }}{%- endif -%}
             {%- endfor -%}
           {%- endif -%}
         </div>
         <div class="pawsorb-v3-pdp__fb" aria-hidden="true">{% render 'pawsorb-pack-art' %}</div>
       </div>
-      {%- liquid
-        assign n_slides = images.size
-        if n_slides == 0 and ss.fallback_image == blank
-          assign n_slides = fallback_list.size
-        endif
-      -%}
       {%- if n_slides > 1 -%}
         <div class="pawsorb-v3-pdp__dots" aria-hidden="true">
           {%- for i in (1..n_slides) -%}<span class="pawsorb-v3-pdp__dot{% if forloop.first %} is-active{% endif %}"></span>{%- endfor -%}
@@ -122,18 +172,32 @@
         <div class="pawsorb-v3-pdp__tnav">
         <button type="button" class="pawsorb-v3-pdp__tarrow pawsorb-v3-pdp__tarrow--prev" data-v2-thumb-step="-1" aria-label="{{ 'accessibility.slideshow_previous' | t }}" disabled><span class="pawsorb-v3-pdp__tcaret">{{- 'icon-caret.svg' | inline_asset_content -}}</span></button>
         <div class="pawsorb-v3-pdp__thumbs" data-pawsorb-rail>
+          {%- assign ti = 0 -%}
+          {%- capture door_thumb -%}
+            {%- if door_on -%}
+              <button type="button" class="pawsorb-v3-pdp__thumb pawsorb-v3-pdp__thumb--door" data-index="{{ door_at }}" aria-label="{{ door_at | plus: 1 }} / {{ n_slides }}">{{ door_thumb_img }}</button>
+            {%- endif -%}
+          {%- endcapture -%}
           {%- if images.size > 0 -%}
             {%- for m in images -%}
-              <button type="button" class="pawsorb-v3-pdp__thumb{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="{{ forloop.index }} / {{ images.size }}">
+              <button type="button" class="pawsorb-v3-pdp__thumb{% if forloop.first %} is-active{% endif %}" data-index="{{ ti }}" aria-label="{{ ti | plus: 1 }} / {{ n_slides }}">
                 {{ m.preview_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 56, height: 56 }}
               </button>
+              {%- assign ti = ti | plus: 1 -%}
+              {%- if door_on and forloop.index == door_at -%}{{ door_thumb }}{%- assign ti = ti | plus: 1 -%}{%- endif -%}
             {%- endfor -%}
+          {%- elsif ss.fallback_image != blank -%}
+            <button type="button" class="pawsorb-v3-pdp__thumb is-active" data-index="0" aria-label="1 / {{ n_slides }}">
+              {{ ss.fallback_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', width: 56, height: 56 }}
+            </button>
+            {{ door_thumb }}
           {%- else -%}
-            {%- for f in fallback_list -%}
-              {%- assign fn = f | strip -%}
-              <button type="button" class="pawsorb-v3-pdp__thumb{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}" aria-label="{{ forloop.index }} / {{ fallback_list.size }}">
+            {%- for fn in fallback_list -%}
+              <button type="button" class="pawsorb-v3-pdp__thumb{% if forloop.first %} is-active{% endif %}" data-index="{{ ti }}" aria-label="{{ ti | plus: 1 }} / {{ n_slides }}">
                 <img src="{{ fn | asset_url }}" alt="" width="56" height="56" loading="lazy" onerror="this.parentNode.hidden=true">
               </button>
+              {%- assign ti = ti | plus: 1 -%}
+              {%- if door_on and forloop.index == door_at -%}{{ door_thumb }}{%- assign ti = ti | plus: 1 -%}{%- endif -%}
             {%- endfor -%}
           {%- endif -%}
         </div>
@@ -243,7 +307,129 @@
       {%- endif -%}
       {%- if ss.bundle_heading != blank -%}<h2 class="pawsorb-v3-pdp__bundle-h"><span>{{ ss.bundle_heading }}</span></h2>{%- endif -%}
       {%- if finder -%}{% render 'pawsorb-v3-bundle-finder', block: finder, section: section %}{%- endif -%}
-      {% render 'pawsorb-v2-offer', section: section, start_qty: start_qty, hide_divider: true %}
+      {%- comment -%} Tier cards for v3 (same classes as snippets/pawsorb-v2-offer, which v2 keeps): price_display total = tier total + struck compare-at total. {%- endcomment -%}
+      {%- liquid
+        assign show_each = false
+        if ss.price_display == 'each'
+          assign show_each = true
+        endif
+        assign first_done = false
+        assign gifts = section.blocks | where: 'type', 'gift'
+        assign sel_save = ''
+      -%}
+      <div id="pawsorb-bundle-picker" class="pawsorb-v2-offer">
+        <div class="pawsorb-v2-offer__tiers" role="radiogroup" aria-label="{{ ss.bundle_heading | default: 'Choose your bundle' | escape }}">
+          {%- for block in section.blocks -%}
+            {%- if block.type != 'tier' -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign bs = block.settings
+              assign q = bs.quantity | at_least: 1
+              assign price_c = bs.price | remove: '$' | remove: ',' | strip | times: 100 | round
+              assign comp_c = bs.compare_price | remove: '$' | remove: ',' | strip | times: 100 | round
+              assign saved = 0
+              assign pct = 0
+              if comp_c > price_c
+                assign saved = comp_c | minus: price_c
+                assign half = comp_c | divided_by: 2 | floor
+                assign pct = saved | times: 100 | plus: half | divided_by: comp_c | floor
+              endif
+              assign save_amt = ''
+              if saved > 0
+                assign save_amt = saved | money
+              endif
+              assign each_c = price_c | divided_by: q | floor
+              assign each_cmp_c = comp_c | divided_by: q | floor
+              assign each_txt = bs.each_override
+              if each_txt == blank
+                assign each_txt = each_c | money
+              endif
+              assign each_cmp_txt = each_cmp_c | money
+              assign save_txt = bs.save_override
+              if save_txt == blank and pct > 0
+                assign save_txt = ss.save_word | append: ' ' | append: pct | append: '%'
+              endif
+              assign selected = false
+              if has_pre
+                if bs.preselect
+                  assign selected = true
+                endif
+              elsif first_done == false
+                assign selected = true
+              endif
+              assign first_done = true
+              if selected
+                assign sel_save = save_amt
+              endif
+            -%}
+            <label class="pawsorb-v2-tier{% if selected %} is-selected{% endif %}{% if bs.badge != blank %} has-badge{% endif %}" {{ block.shopify_attributes }}>
+              <input
+                class="pawsorb-v2-tier__input"
+                type="radio"
+                name="pawsorb-v2-tier-{{ section.id }}"
+                value="{{ q }}"
+                data-qty="{{ q }}"
+                data-title="{{ bs.title | escape }}"
+                data-weight="{{ bs.weight_label | escape }}"
+                data-price="{{ bs.price | escape }}"
+                data-save="{{ save_amt | escape }}"
+                {% if show_each %}data-each="{{ each_txt | escape }}"{% endif %}
+                {% if comp_c > price_c %}data-each-compare="{% if show_each %}{{ each_cmp_txt | escape }}{% else %}{{ bs.compare_price | escape }}{% endif %}"{% endif %}
+                {% if selected %}checked{% endif %}
+              >
+              {%- if bs.badge != blank -%}<span class="pawsorb-v2-tier__ribbon">{{ bs.badge }}</span>{%- endif -%}
+              <span class="pawsorb-v2-tier__radio" aria-hidden="true"></span>
+              <span class="pawsorb-v2-tier__main">
+                <span class="pawsorb-v2-tier__row">
+                  <span class="pawsorb-v2-tier__title">{{ bs.title }}</span>
+                  {%- if save_txt != blank -%}<span class="pawsorb-v2-tier__pill">{{ save_txt }}</span>{%- endif -%}
+                </span>
+                {%- if bs.weight_label != blank -%}<span class="pawsorb-v2-tier__sub">{{ bs.weight_label }}</span>{%- endif -%}
+                {%- if ss.free_ship_tag != blank and ss.free_ship_qty > 0 and q >= ss.free_ship_qty -%}<span class="pawsorb-v3-tier__ship">{{ ss.free_ship_tag }}</span>{%- endif -%}
+              </span>
+              <span class="pawsorb-v2-tier__prices">
+                {%- if show_each -%}
+                  <span class="pawsorb-v2-tier__each">{{ each_txt }}{% if ss.each_word != blank %} {{ ss.each_word }}{% endif %}</span>
+                  {%- if comp_c > price_c -%}<s class="pawsorb-v2-tier__was">{{ each_cmp_txt }}</s>{%- endif -%}
+                  {%- if ss.show_total -%}<span class="pawsorb-v2-tier__total">{{ bs.price }} {{ ss.total_word }}</span>{%- endif -%}
+                {%- else -%}
+                  <span class="pawsorb-v2-tier__each pawsorb-v3-tier__price">{{ bs.price }}</span>
+                  {%- if comp_c > price_c -%}<s class="pawsorb-v2-tier__was">{{ bs.compare_price }}</s>{%- endif -%}
+                {%- endif -%}
+              </span>
+            </label>
+          {%- endfor -%}
+        </div>
+        {%- if ss.saving_line != blank -%}
+          <p class="pawsorb-v3-pdp__saving" data-v3-saving data-template="{{ ss.saving_line | escape }}"{% if sel_save == blank %} hidden{% endif %}>{{ ss.saving_line | replace: '[amount]', sel_save }}</p>
+        {%- endif -%}
+        {%- if gifts.size > 0 -%}
+          <div class="pawsorb-v2-gifts">
+            {%- if ss.gift_title != blank -%}<p class="pawsorb-v2-gifts__title">{{ ss.gift_title }}</p>{%- endif -%}
+            <div class="pawsorb-v2-gifts__row{% if gifts.size == 1 %} is-single{% endif %}" style="--pawsorb-v2-gifts-n: {{ gifts.size }};">
+              {%- for g in gifts -%}
+                {%- assign gs = g.settings -%}
+                <div class="pawsorb-v2-gift{% if start_qty >= gs.unlock_qty %} is-unlocked{% endif %}" data-v2-gift data-unlock="{{ gs.unlock_qty }}" {{ g.shopify_attributes }}>
+                  <span class="pawsorb-v2-gift__tab">{{ gs.tab }}{% if gs.value != blank %} <s>{{ gs.value }}</s>{% endif %}</span>
+                  <span class="pawsorb-v2-gift__on">
+                    <span class="pawsorb-v2-gift__art">
+                      {%- if gs.image != blank -%}
+                        {{ gs.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 64, height: 64 }}
+                      {%- else -%}
+                        {% render 'pawsorb-icon', name: gs.icon, size: 56 %}
+                      {%- endif -%}
+                    </span>
+                    <span class="pawsorb-v2-gift__name">{{ gs.title }}</span>
+                  </span>
+                  <span class="pawsorb-v2-gift__off">
+                    <span class="pawsorb-v2-gift__lock">{% render 'pawsorb-icon', name: 'lock', size: 40 %}</span>
+                    <span class="pawsorb-v2-gift__name">{{ gs.locked_label }}</span>
+                  </span>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
 
       {%- if p != blank -%}
         {%- form 'product', p, class: 'pawsorb-v3-pdp__form', data-v2-form: '' -%}
@@ -372,7 +558,7 @@
   .pawsorb-v3-pdp__doorsban-txt em { font-style: normal; font-size: 12.5px; color: #4a5a52; }
   .pawsorb-v3-pdp__cd { margin-bottom: 0; }
   .pawsorb-v3-pdp__award { display: inline-flex; align-self: flex-start; align-items: stretch; margin: 0; border: 1px solid var(--pawsorb-v2-pdp-acc, #12855A); border-radius: 4px; background: #fff; }
-  .pawsorb-v3-pdp__award-no { display: grid; place-items: center; padding: 0 10px; background: var(--pawsorb-v2-pdp-acc, #12855A); color: var(--pawsorb-v2-pdp-bg, #F8F5EF); font-weight: 700; font-size: 20px; border-radius: 3px 0 0 3px; }
+  .pawsorb-v3-pdp__award-no { display: grid; place-items: center; padding: 0 10px; background: var(--pawsorb-v2-pdp-deep, #0B5E3F); color: var(--pawsorb-v2-pdp-bg, #F8F5EF); font-weight: 700; font-size: 20px; border-radius: 3px 0 0 3px; }
   .pawsorb-v3-pdp__award-txt { display: flex; flex-direction: column; justify-content: center; padding: 4px 12px 5px 10px; }
   .pawsorb-v3-pdp__award-txt strong { font-weight: 600; font-size: 12.5px; line-height: 1.25; text-transform: uppercase; letter-spacing: .02em; }
   .pawsorb-v3-pdp__award-txt em { font-style: italic; font-size: 10.5px; line-height: 1.3; color: #3D4440; }
@@ -498,6 +684,10 @@
   .pawsorb-v3-pdp .pawsorb-v2-tier__title { font-weight: 600; }
   .pawsorb-v3-pdp .pawsorb-v2-tier__each { font-weight: 600; }
   .pawsorb-v3-pdp .pawsorb-v2-tier__sub, .pawsorb-v3-pdp .pawsorb-v2-tier__was { color: #3D4440; }
+  .pawsorb-v3-pdp .pawsorb-v3-tier__price { font-size: 18px; font-weight: 700; }
+  .pawsorb-v3-tier__ship { font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--pawsorb-v2-pdp-deep, #0B5E3F); }
+  .pawsorb-v3-pdp__saving { margin: 12px 0 0; padding: 8px 12px; border-radius: 10px; background: #E7F5EE; color: var(--pawsorb-v2-pdp-deep, #0B5E3F); font-size: 14px; font-weight: 700; line-height: 1.35; text-align: center; }
+  .pawsorb-v3-pdp__saving[hidden] { display: none; }
   .pawsorb-v3-pdp__lab { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; font-size: 13px; line-height: 1.4; text-align: center; color: var(--pawsorb-v2-pdp-muted, #5B625E); }
   .pawsorb-v3-pdp__lab .pawsorb-icon { flex: 0 0 auto; color: var(--pawsorb-v2-pdp-acc, #12855A); }
   .pawsorb-v3-pdp__lab a, .pawsorb-v3-pdp__lab-more { color: var(--pawsorb-v2-pdp-deep, #0B5E3F); font-weight: 600; text-decoration: underline; }
@@ -538,6 +728,12 @@
         const q = Number(i.dataset.qty) || 1;
         if (this.qty) this.qty.value = q;
         this.querySelectorAll('[data-v2-gift]').forEach((g) => g.classList.toggle('is-unlocked', q >= (Number(g.dataset.unlock) || 1)));
+        const sv = this.querySelector('[data-v3-saving]');
+        if (sv) {
+          const amt = i.dataset.save || '';
+          sv.hidden = !amt;
+          sv.textContent = amt ? String(sv.dataset.template || '').replace('[amount]', amt) : '';
+        }
         const detail = { title: i.dataset.title, weight: i.dataset.weight, price: i.dataset.price, each: i.dataset.each, eachCompare: i.dataset.eachCompare, qty: q };
         window.pawsorbTier = detail;
         document.dispatchEvent(new CustomEvent('pawsorb:tier', { detail }));
@@ -596,8 +792,8 @@
           const pos = vis.indexOf(track.children[idx]);
           if (prev) prev.disabled = pos <= 0;
           if (next) next.disabled = pos >= vis.length - 1;
-          thumbs.forEach((t, n) => t.classList.toggle('is-active', n === idx));
-          const t = thumbs[idx];
+          thumbs.forEach((t) => t.classList.toggle('is-active', Number(t.dataset.index) === idx));
+          const t = thumbs.find((x) => Number(x.dataset.index) === idx);
           if (box && t) {
             if (box.scrollWidth > box.clientWidth + 1) box.scrollTo({ left: t.offsetLeft - (box.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
             else if (box.scrollHeight > box.clientHeight + 1) box.scrollTo({ top: t.offsetTop - (box.clientHeight - t.offsetHeight) / 2, behavior: 'smooth' });
@@ -711,10 +907,10 @@
       "type": "tier",
       "name": "Bundle tier",
       "settings": [
-        { "type": "text", "id": "title", "label": "Tier title", "default": "Buy 2, Get 1 FREE" },
+        { "type": "text", "id": "title", "label": "Tier title", "default": "Buy 3" },
         { "type": "range", "id": "quantity", "label": "Tubes added to cart", "min": 1, "max": 20, "step": 1, "default": 3, "info": "Checkout price = variant price x this quantity minus the matching automatic discount (Discounts > Amount off products, minimum quantity = this number)." },
         { "type": "text", "id": "weight_label", "label": "Subtitle (weight band)", "default": "Dogs 61–90 lbs" },
-        { "type": "text", "id": "price", "label": "Tier total price (text)", "default": "$74.97", "info": "Must equal the cart total after the automatic discount for this quantity. The price per tube is this total divided by the quantity." },
+        { "type": "text", "id": "price", "label": "Tier total price (text)", "default": "$74.99", "info": "Must equal the cart total after the automatic discount for this quantity. The price per tube is this total divided by the quantity." },
         { "type": "text", "id": "compare_price", "label": "Tier compare-at total (text)", "default": "$179.97", "info": "SAVE % = 1 - price / compare-at. The struck price per tube is this total divided by the quantity." },
         { "type": "text", "id": "each_override", "label": "Price per tube (blank = computed)", "info": "Optional text, e.g. $24.99. Leave blank to compute it." },
         { "type": "text", "id": "save_override", "label": "SAVE pill (blank = computed %)", "info": "Optional text. Leave blank for SAVE xx%." },
@@ -962,6 +1158,10 @@
     { "type": "checkbox", "id": "cd_enabled", "label": "Sale divider with timer", "default": true },
     { "type": "text", "id": "cd_label", "label": "Divider label", "default": "BLACK FRIDAY SALE ENDS IN" },
     { "type": "text", "id": "cd_end", "label": "Sale end", "default": "2026-11-30T23:59:00-05:00", "info": "Date and time with offset. The divider hides itself after this moment." },
+    { "type": "select", "id": "price_display", "label": "Tier price", "default": "total", "options": [ { "value": "total", "label": "Tier total + struck compare-at total" }, { "value": "each", "label": "Price per tube" } ] },
+    { "type": "text", "id": "free_ship_tag", "label": "Free shipping tag under a tier", "default": "+ Free Shipping", "info": "Blank hides it." },
+    { "type": "range", "id": "free_ship_qty", "label": "Free shipping tag from (tubes)", "min": 0, "max": 10, "step": 1, "default": 3, "info": "Match the finder and the cart drawer. 0 hides the tag." },
+    { "type": "text", "id": "saving_line", "label": "Savings line under the tiers", "default": "You're saving [amount] on this order", "info": "[amount] = compare-at total minus price of the selected tier. Blank hides it." },
     { "type": "text", "id": "each_word", "label": "Word after the price per tube", "default": "each" },
     { "type": "text", "id": "save_word", "label": "SAVE pill prefix", "default": "SAVE" },
     { "type": "checkbox", "id": "show_total", "label": "Show the tier total under the struck price", "default": false },
@@ -982,6 +1182,10 @@
     { "type": "text", "id": "gallery_alt", "label": "Image alt text", "default": "PawSorb activated charcoal gel" },
     { "type": "image_picker", "id": "fallback_image", "label": "Image when the product has no media" },
     { "type": "textarea", "id": "fallback_assets", "label": "Theme files when the product has no media", "default": "pawsorb-v3-gallery-01.jpg,pawsorb-v3-gallery-02.jpg,pawsorb-v3-gallery-03.jpg,pawsorb-v3-gallery-04.jpg,pawsorb-v3-gallery-05.jpg,pawsorb-v3-gallery-06.jpg,pawsorb-v3-gallery-07.jpg,pawsorb-v3-gallery-08.jpg,pawsorb-v3-gallery-09.jpg,pawsorb-v3-gallery-10.jpg,pawsorb-v3-gallery-11.jpg,pawsorb-v3-gallery-12.jpg", "info": "Comma-separated files in assets/. Product media always wins." },
+    { "type": "image_picker", "id": "door_slide_image", "label": "Door slide image", "info": "The trigger image (toad, chocolate, grapes, gummies) shown as an extra gallery slide. Square image, no text." },
+    { "type": "text", "id": "door_slide_asset", "label": "Door slide theme file when no image is picked", "default": "pawsorb-v3-doors.jpg", "info": "File in assets/ (1024x1024)." },
+    { "type": "text", "id": "door_slide_alt", "label": "Door slide alt text", "default": "A toad, a chocolate bar, grapes and gummies around a PawSorb tube" },
+    { "type": "range", "id": "door_slide_after", "label": "Door slide after slide", "min": 0, "max": 11, "step": 1, "default": 1, "info": "1 = second slide. 0 hides the door slide." },
     { "type": "header", "content": "Colours" },
     { "type": "color", "id": "bg_color", "label": "Background", "default": "#F8F5EF" },
     { "type": "color", "id": "text_color", "label": "Text", "default": "#121614" },
@@ -1020,11 +1224,11 @@
         { "type": "doors_image" },
         { "type": "calculator" },
         { "type": "notice" },
-        { "type": "tier", "settings": { "title": "1 Tube", "quantity": 1, "weight_label": "Dogs under 30 lbs", "price": "$39.99", "compare_price": "$59.99", "badge": "", "preselect": false } },
-        { "type": "tier", "settings": { "title": "Buy 1, Get 1 FREE", "quantity": 2, "weight_label": "Dogs 31–60 lbs", "price": "$59.98", "compare_price": "$119.98", "badge": "", "preselect": false } },
-        { "type": "tier", "settings": { "title": "Buy 2, Get 1 FREE", "quantity": 3, "weight_label": "Dogs 61–90 lbs", "price": "$74.97", "compare_price": "$179.97", "badge": "Most Popular", "preselect": true } },
-        { "type": "tier", "settings": { "title": "Buy 3, Get 2 FREE", "quantity": 5, "weight_label": "Dogs 91–150 lbs", "price": "$99.95", "compare_price": "$299.95", "badge": "", "preselect": false } },
-        { "type": "tier", "settings": { "title": "Buy 5, Get 5 FREE", "quantity": 10, "weight_label": "Multiple dogs", "price": "$149.90", "compare_price": "$599.90", "badge": "Best Value", "preselect": false } },
+        { "type": "tier", "settings": { "title": "Buy 1", "quantity": 1, "weight_label": "Dogs under 30 lbs", "price": "$39.99", "compare_price": "$59.99", "badge": "", "preselect": false } },
+        { "type": "tier", "settings": { "title": "Buy 2", "quantity": 2, "weight_label": "Dogs 31-60 lbs", "price": "$59.99", "compare_price": "$119.98", "badge": "", "preselect": false } },
+        { "type": "tier", "settings": { "title": "Buy 3", "quantity": 3, "weight_label": "Dogs 61-90 lbs", "price": "$74.99", "compare_price": "$179.97", "badge": "Most Popular", "preselect": true } },
+        { "type": "tier", "settings": { "title": "Buy 5", "quantity": 5, "weight_label": "Dogs 91-150 lbs", "price": "$99.99", "compare_price": "$299.95", "badge": "", "preselect": false } },
+        { "type": "tier", "settings": { "title": "Buy 10", "quantity": 10, "weight_label": "Multiple dogs", "price": "$149.99", "compare_price": "$599.90", "badge": "Best Value", "preselect": false } },
         { "type": "comment" },
         { "type": "faq" }
       ]
