@@ -1,0 +1,49 @@
+{%- assign rv_filled = 0 -%}
+{%- for block in section.blocks -%}{%- if block.settings.text != blank -%}{%- assign rv_filled = rv_filled | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if rv_filled > 0 or request.design_mode -%}
+<section class="rv1 rv1-s"><div class="rv1-w">{%- if section.settings.heading != blank -%}<h2 class="rv1-h">{{ section.settings.heading }}</h2>{%- endif -%}
+  <ul class="rv1-r__l">
+  {%- for block in section.blocks -%}{%- assign bs = block.settings -%}
+    {%- if bs.text != blank -%}<li {{ block.shopify_attributes }}><p>{{ bs.text }}</p>{%- if bs.name != blank -%}<b>{{ bs.name }}</b>{%- endif -%}</li>
+    {%- elsif request.design_mode -%}<li class="rv1-slot" {{ block.shopify_attributes }}>Review slot {{ forloop.index }}: empty. Paste a real customer review. Hidden from shoppers until filled.</li>{%- endif -%}
+  {%- endfor -%}
+  </ul></div></section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Rivet reviews",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Real customer review"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivet reviews"
+    }
+  ]
+}
+{% endschema %}

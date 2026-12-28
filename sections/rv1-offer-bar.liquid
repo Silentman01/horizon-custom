@@ -1,0 +1,28 @@
+{{ 'rv1.css' | asset_url | stylesheet_tag }}
+<div class="rv1 rv1-bar">{%- if section.settings.line_1 != blank -%}<span>{{ section.settings.line_1 }}</span>{%- endif -%}{%- if section.settings.line_2 != blank -%}<span>{{ section.settings.line_2 }}</span>{%- endif -%}</div>
+
+{% schema %}
+{
+  "name": "Rivet offer bar",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "line_1",
+      "label": "Line 1",
+      "default": "Fresh snow off in seconds"
+    },
+    {
+      "type": "text",
+      "id": "line_2",
+      "label": "Line 2",
+      "default": "Yours for $49.99"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivet offer bar"
+    }
+  ]
+}
+{% endschema %}

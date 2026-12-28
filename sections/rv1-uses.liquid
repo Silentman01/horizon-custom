@@ -1,0 +1,59 @@
+<section class="rv1"><div class="rv1-w">{%- if section.settings.heading != blank -%}<h2 class="rv1-h">{{ section.settings.heading }}</h2>{%- endif -%}
+  <ul class="rv1-u__l">
+  {%- for block in section.blocks -%}{%- assign bs = block.settings -%}
+    <li {{ block.shopify_attributes }}>{%- if bs.image != blank -%}{{ bs.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: bs.alt, widths: '300, 600, 900, 1200', sizes: '(min-width: 900px) 270px, 50vw' }}{%- elsif bs.asset != blank -%}<img src="{{ bs.asset | asset_url }}" alt="{{ bs.alt | escape }}" width="1000" height="1000" loading="lazy" decoding="async">{%- endif -%}<h3>{{ bs.text }}</h3>{%- if bs.line != blank -%}<p>{{ bs.line }}</p>{%- endif -%}</li>
+  {%- endfor -%}
+  </ul></div></section>
+
+{% schema %}
+{
+  "name": "Rivet uses",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "use",
+      "name": "Use",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Theme file when no image is picked"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "line",
+          "label": "Result"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivet uses"
+    }
+  ]
+}
+{% endschema %}

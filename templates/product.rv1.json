@@ -1,0 +1,519 @@
+{
+  "sections": {
+    "product": {
+      "type": "rv1-product",
+      "settings": {
+        "title": "Clear Your Car in Seconds With One Hand",
+        "subtitle": "Point it at snow, water or dust on your car and it all blows right off.",
+        "door_line": "Buried wipers. Snowy steps. Dirty truck bed. Wet car.",
+        "cta": "Get Yours for [price]",
+        "express": true
+      },
+      "blocks": {
+        "slide-1": {
+          "type": "slide",
+          "settings": {
+            "asset": "rv1-slide-1.jpg",
+            "alt": "Snow gone in seconds"
+          }
+        },
+        "slide-2": {
+          "type": "slide",
+          "settings": {
+            "asset": "rv1-slide-2.jpg",
+            "alt": "Buried to clear"
+          }
+        },
+        "slide-3": {
+          "type": "slide",
+          "settings": {
+            "asset": "rv1-slide-3.jpg",
+            "alt": "Ditch the scraper"
+          }
+        },
+        "slide-4": {
+          "type": "slide",
+          "settings": {
+            "asset": "rv1-slide-4.jpg",
+            "alt": "One tool. Every mess."
+          }
+        },
+        "slide-5": {
+          "type": "slide",
+          "settings": {
+            "asset": "rv1-slide-5.jpg",
+            "alt": "Built to clear"
+          }
+        },
+        "slide-6": {
+          "type": "slide",
+          "settings": {
+            "asset": "rv1-slide-6.jpg",
+            "alt": "Done in 3 steps"
+          }
+        },
+        "slide-7": {
+          "type": "slide",
+          "settings": {
+            "asset": "rv1-slide-7.jpg",
+            "alt": "Dry car. Zero touch."
+          }
+        },
+        "slide-8": {
+          "type": "slide",
+          "settings": {
+            "asset": "rv1-slide-8.jpg",
+            "alt": "In the box"
+          }
+        },
+        "bullet-9": {
+          "type": "bullet",
+          "settings": {
+            "text": "Car Clear in Seconds"
+          }
+        },
+        "bullet-10": {
+          "type": "bullet",
+          "settings": {
+            "text": "Zero Scratches"
+          }
+        },
+        "bullet-11": {
+          "type": "bullet",
+          "settings": {
+            "text": "One-Handed, One Button"
+          }
+        },
+        "bullet-12": {
+          "type": "bullet",
+          "settings": {
+            "text": "Snow, Water, Dust, Leaves"
+          }
+        },
+        "badge-13": {
+          "type": "badge",
+          "settings": {
+            "text": "Cordless"
+          }
+        },
+        "badge-14": {
+          "type": "badge",
+          "settings": {
+            "text": "USB-C Rechargeable"
+          }
+        },
+        "badge-15": {
+          "type": "badge",
+          "settings": {
+            "text": "Air Only, No Contact"
+          }
+        }
+      },
+      "block_order": [
+        "slide-1",
+        "slide-2",
+        "slide-3",
+        "slide-4",
+        "slide-5",
+        "slide-6",
+        "slide-7",
+        "slide-8",
+        "bullet-9",
+        "bullet-10",
+        "bullet-11",
+        "bullet-12",
+        "badge-13",
+        "badge-14",
+        "badge-15"
+      ]
+    },
+    "clips": {
+      "type": "rv1-clips",
+      "settings": {
+        "heading": "See It Work",
+        "body": "Three clips. Snow off a hood, snow off porch steps, water off a washed car. Nothing touches the paint. Just air."
+      },
+      "blocks": {
+        "clip-1": {
+          "type": "clip",
+          "settings": {
+            "video_asset": "rv1-clip-hood.mp4",
+            "asset": "rv1-clip-hood.jpg",
+            "text": "Snow off hood"
+          }
+        },
+        "clip-2": {
+          "type": "clip",
+          "settings": {
+            "video_asset": "rv1-clip-steps.mp4",
+            "asset": "rv1-clip-steps.jpg",
+            "text": "Snow off steps"
+          }
+        },
+        "clip-3": {
+          "type": "clip",
+          "settings": {
+            "video_asset": "rv1-clip-car.mp4",
+            "asset": "rv1-clip-car.jpg",
+            "text": "Water off the car"
+          }
+        }
+      },
+      "block_order": [
+        "clip-1",
+        "clip-2",
+        "clip-3"
+      ]
+    },
+    "uses": {
+      "type": "rv1-uses",
+      "settings": {
+        "heading": "Got a Mess? Hit It."
+      },
+      "blocks": {
+        "use-1": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-windshield.jpg",
+            "alt": "Rivet on windshield",
+            "text": "Windshield",
+            "line": "Clear in seconds"
+          }
+        },
+        "use-2": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-steps.jpg",
+            "alt": "Rivet on porch steps",
+            "text": "Porch steps",
+            "line": "No bending down"
+          }
+        },
+        "use-3": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-truck.jpg",
+            "alt": "Rivet on truck bed",
+            "text": "Truck bed",
+            "line": "Blast the junk out"
+          }
+        },
+        "use-4": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-wetcar.jpg",
+            "alt": "Rivet on wet car",
+            "text": "Wet car",
+            "line": "Dry without scratches"
+          }
+        },
+        "use-5": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-leaves.jpg",
+            "alt": "Rivet on dry leaves",
+            "text": "Dry leaves",
+            "line": "Off the driveway"
+          }
+        },
+        "use-6": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-blinds.jpg",
+            "alt": "Rivet on dusty blinds",
+            "text": "Dusty blinds",
+            "line": "Dust gone fast"
+          }
+        },
+        "use-7": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-grill.jpg",
+            "alt": "Rivet on grill coals",
+            "text": "Grill coals",
+            "line": "Coals fired up"
+          }
+        },
+        "use-8": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-dog.jpg",
+            "alt": "Rivet on wet dog",
+            "text": "Wet dog",
+            "line": "No soggy towels"
+          }
+        }
+      },
+      "block_order": [
+        "use-1",
+        "use-2",
+        "use-3",
+        "use-4",
+        "use-5",
+        "use-6",
+        "use-7",
+        "use-8"
+      ]
+    },
+    "steps": {
+      "type": "rv1-steps",
+      "settings": {
+        "heading": "Three Steps, Done"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "asset": "rv1-step1.jpg",
+            "text": "Press the side button and the turbo fan spins up"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "asset": "rv1-hero.jpg",
+            "text": "Aim the pointed nozzle at snow, water or dust"
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "asset": "rv1-clip-hood.jpg",
+            "text": "Sweep side to side and watch it fly off"
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ]
+    },
+    "compare": {
+      "type": "rv1-compare",
+      "settings": {
+        "heading": "The Old Way vs Rivet",
+        "old_label": "Old way",
+        "new_label": "Rivet"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "old": "Shovel wrecks your back",
+            "new": "Stand and point"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "old": "Brush scratches paint",
+            "new": "Air only, no contact"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "old": "Towel drags dirt",
+            "new": "Air dries, no rubbing"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "old": "Gas blower too heavy",
+            "new": "Hold like a flashlight"
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "old": "Ten frozen fingers",
+            "new": "Done in seconds"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5"
+      ]
+    },
+    "box": {
+      "type": "rv1-box",
+      "settings": {
+        "heading": "In the Box",
+        "asset": "rv1-flatlay.jpg",
+        "alt": "Rivet blower and USB-C cable"
+      },
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "text": "Rivet turbo blower"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "text": "Built-in battery"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "text": "USB-C cable"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3"
+      ]
+    },
+    "reviews": {
+      "type": "rv1-reviews",
+      "settings": {
+        "heading": "What Are You Clearing First?"
+      },
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": {}
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {}
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "review-1",
+        "review-2",
+        "review-3"
+      ]
+    },
+    "guarantee": {
+      "type": "rv1-guarantee",
+      "settings": {
+        "heading": "Try It, Risk Free",
+        "text": "Use it for [GUARANTEE DAYS] days. If you do not love it, send it back for a full refund.",
+        "heading_no_terms": "Hit It With This",
+        "cta": "Get Yours for [price]"
+      }
+    },
+    "faq": {
+      "type": "rv1-faq",
+      "settings": {
+        "heading": "Questions"
+      },
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "q": "Will this actually move real snow?",
+            "a": "It blows fresh snow and powder off your car, hood, windshield and porch steps in seconds. You see it leave the surface."
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "q": "Will it scratch my paint?",
+            "a": "Air is all that touches your car. No brush, no towel, no scraper. Nothing drags across the paint. Zero contact."
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "q": "Is it hard to hold?",
+            "a": "You hold it like a flashlight. One hand, one side button. Press it and point."
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "q": "Is it cordless? How do I charge it?",
+            "a": "Fully cordless. Plug in the USB-C cable from the box and charge it like your phone."
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "q": "How do I know the battery level?",
+            "a": "There is a screen on the blower that shows the battery percent. You always know how much is left."
+          }
+        },
+        "question-6": {
+          "type": "question",
+          "settings": {
+            "q": "What else can I use it for in summer?",
+            "a": "Leaves off the porch, dust out of blinds, dry a wet dog, blow grill coals back to life, blast out a truck bed. It works on anything loose."
+          }
+        },
+        "question-7": {
+          "type": "question",
+          "settings": {
+            "q": "Is this a good gift for my dad?",
+            "a": "If he is still out there bending over snowy steps and brushing off the car, yes. One hand, one button, no bending."
+          }
+        },
+        "question-8": {
+          "type": "question",
+          "settings": {
+            "q": "What comes in the box?",
+            "a": "The Rivet blower and a USB-C charging cable. That is everything you need."
+          }
+        },
+        "question-9": {
+          "type": "question",
+          "settings": {
+            "q": "When will it get here?"
+          }
+        },
+        "question-10": {
+          "type": "question",
+          "settings": {
+            "q": "What if I do not like it?"
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5",
+        "question-6",
+        "question-7",
+        "question-8",
+        "question-9",
+        "question-10"
+      ]
+    },
+    "sticky": {
+      "type": "rv1-sticky",
+      "settings": {
+        "name": "Rivet Turbo Blower",
+        "cta": "Get Yours for [price]"
+      }
+    }
+  },
+  "order": [
+    "product",
+    "clips",
+    "uses",
+    "steps",
+    "compare",
+    "box",
+    "reviews",
+    "guarantee",
+    "faq",
+    "sticky"
+  ]
+}

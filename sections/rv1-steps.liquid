@@ -1,0 +1,54 @@
+<section class="rv1 rv1-s"><div class="rv1-w">{%- if section.settings.heading != blank -%}<h2 class="rv1-h">{{ section.settings.heading }}</h2>{%- endif -%}
+  <ol class="rv1-s__l">
+  {%- for block in section.blocks -%}{%- assign bs = block.settings -%}
+    <li {{ block.shopify_attributes }}>{%- if bs.image != blank -%}{{ bs.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: bs.alt, widths: '300, 600, 900, 1200', sizes: '(min-width: 900px) 360px, 118px' }}{%- elsif bs.asset != blank -%}<img src="{{ bs.asset | asset_url }}" alt="{{ bs.alt | escape }}" width="360" height="400" loading="lazy" decoding="async">{%- endif -%}<div><b>{{ forloop.index }}</b><p>{{ bs.text }}</p></div></li>
+  {%- endfor -%}
+  </ol></div></section>
+
+{% schema %}
+{
+  "name": "Rivet steps",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Theme file when no image is picked"
+        },
+        {
+          "type": "text",
+          "id": "alt",
+          "label": "Alt text"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Step"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivet steps"
+    }
+  ]
+}
+{% endschema %}

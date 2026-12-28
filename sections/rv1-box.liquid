@@ -1,0 +1,53 @@
+{%- assign ss = section.settings -%}<section class="rv1"><div class="rv1-w"><div class="rv1-x__g">
+  <div>{%- if ss.image != blank -%}{{ ss.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: ss.alt, widths: '300, 600, 900, 1200', sizes: '(min-width: 900px) 520px, 100vw' }}{%- elsif ss.asset != blank -%}<img src="{{ ss.asset | asset_url }}" alt="{{ ss.alt | escape }}" width="928" height="1152" loading="lazy" decoding="async">{%- endif -%}</div>
+  <div>{%- if section.settings.heading != blank -%}<h2 class="rv1-h">{{ section.settings.heading }}</h2>{%- endif -%}<ul>{%- for block in section.blocks -%}{%- if block.settings.text != blank -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endif -%}{%- endfor -%}</ul></div>
+  </div></div></section>
+
+{% schema %}
+{
+  "name": "Rivet in the box",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "asset",
+      "label": "Theme file when no image is picked",
+      "default": "rv1-flatlay.jpg"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Alt text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Item"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivet in the box"
+    }
+  ]
+}
+{% endschema %}

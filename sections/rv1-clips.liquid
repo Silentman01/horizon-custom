@@ -1,0 +1,65 @@
+<section class="rv1 rv1-dark"><div class="rv1-w">{%- if section.settings.heading != blank -%}<h2 class="rv1-h">{{ section.settings.heading }}</h2>{%- endif -%}
+  {%- if section.settings.body != blank -%}<p class="rv1-c__b">{{ section.settings.body }}</p>{%- endif -%}
+  <ul class="rv1-c__l">
+  {%- for block in section.blocks -%}{%- assign bs = block.settings -%}
+    <li {{ block.shopify_attributes }}>
+      {%- if bs.video != blank -%}{{ bs.video | video_tag: autoplay: true, loop: true, muted: true, controls: false }}
+      {%- elsif bs.video_asset != blank -%}<video src="{{ bs.video_asset | asset_url }}" poster="{{ bs.asset | asset_url }}" width="540" height="720" muted loop playsinline preload="none" aria-label="{{ bs.text | escape }}"></video>
+      {%- elsif bs.asset != blank -%}<img src="{{ bs.asset | asset_url }}" alt="{{ bs.text | escape }}" width="540" height="720" loading="lazy">{%- endif -%}
+      <p>{{ bs.text }}</p>
+    </li>
+  {%- endfor -%}
+  </ul></div></section>
+
+{% schema %}
+{
+  "name": "Rivet clips",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Text"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "clip",
+      "name": "Clip",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "text",
+          "id": "video_asset",
+          "label": "Theme video file when none is picked"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Theme cover image"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Caption"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivet clips"
+    }
+  ]
+}
+{% endschema %}

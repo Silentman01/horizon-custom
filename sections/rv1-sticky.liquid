@@ -1,0 +1,31 @@
+{%- assign rv_v = product.selected_or_first_available_variant -%}{%- assign rv_price = rv_v.price | money -%}{%- capture rv_span -%}<span data-rv1-price>{{ rv_price }}</span>{%- endcapture -%}<div class="rv1 rv1-k" data-rv1-sticky><p>{{ section.settings.name }}</p><button class="rv1-btn" type="button" data-rv1-buy><span>{{ section.settings.cta | replace: '[price]', rv_span }}</span></button></div>
+
+{% schema %}
+{
+  "name": "Rivet sticky button",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "name",
+      "label": "Product name"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button",
+      "default": "Get Yours for [price]"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivet sticky button"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  }
+}
+{% endschema %}
