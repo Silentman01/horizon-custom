@@ -14,7 +14,7 @@
       "settings": {
         "heading": "Air Clears\nWhat Shovels\nCan't",
         "show_text": true,
-        "text": "Point it at snow, water or leaves. Press the button. It all blows off. Nothing touches the surface.",
+        "text": "Point it at snow, water or leaves. It all blows right off. Nothing touches the surface.",
         "show_button": true,
         "cta": "Shop Rivet",
         "handle": "rivet-turbo-blower",
@@ -59,29 +59,29 @@
         "fact-1": {
           "type": "fact",
           "settings": {
-            "icon": "battery",
-            "text": "Cordless"
+            "icon": "hand",
+            "text": "No Sore Back"
           }
         },
         "fact-2": {
           "type": "fact",
           "settings": {
-            "icon": "plug",
-            "text": "USB-C Rechargeable"
+            "icon": "shield",
+            "text": "Zero Scratches"
           }
         },
         "fact-3": {
           "type": "fact",
           "settings": {
-            "icon": "box",
-            "text": "Fits in a Glovebox"
+            "icon": "air",
+            "text": "Done in Seconds"
           }
         },
         "fact-4": {
           "type": "fact",
           "settings": {
-            "icon": "screen",
-            "text": "Battery Screen"
+            "icon": "check",
+            "text": "Anyone Can Use It"
           }
         }
       },
@@ -215,7 +215,7 @@
         "bullet-1": {
           "type": "bullet",
           "settings": {
-            "text": "Cordless and Rechargeable"
+            "text": "No Scraping, No Shoveling"
           }
         },
         "bullet-2": {
@@ -248,49 +248,55 @@
       "type": "rv1-compare",
       "settings": {
         "heading": "Stop Wrecking Your Back and Your Paint",
-        "tool_label": "Tool",
-        "old_label": "The Old Way",
         "new_label": "Rivet"
       },
       "blocks": {
         "row-1": {
           "type": "row",
           "settings": {
-            "tool": "Shovel",
-            "old": "Wrecks Your Back",
-            "new": "Stand and Point"
+            "text": "Paint Stays Perfect",
+            "a": false,
+            "b": false
           }
         },
         "row-2": {
           "type": "row",
           "settings": {
-            "tool": "Scraper",
-            "old": "Scratches the Paint",
-            "new": "Air Only, No Contact"
+            "text": "No Bending or Reaching",
+            "a": false,
+            "b": false
           }
         },
         "row-3": {
           "type": "row",
           "settings": {
-            "tool": "Brush",
-            "old": "Pushes Snow Around",
-            "new": "Blows It All Off"
+            "text": "Clear in Seconds",
+            "a": false,
+            "b": false
           }
         },
         "row-4": {
           "type": "row",
           "settings": {
-            "tool": "Towel",
-            "old": "Drags Dirt Across",
-            "new": "No Rubbing Needed"
+            "text": "Hands Stay Warm",
+            "a": false,
+            "b": false
           }
         },
         "row-5": {
           "type": "row",
           "settings": {
-            "tool": "Gas Blower",
-            "old": "Heavy and Loud",
-            "new": "Fits in One Hand"
+            "text": "No Heavy Lifting",
+            "a": true,
+            "b": false
+          }
+        },
+        "row-6": {
+          "type": "row",
+          "settings": {
+            "text": "Works All Year",
+            "a": false,
+            "b": false
           }
         }
       },
@@ -299,7 +305,8 @@
         "row-2",
         "row-3",
         "row-4",
-        "row-5"
+        "row-5",
+        "row-6"
       ]
     },
     "rv1_reviews": {
@@ -348,7 +355,7 @@
           "type": "review",
           "settings": {
             "stars": 5,
-            "text": "Glovebox. That's where mine lives now.",
+            "text": "Cleared my hood while the engine warmed up. Coffee still in my other hand.",
             "name": "Mike T.",
             "tag": "Winter Ready"
           }
@@ -432,8 +439,8 @@
         "question-4": {
           "type": "question",
           "settings": {
-            "q": "Is It Small Enough for the Car?",
-            "a": "It fits in a glovebox or a center console."
+            "q": "Will I Be Late Again When It Snows?",
+            "a": "Not for fresh snow. You walk out, point it, and the car is clear before the coffee cools."
           }
         },
         "question-5": {

@@ -89,13 +89,13 @@
         "item-3": {
           "type": "item",
           "settings": {
-            "text": "No Cord, No Gas"
+            "text": "No Bending, No Scraping"
           }
         },
         "item-4": {
           "type": "item",
           "settings": {
-            "text": "Fits in a Glovebox"
+            "text": "Done Before Your Hands Freeze"
           }
         },
         "item-5": {
@@ -137,7 +137,7 @@
         "cart_extras_badges_enable": true,
         "cart_extras_badge_1_text": "Air Only, Zero Scratches",
         "cart_extras_badge_1_icon": "shield",
-        "cart_extras_badge_2_text": "Cordless, USB-C Rechargeable",
+        "cart_extras_badge_2_text": "Zero Scratches on Your Paint",
         "cart_extras_badge_2_icon": "check",
         "cart_extras_badge_3_text": "",
         "cart_extras_badge_3_icon": "none",

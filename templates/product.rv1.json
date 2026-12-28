@@ -62,19 +62,19 @@
         "bullet-1": {
           "type": "bullet",
           "settings": {
-            "text": "Zero Scratches"
+            "text": "Zero Scratches Ever"
           }
         },
         "bullet-2": {
           "type": "bullet",
           "settings": {
-            "text": "Just One Button"
+            "text": "No Bending Over"
           }
         },
         "bullet-3": {
           "type": "bullet",
           "settings": {
-            "text": "No Bending Over"
+            "text": "Done Before Work"
           }
         },
         "bullet-4": {
@@ -117,29 +117,29 @@
         "trust-1": {
           "type": "trust",
           "settings": {
-            "icon": "battery",
-            "text": "Cordless"
+            "icon": "hand",
+            "text": "No Cold Hands"
           }
         },
         "trust-2": {
           "type": "trust",
           "settings": {
-            "icon": "plug",
-            "text": "USB-C Rechargeable"
+            "icon": "shield",
+            "text": "No Heavy Lifting"
           }
         },
         "trust-3": {
           "type": "trust",
           "settings": {
-            "icon": "box",
-            "text": "Fits in a Glovebox"
+            "icon": "air",
+            "text": "Only Air Touches"
           }
         },
         "trust-4": {
           "type": "trust",
           "settings": {
-            "icon": "screen",
-            "text": "Battery Screen"
+            "icon": "check",
+            "text": "Anyone Can"
           }
         },
         "row-1": {
@@ -159,15 +159,15 @@
         "row-3": {
           "type": "row",
           "settings": {
-            "q": "How Do I Charge It?",
-            "a": "Plug in the USB-C cable from the box. The screen on the front shows the battery percent so you always know how much is left."
+            "q": "My Back Is Shot. Can I Use This?",
+            "a": "Yes. You stand straight and point. No bending, no lifting, no reaching across the hood."
           }
         },
         "row-4": {
           "type": "row",
           "settings": {
             "q": "What Comes in the Box?",
-            "a": "The Rivet blower and a USB-C charging cable. That is everything you need."
+            "a": "Your Rivet blower and its charging cable. Grab it and go."
           }
         },
         "row-5": {
@@ -175,11 +175,19 @@
           "settings": {
             "q": "What About Shipping and Returns?"
           }
+        },
+        "slide-moments": {
+          "type": "slide",
+          "settings": {
+            "asset": "rv1-slide-6.jpg",
+            "alt": "Your morning just got shorter"
+          }
         }
       },
       "block_order": [
         "slide-1",
         "slide-2",
+        "slide-moments",
         "slide-3",
         "slide-4",
         "slide-5",
@@ -298,36 +306,36 @@
     "steps": {
       "type": "rv1-steps",
       "settings": {
-        "heading": "Charge It. Point It. Done"
+        "heading": "6 AM. Car Buried. You Win"
       },
       "blocks": {
         "step-1": {
           "type": "step",
           "settings": {
-            "name": "Charge",
-            "text": "Plug in the USB-C cable and charge it like your phone",
-            "asset": "rv1-step1.jpg",
-            "alt": "Battery screen and USB-C port on the Rivet",
-            "pos": "top"
+            "name": "Hood Clear, Standing Up",
+            "text": "Point it at the snow and it lifts right off.",
+            "asset": "rv1-moment-1.jpg",
+            "alt": "Man clearing snow off his car hood",
+            "pos": "center"
           }
         },
         "step-2": {
           "type": "step",
           "settings": {
-            "name": "Point",
-            "text": "Aim the nozzle at snow, water, leaves or dust",
-            "asset": "rv1-windshield.jpg",
-            "alt": "Rivet aimed at a snowy windshield",
+            "name": "Steps Done, No Shovel",
+            "text": "Clear the porch on your way to the car.",
+            "asset": "rv1-moment-2.jpg",
+            "alt": "Man blowing snow off his porch steps",
             "pos": "center"
           }
         },
         "step-3": {
           "type": "step",
           "settings": {
-            "name": "Blast",
-            "text": "Press the button and sweep side to side",
-            "asset": "rv1-hero.jpg",
-            "alt": "Snow blowing off a car hood",
+            "name": "Gone While He Scrapes",
+            "text": "Your neighbor is still scraping. You're leaving.",
+            "asset": "rv1-moment-3.jpg",
+            "alt": "Man leaving while the neighbor scrapes",
             "pos": "center"
           }
         }
@@ -342,49 +350,55 @@
       "type": "rv1-compare",
       "settings": {
         "heading": "Stop Wrecking Your Back and Your Paint",
-        "tool_label": "Tool",
-        "old_label": "The Old Way",
         "new_label": "Rivet"
       },
       "blocks": {
         "row-1": {
           "type": "row",
           "settings": {
-            "tool": "Shovel",
-            "old": "Wrecks Your Back",
-            "new": "Stand and Point"
+            "text": "Paint Stays Perfect",
+            "a": false,
+            "b": false
           }
         },
         "row-2": {
           "type": "row",
           "settings": {
-            "tool": "Scraper",
-            "old": "Scratches the Paint",
-            "new": "Air Only, No Contact"
+            "text": "No Bending or Reaching",
+            "a": false,
+            "b": false
           }
         },
         "row-3": {
           "type": "row",
           "settings": {
-            "tool": "Brush",
-            "old": "Pushes Snow Around",
-            "new": "Blows It All Off"
+            "text": "Clear in Seconds",
+            "a": false,
+            "b": false
           }
         },
         "row-4": {
           "type": "row",
           "settings": {
-            "tool": "Towel",
-            "old": "Drags Dirt Across",
-            "new": "No Rubbing Needed"
+            "text": "Hands Stay Warm",
+            "a": false,
+            "b": false
           }
         },
         "row-5": {
           "type": "row",
           "settings": {
-            "tool": "Gas Blower",
-            "old": "Heavy and Loud",
-            "new": "Fits in One Hand"
+            "text": "No Heavy Lifting",
+            "a": true,
+            "b": false
+          }
+        },
+        "row-6": {
+          "type": "row",
+          "settings": {
+            "text": "Works All Year",
+            "a": false,
+            "b": false
           }
         }
       },
@@ -393,7 +407,8 @@
         "row-2",
         "row-3",
         "row-4",
-        "row-5"
+        "row-5",
+        "row-6"
       ]
     },
     "reviews": {
@@ -442,7 +457,7 @@
           "type": "review",
           "settings": {
             "stars": 5,
-            "text": "Glovebox. That's where mine lives now.",
+            "text": "Cleared my hood while the engine warmed up. Coffee still in my other hand.",
             "name": "Mike T.",
             "tag": "Winter Ready"
           }
@@ -512,8 +527,8 @@
         "question-2": {
           "type": "question",
           "settings": {
-            "q": "Is It Small Enough for the Car?",
-            "a": "It fits in a glovebox or a center console."
+            "q": "Will I Be Late Again When It Snows?",
+            "a": "Not for fresh snow. You walk out, point it, and the car is clear before the coffee cools."
           }
         },
         "question-3": {

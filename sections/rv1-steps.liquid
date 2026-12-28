@@ -6,7 +6,7 @@
   <ol class="rv1-s__l" role="list">
   {%- for block in section.blocks -%}
     {%- assign bs = block.settings -%}
-    <li {{ block.shopify_attributes }} style="--pos:{{ bs.pos }}">{%- if bs.image != blank -%}{{ bs.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: bs.alt, widths: '300, 600, 900, 1200', sizes: '(min-width: 900px) 360px, 124px' }}{%- elsif bs.asset != blank -%}<img src="{{ bs.asset | asset_url }}" alt="{{ bs.alt | escape }}" width="360" height="400" loading="lazy" decoding="async">{%- endif -%}<div><h3><b>{{ forloop.index }}</b>{{ bs.name | escape }}</h3>{%- if bs.text != blank -%}<p>{{ bs.text | escape }}</p>{%- endif -%}</div></li>
+    <li {{ block.shopify_attributes }} style="--pos:{{ bs.pos }}">{%- if bs.image != blank -%}{{ bs.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: bs.alt, widths: '300, 600, 900, 1200', sizes: '(min-width: 900px) 360px, 124px' }}{%- elsif bs.asset != blank -%}<img src="{{ bs.asset | asset_url }}" alt="{{ bs.alt | escape }}" width="360" height="400" loading="lazy" decoding="async">{%- endif -%}<div><h3>{{ bs.name | escape }}</h3>{%- if bs.text != blank -%}<p>{{ bs.text | escape }}</p>{%- endif -%}</div></li>
   {%- endfor -%}
   </ol>
 </div>
@@ -14,14 +14,14 @@
 
 {% schema %}
 {
-  "name": "Rivet steps",
+  "name": "Rivet moments",
   "tag": "div",
   "settings": [
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Charge It. Point It. Done"
+      "default": "6 AM. Car Buried. You Win"
     },
     {
       "type": "header",
@@ -130,13 +130,13 @@
           "type": "text",
           "id": "name",
           "label": "Name",
-          "default": "Charge"
+          "default": "Hood Clear, Standing Up"
         },
         {
           "type": "textarea",
           "id": "text",
           "label": "Text",
-          "default": "Plug in the USB-C cable and charge it like your phone"
+          "default": "Point it at the snow and it lifts right off."
         },
         {
           "type": "image_picker",
@@ -179,7 +179,7 @@
   ],
   "presets": [
     {
-      "name": "Rivet steps"
+      "name": "Rivet moments"
     }
   ]
 }

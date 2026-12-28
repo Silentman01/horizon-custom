@@ -3,18 +3,22 @@
 <section class="rv1 rv1-v" style="{% render 'rv1-vars', s: section.settings %}">
 <div class="rv1-w">
   {%- if ss.heading != blank -%}<h2 class="rv1-h">{{ ss.heading | escape }}</h2>{%- endif -%}
-  <table>
-    <thead><tr><th scope="col">{{ ss.tool_label | escape }}</th><th scope="col">{{ ss.old_label | escape }}</th><th scope="col">{{ ss.new_label | escape }}</th></tr></thead>
-    <tbody>
+  <div class="rv1-cmp" role="table">
+    <div class="rv1-cmp__row rv1-cmp__head" role="row">
+      <span role="columnheader"></span>
+      <span role="columnheader" class="rv1-cmp__us"><img src="{{ ss.us_asset | asset_url }}" alt="" width="240" height="240" loading="lazy"><b>{{ ss.new_label | escape }}</b></span>
+      <span role="columnheader"><img src="{{ ss.a_asset | asset_url }}" alt="" width="240" height="240" loading="lazy"><b>{{ ss.a_label | escape }}</b></span>
+      <span role="columnheader"><img src="{{ ss.b_asset | asset_url }}" alt="" width="240" height="240" loading="lazy"><b>{{ ss.b_label | escape }}</b></span>
+    </div>
     {%- for block in section.blocks -%}
-      <tr {{ block.shopify_attributes }}>
-        <th scope="row">{{ block.settings.tool | escape }}</th>
-        <td><svg class="rv1-x" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>{{ block.settings.old | escape }}</td>
-        <td>{% render 'rv1-tick' %}{{ block.settings.new | escape }}</td>
-      </tr>
+      <div class="rv1-cmp__row" role="row" {{ block.shopify_attributes }}>
+        <span role="rowheader">{{ block.settings.text | escape }}</span>
+        <span role="cell" class="rv1-cmp__us"><i class="rv1-cmp__yes" aria-label="Yes">&#10003;</i></span>
+        <span role="cell">{% if block.settings.a %}<i class="rv1-cmp__yes" aria-label="Yes">&#10003;</i>{% else %}<i class="rv1-cmp__no" aria-label="No">&#10005;</i>{% endif %}</span>
+        <span role="cell">{% if block.settings.b %}<i class="rv1-cmp__yes" aria-label="Yes">&#10003;</i>{% else %}<i class="rv1-cmp__no" aria-label="No">&#10005;</i>{% endif %}</span>
+      </div>
     {%- endfor -%}
-    </tbody>
-  </table>
+  </div>
 </div>
 </section>
 
@@ -31,21 +35,39 @@
     },
     {
       "type": "text",
-      "id": "tool_label",
-      "label": "First column",
-      "default": "Tool"
-    },
-    {
-      "type": "text",
-      "id": "old_label",
-      "label": "Middle column",
-      "default": "The Old Way"
-    },
-    {
-      "type": "text",
       "id": "new_label",
       "label": "Our column",
       "default": "Rivet"
+    },
+    {
+      "type": "text",
+      "id": "us_asset",
+      "label": "Our picture (theme asset)",
+      "default": "rv1-cmp-rivet.jpg"
+    },
+    {
+      "type": "text",
+      "id": "a_label",
+      "label": "Second column",
+      "default": "Scraper"
+    },
+    {
+      "type": "text",
+      "id": "a_asset",
+      "label": "Second picture (theme asset)",
+      "default": "rv1-cmp-scraper.jpg"
+    },
+    {
+      "type": "text",
+      "id": "b_label",
+      "label": "Third column",
+      "default": "Shovel"
+    },
+    {
+      "type": "text",
+      "id": "b_asset",
+      "label": "Third picture (theme asset)",
+      "default": "rv1-cmp-shovel.jpg"
     },
     {
       "type": "header",
@@ -68,18 +90,6 @@
       "id": "accent",
       "label": "Accent",
       "default": "#FF5A1F"
-    },
-    {
-      "type": "color",
-      "id": "col_bg",
-      "label": "Our column",
-      "default": "#191B1D"
-    },
-    {
-      "type": "color",
-      "id": "col_fg",
-      "label": "Our column text",
-      "default": "#F5F3EE"
     },
     {
       "type": "header",
@@ -158,21 +168,21 @@
       "settings": [
         {
           "type": "text",
-          "id": "tool",
-          "label": "Tool",
-          "default": "Shovel"
+          "id": "text",
+          "label": "What the buyer gets",
+          "default": "No Bending Over"
         },
         {
-          "type": "text",
-          "id": "old",
-          "label": "What it does to you",
-          "default": "Wrecks Your Back"
+          "type": "checkbox",
+          "id": "a",
+          "label": "Second column has it",
+          "default": false
         },
         {
-          "type": "text",
-          "id": "new",
-          "label": "Rivet",
-          "default": "Stand and Point"
+          "type": "checkbox",
+          "id": "b",
+          "label": "Third column has it",
+          "default": false
         }
       ]
     }
