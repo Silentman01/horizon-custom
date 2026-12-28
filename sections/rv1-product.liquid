@@ -39,7 +39,8 @@
       assign rv_save = ''
       if rv_cut > 0
         assign rv_amount = rv_cut | money
-        assign rv_save = ss.save_text | replace: '[amount]', rv_amount
+        assign rv_pct = rv_cut | times: 100.0 | divided_by: rv_full | round
+        assign rv_save = ss.save_text | replace: '[amount]', rv_amount | replace: '[percent]', rv_pct
       endif
       if forloop.index == rv_pick
         assign rv_sel_now = rv_now | money
@@ -54,6 +55,7 @@
         {%- if bs.use != blank -%}<span class="rv1-t__u">{{ bs.use | escape }}</span>{%- endif -%}
       </span>
       <span class="rv1-t__v">
+        {%- if rv_cut > 0 -%}<em>{{ rv_pct }}% OFF</em>{%- endif -%}
         <b>{{ rv_now | money }}</b>
         {%- if rv_cut > 0 -%}<s>{{ rv_full | money }}</s>{%- endif -%}
         {%- if ss.each_text != blank and bs.quantity > 1 -%}{%- assign rv_each_m = rv_each | money -%}<span>{{ ss.each_text | replace: '[price]', rv_each_m }}</span>{%- endif -%}
@@ -251,7 +253,7 @@
       "type": "text",
       "id": "save_text",
       "label": "Saving",
-      "default": "Save [amount]",
+      "default": "[percent]% Off",
       "info": "[amount] is replaced."
     },
     {

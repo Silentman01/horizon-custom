@@ -77,37 +77,49 @@
         "item-1": {
           "type": "item",
           "settings": {
-            "text": "Fresh Snow Off in Seconds"
+            "text": "Holiday Sale: Up to 52% Off"
           }
         },
         "item-2": {
           "type": "item",
           "settings": {
-            "text": "Nothing Touches Your Paint"
+            "text": "No Bending, No Scraping"
           }
         },
         "item-3": {
           "type": "item",
           "settings": {
-            "text": "No Bending, No Scraping"
+            "text": "Buy 1: 40% Off"
           }
         },
         "item-4": {
           "type": "item",
           "settings": {
-            "text": "Done Before Your Hands Freeze"
+            "text": "Buy 2: 46% Off"
           }
         },
         "item-5": {
           "type": "item",
           "settings": {
-            "text": "Buy 2, Save 10%"
+            "text": "Buy 3: 52% Off"
           }
         },
         "item-6": {
           "type": "item",
           "settings": {
-            "text": "Buy 3, Save 20%"
+            "text": "Nothing Touches Your Paint"
+          }
+        },
+        "item-7": {
+          "type": "item",
+          "settings": {
+            "text": "Holiday Sale: Up to 52% Off"
+          }
+        },
+        "item-8": {
+          "type": "item",
+          "settings": {
+            "text": "Done Before Your Hands Freeze"
           }
         }
       },
@@ -117,7 +129,9 @@
         "item-3",
         "item-4",
         "item-5",
-        "item-6"
+        "item-6",
+        "item-7",
+        "item-8"
       ]
     },
     "cart_drawer": {

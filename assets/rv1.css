@@ -156,6 +156,7 @@
 .rv1-cmp__us i.rv1-cmp__yes{background:var(--o);color:#fff}
 .rv1-cmp i.rv1-cmp__yes{background:var(--fg);color:#fff}
 @media screen and (min-width:750px){.rv1-cmp__row>span:first-child{font-size:18px}.rv1-cmp__head b{font-size:26px}.rv1-cmp__row>span{padding-block:18px}.rv1-cmp i{width:34px;height:34px;font-size:18px}}
+.rv1-t__v em{display:inline-block;padding:2px 6px;border-radius:4px;background:var(--o);color:#fff;font:600 11px/1.4 var(--tff);font-style:normal}
 .rv1-e .rv1-h{margin-bottom:12px!important}
 .rv1-e__t{font-size:18px;max-width:560px}
 .rv1-e__q{display:flex;gap:14px;margin-top:20px;padding:16px;border:1px solid var(--ln);border-radius:8px;max-width:560px}
