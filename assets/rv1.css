@@ -1,0 +1,112 @@
+/* Rivet product page. Every rule is under .rv1 so the rest of the theme is untouched. */
+@font-face{font-family:"RV Barlow";font-weight:800;font-style:normal;font-display:swap;src:url("rv1-barlow-800.woff2") format("woff2")}
+@font-face{font-family:"RV Barlow";font-weight:800;font-style:italic;font-display:swap;src:url("rv1-barlow-800i.woff2") format("woff2")}
+@font-face{font-family:"RV Plex";font-weight:400;font-display:swap;src:url("rv1-plex-400.woff2") format("woff2")}
+@font-face{font-family:"RV Plex";font-weight:600;font-display:swap;src:url("rv1-plex-600.woff2") format("woff2")}
+@font-face{font-family:"RV Mono";font-weight:500;font-display:swap;src:url("rv1-mono-500.woff2") format("woff2")}
+.rv1{--o:#FF5A1F;--c:#191B1D;--i:#495057;--n:#C9C7C1;--k:#F5F3EE;box-sizing:border-box;background:var(--k);color:var(--c);font:400 17px/1.5 "RV Plex",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.rv1 *,.rv1 *::before,.rv1 *::after{box-sizing:border-box}
+.rv1 img,.rv1 video{display:block;max-width:100%;height:auto}
+.rv1 :where(p,ul,ol,h1,h2,h3){margin:0;padding:0;color:inherit}
+.rv1 :where(ul,ol){list-style:none}
+.rv1-w{max-width:1120px;margin:0 auto;padding:44px 18px}
+.rv1-dark{background:var(--c);color:var(--k)}
+.rv1-h{font:italic 800 42px/.98 "RV Barlow",Impact,sans-serif!important;text-transform:uppercase;letter-spacing:-.3px;margin:0 0 20px!important;text-wrap:balance}
+.rv1-h::after{content:"";display:block;width:92px;height:10px;margin:14px 0 0 4px;transform:skewX(-35deg);background:repeating-linear-gradient(90deg,var(--o) 0 13px,transparent 13px 22px)}
+.rv1-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:62px;padding:12px 20px;border:0;border-radius:6px;background:var(--o);color:var(--c);font:italic 800 27px/1 "RV Barlow",Impact,sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .15s}
+.rv1-btn:hover{background:#ff7340}.rv1-btn[disabled]{background:var(--n);cursor:not-allowed}
+.rv1 :focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.rv1-slot{border:2px dashed var(--o);border-radius:6px;padding:14px;font:500 13px/1.5 "RV Mono",monospace}
+/* offer bar */
+.rv1-bar{background:var(--o);color:var(--c);display:flex;justify-content:center;gap:0 14px;padding:9px 12px;font:italic 800 18px/1.15 "RV Barlow",Impact,sans-serif;text-transform:uppercase;text-align:center}
+.rv1-bar span+span::before{content:"/";margin-right:14px}
+/* product */
+.rv1-p{max-width:1120px;margin:0 auto}
+.rv1-g__t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rv1-g__t::-webkit-scrollbar{display:none}
+.rv1-g__t>li{flex:0 0 100%;scroll-snap-align:start}
+.rv1-g__t img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--c)}
+.rv1-g__n{display:flex;gap:6px;padding:8px 18px 0!important}
+.rv1-g__n li{flex:1 1 0;min-width:0}
+.rv1-g__n button{display:block;width:100%;padding:0;border:2px solid transparent;border-radius:4px;overflow:hidden;background:none;cursor:pointer}
+.rv1-g__n img{width:100%;aspect-ratio:1;object-fit:cover}
+.rv1-g__n button[aria-current=true]{border-color:var(--o)}
+.rv1-b{padding:20px 18px 36px}
+.rv1-b h1{font:italic 800 46px/.95 "RV Barlow",Impact,sans-serif!important;text-transform:uppercase;letter-spacing:-.4px;text-wrap:balance}
+.rv1-b__s{margin-top:12px!important;font-size:18px}
+.rv1-b__l{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:18px 0!important}
+.rv1-b__l li{display:flex;gap:9px;align-items:flex-start;font-weight:600;font-size:16px;line-height:1.25}
+.rv1-b__l li::before{content:"";flex:0 0 14px;height:16px;margin-top:2px;background:var(--o);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.rv1-b__d{border-left:6px solid var(--o);padding:2px 0 2px 12px;margin:0 0 18px!important;font:italic 800 22px/1.15 "RV Barlow",Impact,sans-serif;text-transform:uppercase}
+.rv1-b__p{display:flex;align-items:baseline;gap:12px;margin:0 0 12px!important;font:800 48px/1 "RV Barlow",Impact,sans-serif}
+.rv1-b__p s{font-size:26px;color:var(--i)}
+.rv1-b select{width:100%;min-height:50px;margin:0 0 12px;padding:0 12px;border:2px solid var(--c);border-radius:6px;background:#fff;color:var(--c);font:600 16px "RV Plex",sans-serif}
+.rv1-b .shopify-payment-button{margin-top:10px}
+.rv1-b__t{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 0!important;border:1px solid var(--n);border-radius:6px}
+.rv1-b__t li{padding:10px 6px;text-align:center;font:500 12px/1.35 "RV Mono",monospace;display:flex;align-items:center;justify-content:center}
+.rv1-b__t li+li{border-left:1px solid var(--n)}
+.rv1-b__f{margin-top:12px!important;font-size:15px}
+/* clips */
+.rv1-c__b{max-width:560px;margin-bottom:22px!important}
+.rv1-c__l{display:grid;gap:14px}
+.rv1-c__l li{position:relative;overflow:hidden;border-radius:6px}
+.rv1-c__l li>*:first-child{width:100%;aspect-ratio:1;object-fit:cover}
+.rv1-c__l p,.rv1-u__l h3{font:italic 800 26px/1 "RV Barlow",Impact,sans-serif!important;text-transform:uppercase}
+.rv1-c__l p{position:absolute;left:0;bottom:0;padding:9px 16px 10px 12px;background:var(--o);color:var(--c)}
+/* uses */
+.rv1-u__l{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
+.rv1-u__l img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;margin-bottom:9px}
+.rv1-u__l p{font-size:15px;line-height:1.3;margin-top:3px;color:var(--i)}
+/* steps */
+.rv1-s{background:var(--n)}
+.rv1-s__l{display:grid;gap:14px}
+.rv1-s__l li{display:grid;grid-template-columns:118px 1fr;align-items:center;background:var(--k);border-radius:6px;overflow:hidden}
+.rv1-s__l img{width:118px;height:132px;object-fit:cover}
+.rv1-s__l div{padding:12px 16px;display:grid;gap:2px}
+.rv1-s__l b{font:italic 800 38px/1 "RV Barlow",Impact,sans-serif}
+.rv1-s__l p{font-weight:600;line-height:1.3}
+/* compare */
+.rv1-v table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0;border:0;background:none}
+.rv1-v th{padding:12px;text-align:left;font:italic 800 25px/1 "RV Barlow",Impact,sans-serif;text-transform:uppercase;border:0;color:inherit;background:none}
+.rv1-v td{padding:14px 12px;border:0;border-top:1px solid var(--n);line-height:1.25;color:var(--i);background:none;vertical-align:middle}
+.rv1-v td+td,.rv1-v th+th{background:var(--c);color:var(--k)}
+.rv1-v td+td{font-weight:600;border-top-color:var(--i)}
+.rv1-v th+th{color:var(--o);border-radius:6px 6px 0 0}
+/* box */
+.rv1-x__g{display:grid;gap:20px}
+.rv1-x__g img{width:100%;border-radius:6px}
+.rv1-x__g li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--n);font-weight:600}
+.rv1-x__g li::before{content:"";width:14px;height:16px;background:var(--o);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+/* reviews */
+.rv1-r__l{display:grid;gap:12px}
+.rv1-r__l li{background:#fff;border-radius:6px;padding:18px}
+.rv1-r__l li.rv1-slot{background:none}
+.rv1-r__l b{display:block;margin-top:10px}
+/* guarantee */
+.rv1-e__t{font-size:19px;margin-bottom:22px!important;max-width:560px}
+.rv1-e .rv1-slot{margin-bottom:22px;max-width:560px}
+.rv1-e .rv1-btn{max-width:460px}
+/* faq */
+.rv1-f details{border-top:1px solid var(--n)}
+.rv1-f details:last-of-type{border-bottom:1px solid var(--n)}
+.rv1-f summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;padding:12px 0;font-weight:600;font-size:18px;line-height:1.3;cursor:pointer;list-style:none}
+.rv1-f summary::-webkit-details-marker{display:none}
+.rv1-f summary::after{content:"+";font:800 32px/1 "RV Barlow",Impact,sans-serif}
+.rv1-f details[open] summary::after{content:"\2013"}
+.rv1-f details>div{padding:0 34px 18px 0}
+/* sticky */
+.rv1-k{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--c);color:var(--k);transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+.rv1-k.is-on{transform:none;visibility:visible}
+.rv1-k p{flex:1 1 0;font:italic 800 19px/1.05 "RV Barlow",Impact,sans-serif;text-transform:uppercase}
+.rv1-k .rv1-btn{flex:0 0 auto;width:auto;min-height:50px;font-size:21px;padding:8px 16px}
+@media (min-width:900px){
+.rv1-w{padding:72px 24px}.rv1-h{font-size:60px!important}
+.rv1-p{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;padding:32px 24px 56px;align-items:start}
+.rv1-g__n{padding:10px 0 0!important}.rv1-b{padding:0}.rv1-b h1{font-size:62px!important}
+.rv1-c__l,.rv1-s__l,.rv1-r__l{grid-template-columns:repeat(3,1fr)}.rv1-c__l li>*:first-child{aspect-ratio:3/4}
+.rv1-u__l{grid-template-columns:repeat(4,1fr)}
+.rv1-s__l li{grid-template-columns:1fr;align-content:start}.rv1-s__l img{width:100%;height:240px}
+.rv1-x__g{grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.rv1-v .rv1-w,.rv1-f .rv1-w{max-width:860px}
+}
+@media (prefers-reduced-motion:reduce){.rv1-k{transition:none}}
