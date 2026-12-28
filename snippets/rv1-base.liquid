@@ -1,0 +1,5 @@
+{%- doc -%}
+  Loads the shared Rivet styles and script. Every Rivet section renders it once; the browser fetches each file once.
+{%- enddoc -%}
+{{ 'rv1.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'rv1.js' | asset_url }}" defer="defer"></script>

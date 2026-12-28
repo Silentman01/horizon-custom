@@ -1,0 +1,14 @@
+{%- doc -%}
+  Prints 1 when stars and reviews may show, nothing when they stay hidden.
+  They are sample content until "The reviews are real" is ticked (Theme settings > Rivet). Until then they show in the
+  theme editor and on unpublished themes only, never on the published store.
+{%- enddoc -%}
+{%- liquid
+  assign rv_on = false
+  if settings.reviews_are_real or request.design_mode
+    assign rv_on = true
+  elsif theme.role == 'unpublished' or theme.role == 'development'
+    assign rv_on = true
+  endif
+-%}
+{%- if rv_on -%}1{%- endif -%}

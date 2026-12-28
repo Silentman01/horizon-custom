@@ -1,0 +1,11 @@
+{%- doc -%}
+  Five stars filled to a score.
+
+  @param {string} score - Score out of 5, for example 4.8.
+  @param {number} [size] - Star size in px, 20 by default.
+{%- enddoc -%}
+{%- liquid
+  assign rv_pct = score | times: 20.0 | at_most: 100
+  assign rv_size = size | default: 20
+-%}
+<span class="rv1-stars" role="img" aria-label="{{ score }}/5" style="--p:{{ rv_pct }}%;--ss:{{ rv_size }}px"></span>

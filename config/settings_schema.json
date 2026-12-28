@@ -1642,6 +1642,23 @@
         "label": "t:settings.border_color",
         "default": "{{ settings.color_palette.foreground }}",
         "alpha": true
+      },
+      {
+        "type": "select",
+        "id": "drawer_desktop_mode",
+        "label": "Drawers on desktop",
+        "options": [
+          {
+            "value": "overlay",
+            "label": "Over the page"
+          },
+          {
+            "value": "push",
+            "label": "Push the page aside"
+          }
+        ],
+        "default": "overlay",
+        "info": "Over the page = like on mobile, with a dark backdrop."
       }
     ]
   },
@@ -2114,6 +2131,60 @@
           }
         ],
         "default": "equal-width-buttons"
+      }
+    ]
+  },
+  {
+    "name": "Rivet",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Reviews"
+      },
+      {
+        "type": "checkbox",
+        "id": "reviews_are_real",
+        "label": "The reviews are real",
+        "default": false,
+        "info": "Tick this once the score, the count and every review are your customers' own. While it is off, stars and reviews show in the editor and on unpublished themes only, never on the published store."
+      },
+      {
+        "type": "text",
+        "id": "rv1_score",
+        "label": "Average score out of 5",
+        "default": "4.8"
+      },
+      {
+        "type": "text",
+        "id": "rv1_count",
+        "label": "Review count",
+        "default": "9 reviews"
+      },
+      {
+        "type": "color",
+        "id": "rv1_star_color",
+        "label": "Stars",
+        "default": "#FF5A1F"
+      },
+      {
+        "type": "header",
+        "content": "Fonts"
+      },
+      {
+        "type": "select",
+        "id": "rv1_fonts",
+        "label": "Fonts",
+        "options": [
+          {
+            "value": "brand",
+            "label": "Rivet fonts"
+          },
+          {
+            "value": "theme",
+            "label": "Theme fonts"
+          }
+        ],
+        "default": "brand"
       }
     ]
   }

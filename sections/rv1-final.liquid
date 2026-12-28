@@ -1,0 +1,231 @@
+{% render 'rv1-base' %}
+{%- liquid
+  assign ss = section.settings
+  assign rv_url = ss.link
+  if rv_url == blank and template.name != 'product'
+    assign rv_p = ss.product
+    if rv_p == blank and ss.handle != blank
+      assign rv_p = all_products[ss.handle]
+    endif
+    assign rv_url = rv_p.url | default: routes.all_products_collection_url
+  endif
+-%}
+<section class="rv1 rv1-e" style="{% render 'rv1-vars', s: section.settings %}">
+<div class="rv1-w">
+  <div class="rv1-e__g">
+    {%- if ss.image != blank -%}{{ ss.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: ss.alt, widths: '400, 800, 1200', sizes: '(min-width: 900px) 510px, 100vw' }}
+    {%- elsif ss.asset != blank -%}<img src="{{ ss.asset | asset_url }}" alt="{{ ss.alt | escape }}" width="806" height="1000" loading="lazy" decoding="async">{%- endif -%}
+    <div>
+      {%- if ss.heading != blank -%}<h2 class="rv1-h">{{ ss.heading | escape }}</h2>{%- endif -%}
+      {%- if ss.text != blank -%}<p class="rv1-e__t">{{ ss.text | escape }}</p>{%- endif -%}
+      {%- if ss.days != blank -%}
+        <div class="rv1-e__q">{% render 'rv1-icon', name: 'shield' %}<div><h3>{{ ss.g_heading | escape }}</h3><p>{{ ss.g_text | replace: '[DAYS]', ss.days | escape }}</p></div></div>
+      {%- endif -%}
+      {%- if ss.cta != blank -%}
+        {%- if rv_url != blank -%}<a class="rv1-btn" href="{{ rv_url }}">{{ ss.cta | escape }}</a>
+        {%- else -%}<a class="rv1-btn" href="#rv1-bundles" data-rv1-to="#rv1-bundles">{{ ss.cta | escape }}</a>{%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+</section>
+
+{% schema %}
+{
+  "name": "Rivet closing band",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "It Will Snow Again"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button",
+      "default": "Get Yours Now",
+      "info": "On a product page the button goes up to the bundles."
+    },
+    {
+      "type": "header",
+      "content": "Guarantee"
+    },
+    {
+      "type": "text",
+      "id": "days",
+      "label": "Guarantee days",
+      "info": "The guarantee box shows once this is filled."
+    },
+    {
+      "type": "text",
+      "id": "g_heading",
+      "label": "Guarantee heading",
+      "default": "Try It Risk Free"
+    },
+    {
+      "type": "textarea",
+      "id": "g_text",
+      "label": "Guarantee text",
+      "default": "Use it for [DAYS] days. Not for you? Send it back for a full refund."
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "asset",
+      "label": "Theme image file",
+      "info": "Used while no image is picked above."
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Image description"
+    },
+    {
+      "type": "header",
+      "content": "Link on other pages"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "handle",
+      "label": "Product handle",
+      "info": "Used while no product or link is picked."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#191B1D"
+    },
+    {
+      "type": "color",
+      "id": "fg",
+      "label": "Text",
+      "default": "#F5F3EE"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#FF5A1F"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button",
+      "default": "#FF5A1F"
+    },
+    {
+      "type": "color",
+      "id": "btn_fg",
+      "label": "Button text",
+      "default": "#191B1D"
+    },
+    {
+      "type": "header",
+      "content": "Heading size"
+    },
+    {
+      "type": "range",
+      "id": "hm",
+      "label": "Mobile",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "hd",
+      "label": "Desktop",
+      "min": 32,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "ptm",
+      "label": "Top, mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "pbm",
+      "label": "Bottom, mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "ptd",
+      "label": "Top, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "pbd",
+      "label": "Bottom, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivet closing band"
+    }
+  ]
+}
+{% endschema %}

@@ -1,42 +1,198 @@
-{{ 'rv1.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'rv1.js' | asset_url }}" defer="defer"></script>
-{%- assign rv_v = product.selected_or_first_available_variant -%}{%- assign rv_price = rv_v.price | money -%}{%- capture rv_span -%}<span data-rv1-price>{{ rv_price }}</span>{%- endcapture -%}
-<div class="rv1"><div class="rv1-p">
+{% render 'rv1-base' %}
+{%- liquid
+  assign ss = section.settings
+  assign rv_v = product.selected_or_first_available_variant
+  assign rv_slides = section.blocks | where: 'type', 'slide'
+  assign rv_bullets = section.blocks | where: 'type', 'bullet'
+  assign rv_tiers = section.blocks | where: 'type', 'tier'
+  assign rv_trust = section.blocks | where: 'type', 'trust'
+  assign rv_rows = section.blocks | where: 'type', 'row'
+  assign rv_pick = 0
+  for block in rv_tiers
+    if block.settings.preselect and rv_pick == 0
+      assign rv_pick = forloop.index
+    endif
+  endfor
+  if rv_pick == 0
+    assign rv_pick = 1
+  endif
+-%}
+{%- capture rv_reviews -%}{% render 'rv1-reviews-on' %}{%- endcapture -%}
+{%- assign rv_reviews = rv_reviews | strip -%}
+
+{%- capture rv_cards -%}
+  {%- for block in rv_tiers -%}
+    {%- liquid
+      assign bs = block.settings
+      assign rv_unit = rv_v.price
+      if rv_v.compare_at_price > rv_v.price
+        assign rv_unit = rv_v.compare_at_price
+      endif
+      assign rv_full = rv_unit | times: bs.quantity
+      assign rv_now = rv_v.price | times: bs.quantity
+      assign rv_typed = bs.price | strip | remove: '$' | remove: ','
+      if rv_typed != blank
+        assign rv_now = rv_typed | times: 100 | round
+      endif
+      assign rv_cut = rv_full | minus: rv_now
+      assign rv_each = rv_now | times: 1.0 | divided_by: bs.quantity | round
+      assign rv_save = ''
+      if rv_cut > 0
+        assign rv_amount = rv_cut | money
+        assign rv_save = ss.save_text | replace: '[amount]', rv_amount
+      endif
+      if forloop.index == rv_pick
+        assign rv_sel_now = rv_now | money
+        assign rv_sel_was = rv_full | money
+        assign rv_sel_save = rv_save
+      endif
+    -%}
+    <label class="rv1-t__c" {{ block.shopify_attributes }}>
+      <input type="radio" name="quantity" value="{{ bs.quantity }}" data-name="{{ bs.name | escape }}" data-now="{{ rv_now | money | strip_html | escape }}" data-was="{{ rv_full | money | strip_html | escape }}" data-save="{{ rv_save | strip_html | escape }}"{% if forloop.index == rv_pick %} checked{% endif %}>
+      <span>
+        <span class="rv1-t__n">{{ bs.name | escape }}{%- if bs.badge != blank -%}<span class="rv1-t__b">{{ bs.badge | escape }}</span>{%- endif -%}</span>
+        {%- if bs.use != blank -%}<span class="rv1-t__u">{{ bs.use | escape }}</span>{%- endif -%}
+      </span>
+      <span class="rv1-t__v">
+        <b>{{ rv_now | money }}</b>
+        {%- if rv_cut > 0 -%}<s>{{ rv_full | money }}</s>{%- endif -%}
+        {%- if ss.each_text != blank and bs.quantity > 1 -%}{%- assign rv_each_m = rv_each | money -%}<span>{{ ss.each_text | replace: '[price]', rv_each_m }}</span>{%- endif -%}
+      </span>
+    </label>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- liquid
+  if rv_tiers.size == 0
+    assign rv_sel_now = rv_v.price | money
+    if rv_v.compare_at_price > rv_v.price
+      assign rv_sel_was = rv_v.compare_at_price | money
+      assign rv_amount = rv_v.compare_at_price | minus: rv_v.price | money
+      assign rv_sel_save = ss.save_text | replace: '[amount]', rv_amount
+    endif
+  endif
+-%}
+
+<section class="rv1 rv1-p" style="{% render 'rv1-vars', s: section.settings %}">
+<div class="rv1-p__w">
   <div class="rv1-g" data-rv1-gallery>
-    <ul class="rv1-g__t" data-rv1-track tabindex="0" aria-label="Product photos">
-      {%- for block in section.blocks -%}{%- if block.type == 'slide' -%}{%- assign bs = block.settings -%}
-      <li {{ block.shopify_attributes }}>{%- if bs.image != blank -%}{{ bs.image | image_url: width: 1200 | image_tag: loading: 'eager', alt: bs.alt, widths: '300, 600, 900, 1200', sizes: '(min-width: 900px) 560px, 100vw' }}{%- elsif bs.asset != blank -%}<img src="{{ bs.asset | asset_url }}" alt="{{ bs.alt | escape }}" width="1200" height="1200" {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">{%- endif -%}</li>
-      {%- endif -%}{%- endfor -%}
-    </ul>
-    <ul class="rv1-g__n">
-      {%- assign rv_n = 0 -%}
-      {%- for block in section.blocks -%}{%- if block.type == 'slide' -%}{%- assign bs = block.settings -%}{%- assign rv_n = rv_n | plus: 1 -%}
-      <li><button type="button" data-rv1-thumb aria-label="Photo {{ rv_n }}" aria-current="{% if rv_n == 1 %}true{% else %}false{% endif %}">{%- if bs.image != blank -%}{{ bs.image | image_url: width: 160 | image_tag: alt: '' }}{%- elsif bs.asset != blank -%}<img src="{{ bs.asset | replace: '.jpg', '-t.jpg' | asset_url }}" alt="" width="108" height="135" decoding="async">{%- endif -%}</button></li>
-      {%- endif -%}{%- endfor -%}
-    </ul>
-  </div>
-  <div class="rv1-b">
-    <h1>{{ section.settings.title }}</h1>
-    {%- if section.settings.subtitle != blank -%}<p class="rv1-b__s">{{ section.settings.subtitle }}</p>{%- endif -%}
-    <ul class="rv1-b__l">{%- for block in section.blocks -%}{%- if block.type == 'bullet' and block.settings.text != blank -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endif -%}{%- endfor -%}</ul>
-    {%- if section.settings.door_line != blank -%}<p class="rv1-b__d">{{ section.settings.door_line }}</p>{%- endif -%}
-    <p class="rv1-b__p">{{ rv_span }}{%- if rv_v.compare_at_price > rv_v.price -%} <s>{{ rv_v.compare_at_price | money }}</s>{%- endif -%}</p>
-    <div data-rv1-form>
-      {%- form 'product', product -%}
-        {%- if product.has_only_default_variant or product.variants.size < 2 -%}
-          <input type="hidden" name="id" value="{{ rv_v.id }}">
-        {%- else -%}
-          <select name="id" data-rv1-variant aria-label="Choose an option">{%- for variant in product.variants -%}<option value="{{ variant.id }}" data-price="{{ variant.price | money | escape }}"{% if variant.id == rv_v.id %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title | escape }}</option>{%- endfor -%}</select>
-        {%- endif -%}
-        <button class="rv1-btn" type="submit" name="add"{% unless rv_v.available %} disabled{% endunless %}><span>{% if rv_v.available %}{{ section.settings.cta | replace: '[price]', rv_span }}{% else %}Sold out{% endif %}</span></button>
-        {%- if section.settings.express -%}{{ form | payment_button }}{%- endif -%}
-      {%- endform -%}
+    <div class="rv1-g__m">
+      <ul class="rv1-rail rv1-g__t" data-rv1-track role="list" tabindex="0" aria-label="{{ product.title | escape }}">
+      {%- for block in rv_slides -%}
+        {%- assign bs = block.settings -%}
+        <li {{ block.shopify_attributes }}>
+          {%- if bs.image != blank -%}
+            {%- if forloop.first -%}{{ bs.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', alt: bs.alt, widths: '400, 800, 1100, 1400', sizes: '(min-width: 900px) 560px, 100vw' }}
+            {%- else -%}{{ bs.image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: bs.alt, widths: '400, 800, 1100, 1400', sizes: '(min-width: 900px) 560px, 100vw' }}{%- endif -%}
+          {%- elsif bs.asset != blank -%}
+            <img src="{{ bs.asset | asset_url }}" alt="{{ bs.alt | escape }}" width="1200" height="1200" decoding="async" {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+      </ul>
     </div>
-    <ul class="rv1-b__t">{%- for block in section.blocks -%}{%- if block.type == 'badge' and block.settings.text != blank -%}<li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>{%- endif -%}{%- endfor -%}</ul>
-    {%- if section.settings.delivery != blank -%}<p class="rv1-b__f">{{ section.settings.delivery }}</p>
-    {%- elsif request.design_mode -%}<p class="rv1-b__f rv1-slot">Delivery line: empty. Hidden from shoppers until you fill it.</p>{%- endif -%}
+    {%- if rv_slides.size > 1 -%}
+    <div class="rv1-g__n">
+      <div class="rv1-g__c">
+        <button class="rv1-arr rv1-prev" type="button" aria-label="{{ 'accessibility.slideshow_previous' | t }}">{{ 'icon-caret.svg' | inline_asset_content }}</button>
+        <ul class="rv1-rail rv1-g__s" data-rv1-strip role="list">
+        {%- for block in rv_slides -%}
+          {%- assign bs = block.settings -%}
+          <li><button type="button" aria-label="{{ bs.alt | default: forloop.index | escape }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}">
+            {%- if bs.image != blank -%}{{ bs.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+            {%- elsif bs.asset != blank -%}{%- assign rv_thumb = bs.asset | replace: '.jpg', '-t.jpg' -%}<img src="{{ rv_thumb | asset_url }}" alt="" width="160" height="160" loading="lazy" decoding="async">{%- endif -%}
+          </button></li>
+        {%- endfor -%}
+        </ul>
+        <button class="rv1-arr rv1-next" type="button" aria-label="{{ 'accessibility.slideshow_next' | t }}">{{ 'icon-caret.svg' | inline_asset_content }}</button>
+      </div>
+    </div>
+    {%- endif -%}
   </div>
-</div></div>
+
+  <div class="rv1-b">
+    <div class="rv1-b__m">
+      {%- if ss.product_name != blank -%}<b>{{ ss.product_name | escape }}</b>{%- endif -%}
+      {%- if ss.show_rating and rv_reviews == '1' and settings.rv1_score != blank -%}
+        <a class="rv1-b__r" href="#rv1-reviews" data-rv1-to="#rv1-reviews">{% render 'rv1-stars', score: settings.rv1_score, size: 17 %}<b>{{ settings.rv1_score | escape }}</b>{%- if settings.rv1_count != blank -%}<u>{{ settings.rv1_count | escape }}</u>{%- endif -%}</a>
+      {%- endif -%}
+    </div>
+    <h1>{{ ss.title | default: product.title | escape }}</h1>
+    {%- if ss.door_line != blank -%}<p class="rv1-b__d">{{ ss.door_line | escape }}</p>{%- endif -%}
+    {%- if rv_bullets.size > 0 -%}
+      <ul class="rv1-b__l" role="list">
+      {%- for block in rv_bullets -%}{%- if block.settings.text != blank -%}<li {{ block.shopify_attributes }}>{% render 'rv1-tick' %}<span>{{ block.settings.text | escape }}</span></li>{%- endif -%}{%- endfor -%}
+      </ul>
+    {%- endif -%}
+    <p class="rv1-b__p" aria-live="polite">
+      <span data-rv1-now>{{ rv_sel_now }}</span>
+      <s data-rv1-was{% if rv_sel_save == blank %} hidden{% endif %}>{{ rv_sel_was }}</s>
+      <span class="rv1-save" data-rv1-save{% if rv_sel_save == blank %} hidden{% endif %}>{{ rv_sel_save }}</span>
+    </p>
+
+    <product-form-component
+      data-section-id="{{ section.id }}"
+      data-product-id="{{ product.id }}"
+      data-product-url="{{ product.url }}"
+      data-quantity-default="1"
+      data-quantity-error-max="{{ 'products.product.quantity_error_max' | t }}"
+      on:submit="/handleSubmit"
+    >
+      <div class="visually-hidden" aria-live="assertive" role="status" aria-atomic="true" ref="liveRegion"></div>
+      {%- assign rv_form_id = 'rv1-form-' | append: section.id -%}
+      {%- form 'product', product, id: rv_form_id, data-type: 'add-to-cart-form', data-rv1-form: 'true' -%}
+        <input type="hidden" name="id" ref="variantId" value="{{ rv_v.id }}">
+        {%- if rv_tiers.size > 0 -%}
+          <fieldset class="rv1-t" id="rv1-bundles">
+            <legend class="rv1-t__h">{{ ss.bundle_heading | escape }}</legend>
+            <div class="rv1-t__l">{{ rv_cards }}</div>
+          </fieldset>
+        {%- else -%}
+          <input type="hidden" name="quantity" value="1">
+        {%- endif -%}
+        {%- unless product.has_only_default_variant -%}
+          <select class="rv1-b__o" data-rv1-variant aria-label="{{ product.options | join: ', ' | escape }}">
+          {%- for variant in product.variants -%}<option value="{{ variant.id }}"{% if variant.id == rv_v.id %} selected{% endif %}{% unless variant.available %} disabled{% endunless %}>{{ variant.title | escape }}</option>{%- endfor -%}
+          </select>
+        {%- endunless -%}
+        <div class="rv1-b__a" ref="productFormButtons">
+          <add-to-cart-component ref="addToCartButtonContainer" data-add-to-cart-animation="false">
+            <button class="rv1-btn" type="submit" name="add" ref="addToCartButton" on:click="/handleClick"{% unless rv_v.available %} disabled{% endunless %}>
+              {%- if rv_v.available -%}{{ ss.cta | escape }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+            </button>
+          </add-to-cart-component>
+          <span class="rv1-b__e hidden" ref="addToCartTextError"><span class="svg-wrapper">{{ 'icon-error.svg' | inline_asset_content }}</span></span>
+          {%- if ss.express -%}{{ form | payment_button }}{%- endif -%}
+        </div>
+      {%- endform -%}
+    </product-form-component>
+
+    {%- if ss.ship != blank or ss.returns != blank or ss.warranty != blank -%}
+      <ul class="rv1-b__k" role="list">
+        {%- if ss.ship != blank -%}<li>{% render 'rv1-icon', name: 'truck' %}{{ ss.ship | escape }}</li>{%- endif -%}
+        {%- if ss.returns != blank -%}<li>{% render 'rv1-icon', name: 'return' %}{{ ss.returns | escape }}</li>{%- endif -%}
+        {%- if ss.warranty != blank -%}<li>{% render 'rv1-icon', name: 'shield' %}{{ ss.warranty | escape }}</li>{%- endif -%}
+      </ul>
+    {%- endif -%}
+    {%- if ss.show_payments and shop.enabled_payment_types.size > 0 -%}
+      <ul class="rv1-b__y" role="list">
+        {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if rv_trust.size > 0 -%}
+      <ul class="rv1-b__t" role="list">
+      {%- for block in rv_trust -%}<li {{ block.shopify_attributes }}>{% render 'rv1-icon', name: block.settings.icon %}<span>{{ block.settings.text | escape }}</span></li>{%- endfor -%}
+      </ul>
+    {%- endif -%}
+    {%- if rv_rows.size > 0 -%}
+      <div class="rv1-acc">
+      {%- for block in rv_rows -%}
+        {%- if block.settings.a != blank -%}<details class="rv1-q" {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}><summary>{{ block.settings.q | escape }}</summary><div>{{ block.settings.a | escape | newline_to_br }}</div></details>{%- endif -%}
+      {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+</section>
 
 {% schema %}
 {
@@ -44,44 +200,218 @@
   "tag": "div",
   "settings": [
     {
-      "type": "text",
-      "id": "title",
-      "label": "Title"
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show stars above the title",
+      "default": true,
+      "info": "Score and count: Theme settings > Rivet."
     },
     {
       "type": "text",
-      "id": "subtitle",
-      "label": "Subtitle"
+      "id": "product_name",
+      "label": "Product name above the title",
+      "default": "RIVET Turbo Blower"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "One Hand Clears Your Whole Car in Seconds",
+      "info": "Empty = the product title."
     },
     {
       "type": "text",
       "id": "door_line",
-      "label": "Ad scenes line"
+      "label": "Line under the title",
+      "default": "Buried hood. Snowy steps. Packed truck."
+    },
+    {
+      "type": "header",
+      "content": "Bundles and price"
+    },
+    {
+      "type": "text",
+      "id": "bundle_heading",
+      "label": "Heading above the bundles",
+      "default": "One for the Car. One for the House",
+      "info": "One Bundle block per card. The cart charges a bundle price only once its automatic discount exists in Shopify: Discounts > Create > Amount off products, with a minimum quantity."
+    },
+    {
+      "type": "text",
+      "id": "each_text",
+      "label": "Price for one",
+      "default": "[price] each",
+      "info": "[price] is replaced. Empty = hidden."
+    },
+    {
+      "type": "text",
+      "id": "save_text",
+      "label": "Saving",
+      "default": "Save [amount]",
+      "info": "[amount] is replaced."
+    },
+    {
+      "type": "header",
+      "content": "Button"
     },
     {
       "type": "text",
       "id": "cta",
-      "label": "Button ([price] shows the live price)",
-      "default": "Get Yours for [price]"
+      "label": "Button",
+      "default": "Add to Cart"
     },
     {
       "type": "checkbox",
       "id": "express",
-      "label": "Show express checkout button",
-      "default": true
+      "label": "Show the express checkout button",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Lines under the button"
     },
     {
       "type": "text",
-      "id": "delivery",
-      "label": "Delivery line under the button",
-      "info": "Shown only when filled."
+      "id": "ship",
+      "label": "Shipping line",
+      "info": "Hidden while empty."
+    },
+    {
+      "type": "text",
+      "id": "returns",
+      "label": "Returns line",
+      "info": "Hidden while empty."
+    },
+    {
+      "type": "text",
+      "id": "warranty",
+      "label": "Warranty line",
+      "info": "Hidden while empty."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payments",
+      "label": "Show payment icons",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#F5F3EE"
+    },
+    {
+      "type": "color",
+      "id": "fg",
+      "label": "Text",
+      "default": "#191B1D"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#FF5A1F"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Bundle card",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button",
+      "default": "#FF5A1F"
+    },
+    {
+      "type": "color",
+      "id": "btn_fg",
+      "label": "Button text",
+      "default": "#191B1D"
+    },
+    {
+      "type": "header",
+      "content": "Heading size"
+    },
+    {
+      "type": "range",
+      "id": "hm",
+      "label": "Mobile",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "hd",
+      "label": "Desktop",
+      "min": 32,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "ptm",
+      "label": "Top, mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "pbm",
+      "label": "Bottom, mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "ptd",
+      "label": "Top, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "pbd",
+      "label": "Bottom, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 32
     }
   ],
   "blocks": [
     {
       "type": "slide",
-      "name": "Slide",
-      "limit": 10,
+      "name": "Photo",
+      "limit": 12,
       "settings": [
         {
           "type": "image_picker",
@@ -91,36 +421,161 @@
         {
           "type": "text",
           "id": "asset",
-          "label": "Theme file when no image is picked"
+          "label": "Theme image file",
+          "info": "Used while no image is picked above."
         },
         {
           "type": "text",
           "id": "alt",
-          "label": "Alt text"
+          "label": "Image description"
         }
       ]
     },
     {
       "type": "bullet",
       "name": "Bullet",
-      "limit": 4,
+      "limit": 6,
       "settings": [
         {
           "type": "text",
           "id": "text",
-          "label": "Text"
+          "label": "Text",
+          "default": "Zero Scratches"
         }
       ]
     },
     {
-      "type": "badge",
-      "name": "Fact",
-      "limit": 3,
+      "type": "tier",
+      "name": "Bundle",
+      "limit": 4,
       "settings": [
+        {
+          "type": "range",
+          "id": "quantity",
+          "label": "Units added to the cart",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "unit": "x",
+          "default": 1
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "1 Rivet"
+        },
+        {
+          "type": "text",
+          "id": "use",
+          "label": "Line under the name"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "Badge"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Bundle price",
+          "info": "For all the units together, for example 89.99. Empty = normal price. Type the amount your Shopify discount gives."
+        },
+        {
+          "type": "checkbox",
+          "id": "preselect",
+          "label": "Selected when the page opens",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "trust",
+      "name": "Icon",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "battery",
+              "label": "Battery"
+            },
+            {
+              "value": "plug",
+              "label": "Charging plug"
+            },
+            {
+              "value": "air",
+              "label": "Air"
+            },
+            {
+              "value": "screen",
+              "label": "Screen"
+            },
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "return",
+              "label": "Return"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "hand",
+              "label": "Hand"
+            },
+            {
+              "value": "box",
+              "label": "Glovebox"
+            },
+            {
+              "value": "lock",
+              "label": "Lock"
+            },
+            {
+              "value": "check",
+              "label": "Check"
+            }
+          ],
+          "default": "check"
+        },
         {
           "type": "text",
           "id": "text",
-          "label": "Text"
+          "label": "Text",
+          "default": "Cordless"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "name": "Accordion",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "q",
+          "label": "Title",
+          "default": "Does This Work on Real Snow?"
+        },
+        {
+          "type": "textarea",
+          "id": "a",
+          "label": "Text",
+          "info": "Hidden while empty."
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Open when the page loads",
+          "default": false
         }
       ]
     }

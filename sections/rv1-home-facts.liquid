@@ -1,9 +1,9 @@
-{{ 'rv1.css' | asset_url | stylesheet_tag }}
+{% render 'rv1-base' %}
 {%- assign ss = section.settings -%}
 <section class="rv1 rv1-hf" style="--bg:{{ ss.bg }};--fg:{{ ss.fg }};--o:{{ ss.accent }};--ptm:{{ ss.pt_m }}px;--pbm:{{ ss.pb_m }}px;--ptd:{{ ss.pt_d }}px;--pbd:{{ ss.pb_d }}px;--fs:{{ ss.size }}px;--ln:{{ ss.line }};">
   <ul class="rv1-hf__l{% if ss.font == 'theme' %} rv1-hf__l--t{% endif %}">
   {%- for block in section.blocks -%}
-    {%- if block.settings.text != blank -%}<li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>{%- endif -%}
+    {%- if block.settings.text != blank -%}<li {{ block.shopify_attributes }}>{%- if block.settings.icon != blank and block.settings.icon != 'none' -%}{% render 'rv1-icon', name: block.settings.icon %}{%- endif -%}<span>{{ block.settings.text | escape }}</span></li>{%- endif -%}
   {%- endfor -%}
   </ul>
 </section>
@@ -11,10 +11,10 @@
 {% stylesheet %}
   .rv1.rv1-hf { background: var(--bg); color: var(--fg); }
   .rv1 .rv1-hf__l { display: flex; max-width: 1120px; margin: 0 auto; padding: var(--ptm) 8px var(--pbm); }
-  .rv1 .rv1-hf__l li { flex: 1 1 0; display: flex; align-items: center; justify-content: center; padding: 2px 8px; text-align: center; font: 500 var(--fs)/1.35 "RV Mono", monospace; }
+  .rv1 .rv1-hf__l li { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 2px 6px; text-align: center; font: 600 var(--fs)/1.25 "RV Plex", system-ui, sans-serif; }
   .rv1 .rv1-hf__l--t li { font-family: var(--font-body--family); }
   .rv1 .rv1-hf__l li + li { border-left: 1px solid var(--ln); }
-  @media (min-width: 900px) { .rv1 .rv1-hf__l { padding: var(--ptd) 24px var(--pbd); } .rv1 .rv1-hf__l li { font-size: calc(var(--fs) + 3px); } }
+  @media (min-width: 900px) { .rv1 .rv1-hf__l { padding: var(--ptd) 24px var(--pbd); } .rv1 .rv1-hf__l li { flex-direction: row; justify-content: center; font-size: calc(var(--fs) + 3px); } }
 {% endstylesheet %}
 
 {% schema %}
@@ -125,6 +125,62 @@
       "name": "Fact",
       "limit": 4,
       "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "battery",
+              "label": "Battery"
+            },
+            {
+              "value": "plug",
+              "label": "Charging plug"
+            },
+            {
+              "value": "air",
+              "label": "Air"
+            },
+            {
+              "value": "screen",
+              "label": "Screen"
+            },
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "return",
+              "label": "Return"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "hand",
+              "label": "Hand"
+            },
+            {
+              "value": "box",
+              "label": "Glovebox"
+            },
+            {
+              "value": "lock",
+              "label": "Lock"
+            },
+            {
+              "value": "check",
+              "label": "Check"
+            }
+          ],
+          "default": "check"
+        },
         {
           "type": "text",
           "id": "text",

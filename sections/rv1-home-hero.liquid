@@ -1,15 +1,12 @@
-{{ 'rv1.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'rv1.js' | asset_url }}" defer="defer"></script>
+{% render 'rv1-base' %}
 {%- liquid
   assign ss = section.settings
   assign rv_p = ss.product
   if rv_p == blank and ss.handle != blank
     assign rv_p = all_products[ss.handle]
   endif
-  assign rv_price = ss.price_text
   assign rv_url = routes.root_url | append: '/products/' | append: ss.handle | replace: '//', '/'
   if rv_p.id != blank
-    assign rv_price = rv_p.selected_or_first_available_variant.price | money
     assign rv_url = rv_p.url
   endif
   if ss.link != blank
@@ -25,10 +22,10 @@
       {%- endif -%}
   </div>
   <div class="rv1-hh__b">
-    {%- if ss.heading != blank -%}<h1 class="rv1-hh__h">{{ ss.heading | escape }}</h1>{%- endif -%}
+    {%- if ss.heading != blank -%}<h1 class="rv1-hh__h">{{ ss.heading | escape | newline_to_br }}</h1>{%- endif -%}
     {%- if ss.show_text and ss.text != blank -%}<p class="rv1-hh__p">{{ ss.text | escape }}</p>{%- endif -%}
     {%- if ss.show_button and ss.cta != blank -%}
-      <a class="rv1-btn rv1-hh__a" href="{{ rv_url }}"><span>{{ ss.cta | escape | replace: '[price]', rv_price }}</span></a>
+      <a class="rv1-btn rv1-hh__a" href="{{ rv_url }}"><span>{{ ss.cta | escape }}</span></a>
     {%- endif -%}
   </div>
 </section>
@@ -40,6 +37,7 @@
   .rv1-hh { overflow: hidden; }
   .rv1 .rv1-hh__i img { width: 100%; height: var(--im); object-fit: cover; object-position: var(--fx) var(--fy); }
   .rv1-hh__b { position: relative; margin-top: -34px; padding: var(--ptm) 18px var(--pbm); background: var(--bg); clip-path: polygon(0 34px, 100% 0, 100% 100%, 0 100%); }
+  .rv1 .rv1-hh__h br { display: none; }
   .rv1 .rv1-hh__p { margin-top: 12px; max-width: 480px; font-family: var(--tf, "RV Plex", system-ui, sans-serif); font-size: var(--bs); line-height: 1.4; }
   .rv1 .rv1-hh__a { margin-top: 20px; }
   .rv1-hh--c .rv1-hh__b { text-align: center; }
@@ -52,6 +50,7 @@
     .rv1-hh--l { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
     .rv1-hh--l .rv1-hh__i { order: 0; clip-path: polygon(0 0, 100% 0, calc(100% - 90px) 100%, 0 100%); }
     .rv1-hh--l .rv1-hh__b { order: 1; padding-inline: 48px max(24px, calc((100vw - 1072px) / 2)); }
+    .rv1 .rv1-hh__h br { display: inline; }
     .rv1 .rv1-hh__a { max-width: 420px; margin-top: 28px; }
   }
   .rv1 .rv1-hh__a { background: var(--bb); color: var(--bf); }
@@ -68,10 +67,11 @@
       "content": "Content"
     },
     {
-      "type": "text",
+      "type": "textarea",
       "id": "heading",
       "label": "Heading",
-      "default": "Buried to Clear in Seconds"
+      "default": "Air Clears What Shovels Can't",
+      "info": "Line breaks show on desktop only."
     },
     {
       "type": "checkbox",
@@ -83,7 +83,7 @@
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "Point it at snow, water or dust on your car and it all blows right off."
+      "default": "Point it at snow, water or leaves. Press the button. It all blows off. Nothing touches the surface."
     },
     {
       "type": "header",
@@ -98,8 +98,8 @@
     {
       "type": "text",
       "id": "cta",
-      "label": "Button ([price] shows the live price)",
-      "default": "Get Yours for [price]"
+      "label": "Button",
+      "default": "Shop Rivet"
     },
     {
       "type": "url",
@@ -122,12 +122,6 @@
       "id": "handle",
       "label": "Product handle",
       "default": "rivet-turbo-blower"
-    },
-    {
-      "type": "text",
-      "id": "price_text",
-      "label": "Price while the product is not found",
-      "default": "$49.99"
     },
     {
       "type": "header",

@@ -1,7 +1,22 @@
-<section class="rv1 rv1-v"><div class="rv1-w">{%- if section.settings.heading != blank -%}<h2 class="rv1-h">{{ section.settings.heading }}</h2>{%- endif -%}
-  <table><thead><tr><th scope="col">{{ section.settings.old_label }}</th><th scope="col">{{ section.settings.new_label }}</th></tr></thead><tbody>
-  {%- for block in section.blocks -%}<tr {{ block.shopify_attributes }}><td>{{ block.settings.old }}</td><td>{{ block.settings.new }}</td></tr>{%- endfor -%}
-  </tbody></table></div></section>
+{% render 'rv1-base' %}
+{%- assign ss = section.settings -%}
+<section class="rv1 rv1-v" style="{% render 'rv1-vars', s: section.settings %}">
+<div class="rv1-w">
+  {%- if ss.heading != blank -%}<h2 class="rv1-h">{{ ss.heading | escape }}</h2>{%- endif -%}
+  <table>
+    <thead><tr><th scope="col">{{ ss.tool_label | escape }}</th><th scope="col">{{ ss.old_label | escape }}</th><th scope="col">{{ ss.new_label | escape }}</th></tr></thead>
+    <tbody>
+    {%- for block in section.blocks -%}
+      <tr {{ block.shopify_attributes }}>
+        <th scope="row">{{ block.settings.tool | escape }}</th>
+        <td><svg class="rv1-x" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg>{{ block.settings.old | escape }}</td>
+        <td>{% render 'rv1-tick' %}{{ block.settings.new | escape }}</td>
+      </tr>
+    {%- endfor -%}
+    </tbody>
+  </table>
+</div>
+</section>
 
 {% schema %}
 {
@@ -11,19 +26,128 @@
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading"
+      "label": "Heading",
+      "default": "Stop Wrecking Your Back and Your Paint"
+    },
+    {
+      "type": "text",
+      "id": "tool_label",
+      "label": "First column",
+      "default": "Tool"
     },
     {
       "type": "text",
       "id": "old_label",
-      "label": "Left column",
-      "default": "Old way"
+      "label": "Middle column",
+      "default": "The Old Way"
     },
     {
       "type": "text",
       "id": "new_label",
-      "label": "Right column",
+      "label": "Our column",
       "default": "Rivet"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#F5F3EE"
+    },
+    {
+      "type": "color",
+      "id": "fg",
+      "label": "Text",
+      "default": "#191B1D"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#FF5A1F"
+    },
+    {
+      "type": "color",
+      "id": "col_bg",
+      "label": "Our column",
+      "default": "#191B1D"
+    },
+    {
+      "type": "color",
+      "id": "col_fg",
+      "label": "Our column text",
+      "default": "#F5F3EE"
+    },
+    {
+      "type": "header",
+      "content": "Heading size"
+    },
+    {
+      "type": "range",
+      "id": "hm",
+      "label": "Mobile",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "hd",
+      "label": "Desktop",
+      "min": 32,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "ptm",
+      "label": "Top, mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "pbm",
+      "label": "Bottom, mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "ptd",
+      "label": "Top, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "pbd",
+      "label": "Bottom, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
     }
   ],
   "blocks": [
@@ -34,13 +158,21 @@
       "settings": [
         {
           "type": "text",
+          "id": "tool",
+          "label": "Tool",
+          "default": "Shovel"
+        },
+        {
+          "type": "text",
           "id": "old",
-          "label": "Old way"
+          "label": "What it does to you",
+          "default": "Wrecks Your Back"
         },
         {
           "type": "text",
           "id": "new",
-          "label": "Rivet"
+          "label": "Rivet",
+          "default": "Stand and Point"
         }
       ]
     }

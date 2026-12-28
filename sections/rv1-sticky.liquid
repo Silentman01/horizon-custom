@@ -1,4 +1,17 @@
-{%- assign rv_v = product.selected_or_first_available_variant -%}{%- assign rv_price = rv_v.price | money -%}{%- capture rv_span -%}<span data-rv1-price>{{ rv_price }}</span>{%- endcapture -%}<div class="rv1 rv1-k" data-rv1-sticky><p>{{ section.settings.name }}</p><button class="rv1-btn" type="button" data-rv1-buy><span>{{ section.settings.cta | replace: '[price]', rv_span }}</span></button></div>
+{% render 'rv1-base' %}
+{%- capture rv_reviews -%}{% render 'rv1-reviews-on' %}{%- endcapture -%}
+{%- assign rv_reviews = rv_reviews | strip -%}
+{%- assign ss = section.settings -%}
+<div class="rv1 rv1-k" data-rv1-sticky style="{% render 'rv1-vars', s: section.settings %}">
+  <div class="rv1-k__w">
+    {%- if ss.show_image -%}
+      {%- if ss.image != blank -%}{{ ss.image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}
+      {%- elsif ss.asset != blank -%}<img src="{{ ss.asset | asset_url }}" alt="" width="92" height="92" loading="lazy" decoding="async">{%- endif -%}
+    {%- endif -%}
+    <p class="rv1-k__n"><span data-rv1-picked>{{ ss.name | escape }}</span>{%- if ss.show_rating and rv_reviews == '1' and settings.rv1_score != blank -%}<small>{% render 'rv1-stars', score: settings.rv1_score, size: 14 %} {{ settings.rv1_score | escape }}</small>{%- endif -%}</p>
+    <a class="rv1-btn" href="#rv1-bundles" data-rv1-to="#rv1-bundles">{{ ss.cta | escape }}</a>
+  </div>
+</div>
 
 {% schema %}
 {
@@ -8,13 +21,73 @@
     {
       "type": "text",
       "id": "name",
-      "label": "Product name"
+      "label": "Name",
+      "default": "2 Rivets",
+      "info": "Replaced by the bundle the visitor picked."
     },
     {
       "type": "text",
       "id": "cta",
       "label": "Button",
-      "default": "Get Yours for [price]"
+      "default": "Pick Your Pack",
+      "info": "Goes to the bundles. It never adds to the cart."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show stars",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show image",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "asset",
+      "label": "Theme image file",
+      "info": "Used while no image is picked above."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#191B1D"
+    },
+    {
+      "type": "color",
+      "id": "fg",
+      "label": "Text",
+      "default": "#F5F3EE"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#FF5A1F"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button",
+      "default": "#FF5A1F"
+    },
+    {
+      "type": "color",
+      "id": "btn_fg",
+      "label": "Button text",
+      "default": "#191B1D"
     }
   ],
   "presets": [

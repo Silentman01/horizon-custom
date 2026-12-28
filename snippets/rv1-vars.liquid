@@ -1,0 +1,15 @@
+{%- doc -%}
+  Turns the look settings of a Rivet section into CSS variables (inside a style attribute).
+
+  @param {object} s - The section's settings.
+{%- enddoc -%}
+{%- if s.bg != blank -%}--bg:{{ s.bg }};{%- endif -%}
+{%- if s.fg != blank -%}--fg:{{ s.fg }};{%- endif -%}
+{%- if s.accent != blank -%}--o:{{ s.accent }};{%- endif -%}
+{%- if s.card_bg != blank -%}--cb:{{ s.card_bg }};{%- endif -%}
+{%- if s.col_bg != blank -%}--hb:{{ s.col_bg }};--hc:{{ s.col_fg }};{%- endif -%}
+{%- if s.btn_bg != blank -%}--bb:{{ s.btn_bg }};--bf:{{ s.btn_fg }};{%- endif -%}
+{%- if s.hm != blank -%}--hm:{{ s.hm }}px;--hd:{{ s.hd }}px;{%- endif -%}
+{%- if s.ptm != blank -%}--ptm:{{ s.ptm }}px;--pbm:{{ s.pbm }}px;--ptd:{{ s.ptd }}px;--pbd:{{ s.pbd }}px;{%- endif -%}
+--st:{{ settings.rv1_star_color | default: '#FF5A1F' }};
+{%- if settings.rv1_fonts == 'theme' -%}--hf:var(--font-heading--family);--tf:var(--font-body--family);{%- endif -%}

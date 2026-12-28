@@ -1,21 +1,19 @@
-{{ 'rv1.css' | asset_url | stylesheet_tag }}
+{% render 'rv1-base' %}
 {%- liquid
   assign ss = section.settings
   assign rv_p = ss.product
   if rv_p == blank and ss.handle != blank
     assign rv_p = all_products[ss.handle]
   endif
-  assign rv_price = ss.price_text
   assign rv_url = routes.root_url | append: '/products/' | append: ss.handle | replace: '//', '/'
   if rv_p.id != blank
-    assign rv_price = rv_p.selected_or_first_available_variant.price | money
     assign rv_url = rv_p.url
   endif
   if ss.link != blank
     assign rv_url = ss.link
   endif
 -%}
-<section class="rv1 rv1-hp{% if ss.image_side == 'right' %} rv1-hp--r{% endif %}" style="--bg:{{ ss.bg }};--fg:{{ ss.fg }};--o:{{ ss.accent }};--ptm:{{ ss.pt_m }}px;--pbm:{{ ss.pb_m }}px;--ptd:{{ ss.pt_d }}px;--pbd:{{ ss.pb_d }}px;--bb:{{ ss.btn_bg }};--bf:{{ ss.btn_fg }};--hm:{{ ss.h_m }}px;--hd:{{ ss.h_d }}px;{% if ss.heading_font == 'theme' %}--hf:var(--font-heading--family);{% endif %}--bs:{{ ss.b_size }}px;{% if ss.body_font == 'theme' %}--tf:var(--font-body--family);{% endif %}--fx:{{ ss.focus_x }}%;--fy:{{ ss.focus_y }}%;--ps:{{ ss.price_size }}px;">
+<section class="rv1 rv1-hp{% if ss.image_side == 'right' %} rv1-hp--r{% endif %}" style="--bg:{{ ss.bg }};--fg:{{ ss.fg }};--o:{{ ss.accent }};--ptm:{{ ss.pt_m }}px;--pbm:{{ ss.pb_m }}px;--ptd:{{ ss.pt_d }}px;--pbd:{{ ss.pb_d }}px;--bb:{{ ss.btn_bg }};--bf:{{ ss.btn_fg }};--hm:{{ ss.h_m }}px;--hd:{{ ss.h_d }}px;{% if ss.heading_font == 'theme' %}--hf:var(--font-heading--family);{% endif %}--bs:{{ ss.b_size }}px;{% if ss.body_font == 'theme' %}--tf:var(--font-body--family);{% endif %}--fx:{{ ss.focus_x }}%;--fy:{{ ss.focus_y }}%;">
   <div class="rv1-hp__g">
     <a class="rv1-hp__i" href="{{ rv_url }}" tabindex="-1" aria-hidden="true">
       {%- if ss.image != blank -%}
@@ -26,14 +24,13 @@
     </a>
     <div>
     {%- if ss.heading != blank -%}<h2 class="rv1-hp__h">{{ ss.heading | escape }}</h2>{%- endif -%}
-    {%- if ss.show_price -%}<p class="rv1-hp__p">{{ rv_price }}</p>{%- endif -%}
     {%- if section.blocks.size > 0 -%}<ul class="rv1-hp__l">
     {%- for block in section.blocks -%}
       {%- if block.settings.text != blank -%}<li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>{%- endif -%}
     {%- endfor -%}
     </ul>{%- endif -%}
     {%- if ss.show_button and ss.cta != blank -%}
-      <a class="rv1-btn rv1-hp__a" href="{{ rv_url }}"><span>{{ ss.cta | escape | replace: '[price]', rv_price }}</span></a>
+      <a class="rv1-btn rv1-hp__a" href="{{ rv_url }}"><span>{{ ss.cta | escape }}</span></a>
     {%- endif -%}
     </div>
   </div>
@@ -46,7 +43,6 @@
   .rv1-hp__g { display: grid; gap: 22px; max-width: 1120px; margin: 0 auto; padding: var(--ptm) 18px var(--pbm); }
   .rv1-hp__i { display: block; }
   .rv1 .rv1-hp__i img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: var(--fx) var(--fy); border-radius: 6px; }
-  .rv1 .rv1-hp__p { margin-top: 12px; font: 800 var(--ps)/1 var(--hf, "RV Barlow", Impact, sans-serif); }
   .rv1 .rv1-hp__l { margin: 16px 0 22px; }
   .rv1 .rv1-hp__l li { display: flex; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid color-mix(in srgb, var(--fg) 25%, transparent); font: 600 var(--bs)/1.3 var(--tf, "RV Plex", system-ui, sans-serif); }
   .rv1 .rv1-hp__l li::before { content: ""; flex: 0 0 14px; height: 16px; background: var(--o); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
@@ -71,13 +67,7 @@
       "type": "text",
       "id": "heading",
       "label": "Product name",
-      "default": "Rivet Turbo Blower"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_price",
-      "label": "Show price",
-      "default": true
+      "default": "Clear the Car. Then the Steps"
     },
     {
       "type": "header",
@@ -92,8 +82,8 @@
     {
       "type": "text",
       "id": "cta",
-      "label": "Button ([price] shows the live price)",
-      "default": "Get Yours for [price]"
+      "label": "Button",
+      "default": "Shop Now"
     },
     {
       "type": "url",
@@ -116,12 +106,6 @@
       "id": "handle",
       "label": "Product handle",
       "default": "rivet-turbo-blower"
-    },
-    {
-      "type": "text",
-      "id": "price_text",
-      "label": "Price while the product is not found",
-      "default": "$49.99"
     },
     {
       "type": "header",
@@ -249,16 +233,6 @@
       "step": 1,
       "unit": "px",
       "default": 18
-    },
-    {
-      "type": "range",
-      "id": "price_size",
-      "label": "Price size",
-      "min": 24,
-      "max": 72,
-      "step": 2,
-      "unit": "px",
-      "default": 48
     },
     {
       "type": "header",

@@ -1,9 +1,24 @@
-<section class="rv1"><div class="rv1-w">{%- if section.settings.heading != blank -%}<h2 class="rv1-h">{{ section.settings.heading }}</h2>{%- endif -%}
-  <ul class="rv1-u__l">
-  {%- for block in section.blocks -%}{%- assign bs = block.settings -%}
-    <li {{ block.shopify_attributes }}>{%- if bs.image != blank -%}{{ bs.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: bs.alt, widths: '300, 600, 900, 1200', sizes: '(min-width: 900px) 270px, 50vw' }}{%- elsif bs.asset != blank -%}<img src="{{ bs.asset | asset_url }}" alt="{{ bs.alt | escape }}" width="1000" height="1000" loading="lazy" decoding="async">{%- endif -%}<h3>{{ bs.text }}</h3>{%- if bs.line != blank -%}<p>{{ bs.line }}</p>{%- endif -%}</li>
+{% render 'rv1-base' %}
+{%- assign ss = section.settings -%}
+<section class="rv1 rv1-u" style="{% render 'rv1-vars', s: section.settings %}">
+<div class="rv1-w" data-rv1-railbox>
+  <div class="rv1-hd">{%- if ss.heading != blank -%}<h2 class="rv1-h">{{ ss.heading | escape }}</h2>{%- endif -%}<div class="rv1-hd__a"><button class="rv1-arr rv1-prev" type="button" aria-label="{{ 'accessibility.slideshow_previous' | t }}">{{ 'icon-caret.svg' | inline_asset_content }}</button><button class="rv1-arr rv1-next" type="button" aria-label="{{ 'accessibility.slideshow_next' | t }}">{{ 'icon-caret.svg' | inline_asset_content }}</button></div></div>
+  <ul class="rv1-rail rv1-u__l" data-rv1-rail role="list" tabindex="0"{% if ss.heading != blank %} aria-label="{{ ss.heading | escape }}"{% endif %}>
+  {%- for block in section.blocks -%}
+    {%- assign bs = block.settings -%}
+    <li {{ block.shopify_attributes }}>
+      <div class="rv1-u__m">
+      {%- if bs.video != blank -%}{{ bs.video | video_tag: autoplay: false, loop: true, muted: true, controls: false }}
+      {%- elsif bs.video_asset != blank -%}<video src="{{ bs.video_asset | asset_url }}" poster="{{ bs.asset | asset_url }}" width="540" height="720" muted loop playsinline preload="none" aria-label="{{ bs.alt | escape }}"></video>
+      {%- else -%}{%- if bs.image != blank -%}{{ bs.image | image_url: width: 1200 | image_tag: loading: 'lazy', alt: bs.alt, widths: '300, 600, 900, 1200', sizes: '(min-width: 900px) 270px, 74vw' }}{%- elsif bs.asset != blank -%}<img src="{{ bs.asset | asset_url }}" alt="{{ bs.alt | escape }}" width="540" height="720" loading="lazy" decoding="async">{%- endif -%}{%- endif -%}
+      </div>
+      {%- if bs.name != blank -%}<h3>{{ bs.name | escape }}</h3>{%- endif -%}
+      {%- if bs.line != blank -%}<p>{{ bs.line | escape }}</p>{%- endif -%}
+    </li>
   {%- endfor -%}
-  </ul></div></section>
+  </ul>
+</div>
+</section>
 
 {% schema %}
 {
@@ -13,7 +28,98 @@
     {
       "type": "text",
       "id": "heading",
-      "label": "Heading"
+      "label": "Heading",
+      "default": "Snow, Water, Leaves, Dust. Gone"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#F5F3EE"
+    },
+    {
+      "type": "color",
+      "id": "fg",
+      "label": "Text",
+      "default": "#191B1D"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#FF5A1F"
+    },
+    {
+      "type": "header",
+      "content": "Heading size"
+    },
+    {
+      "type": "range",
+      "id": "hm",
+      "label": "Mobile",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "hd",
+      "label": "Desktop",
+      "min": 32,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "ptm",
+      "label": "Top, mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "pbm",
+      "label": "Bottom, mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "ptd",
+      "label": "Top, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "pbd",
+      "label": "Bottom, desktop",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 72
     }
   ],
   "blocks": [
@@ -23,6 +129,18 @@
       "limit": 12,
       "settings": [
         {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Snowy Hood"
+        },
+        {
+          "type": "text",
+          "id": "line",
+          "label": "Line",
+          "default": "Gone Before You're Cold"
+        },
+        {
           "type": "image_picker",
           "id": "image",
           "label": "Image"
@@ -30,22 +148,24 @@
         {
           "type": "text",
           "id": "asset",
-          "label": "Theme file when no image is picked"
+          "label": "Theme image file",
+          "info": "Used while no image is picked above."
         },
         {
           "type": "text",
           "id": "alt",
-          "label": "Alt text"
+          "label": "Image description"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
         },
         {
           "type": "text",
-          "id": "text",
-          "label": "Name"
-        },
-        {
-          "type": "text",
-          "id": "line",
-          "label": "Result"
+          "id": "video_asset",
+          "label": "Theme video file",
+          "info": "Used while no video is picked above. The theme image is its cover."
         }
       ]
     }
