@@ -1,0 +1,245 @@
+{{ 'rv1.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign ss = section.settings
+  assign rv_p = ss.product
+  if rv_p == blank and ss.handle != blank
+    assign rv_p = all_products[ss.handle]
+  endif
+  assign rv_price = ss.price_text
+  assign rv_url = routes.root_url | append: '/products/' | append: ss.handle | replace: '//', '/'
+  if rv_p.id != blank
+    assign rv_price = rv_p.selected_or_first_available_variant.price | money
+    assign rv_url = rv_p.url
+  endif
+  if ss.link != blank
+    assign rv_url = ss.link
+  endif
+-%}
+<section class="rv1 rv1-hc{% if ss.align == 'center' %} rv1-hc--c{% endif %}" style="--bg:{{ ss.bg }};--fg:{{ ss.fg }};--o:{{ ss.accent }};--ptm:{{ ss.pt_m }}px;--pbm:{{ ss.pb_m }}px;--ptd:{{ ss.pt_d }}px;--pbd:{{ ss.pb_d }}px;--bb:{{ ss.btn_bg }};--bf:{{ ss.btn_fg }};--hm:{{ ss.h_m }}px;--hd:{{ ss.h_d }}px;{% if ss.heading_font == 'theme' %}--hf:var(--font-heading--family);{% endif %}">
+  <div class="rv1-hc__w">
+    {%- if ss.heading != blank -%}<h2 class="rv1-hc__h">{{ ss.heading | escape }}</h2>{%- endif -%}
+    {%- if ss.show_button and ss.cta != blank -%}
+      <a class="rv1-btn rv1-hc__a" href="{{ rv_url }}"><span>{{ ss.cta | escape | replace: '[price]', rv_price }}</span></a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .rv1.rv1-hc { background: var(--bg); color: var(--fg); }
+  .rv1 .rv1-hc__h { font: italic 800 var(--hm)/.95 var(--hf, "RV Barlow", Impact, sans-serif); text-transform: uppercase; letter-spacing: -.4px; color: inherit; text-wrap: balance; }
+  @media (min-width: 900px) { .rv1 .rv1-hc__h { font-size: var(--hd); } }
+  .rv1-hc__w { max-width: 1120px; margin: 0 auto; padding: var(--ptm) 18px var(--pbm); }
+  .rv1 .rv1-hc__h::after { content: ""; display: block; width: 92px; height: 10px; transform: skewX(-35deg); background: repeating-linear-gradient(90deg, var(--o) 0 13px, transparent 13px 22px); margin: 14px 0 0 4px; }
+  .rv1 .rv1-hc__a { margin-top: 22px; }
+  .rv1-hc--c .rv1-hc__w { text-align: center; }
+  .rv1.rv1-hc--c .rv1-hc__h::after, .rv1.rv1-hc--c .rv1-hc__a { margin-inline: auto; }
+  @media (min-width: 900px) { .rv1-hc__w { padding: var(--ptd) 24px var(--pbd); } .rv1 .rv1-hc__a { max-width: 460px; } }
+  .rv1 .rv1-hc__a { background: var(--bb); color: var(--bf); }
+  .rv1 .rv1-hc__a:hover { filter: brightness(1.08); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Rivet home button band",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Hit It With This"
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button",
+      "label": "Show button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button ([price] shows the live price)",
+      "default": "Get Yours for [price]"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link",
+      "info": "Leave empty to open the product page."
+    },
+    {
+      "type": "header",
+      "content": "Product"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Leave empty to use the product handle below."
+    },
+    {
+      "type": "text",
+      "id": "handle",
+      "label": "Product handle",
+      "default": "rivet-turbo-blower"
+    },
+    {
+      "type": "text",
+      "id": "price_text",
+      "label": "Price while the product is not found",
+      "default": "$49.99"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Text style"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "brand",
+          "label": "Rivet"
+        },
+        {
+          "value": "theme",
+          "label": "Theme heading font"
+        }
+      ],
+      "default": "brand"
+    },
+    {
+      "type": "range",
+      "id": "h_m",
+      "label": "Heading size, mobile",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 42
+    },
+    {
+      "type": "range",
+      "id": "h_d",
+      "label": "Heading size, desktop",
+      "min": 32,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#191B1D"
+    },
+    {
+      "type": "color",
+      "id": "fg",
+      "label": "Text",
+      "default": "#F5F3EE"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#FF5A1F"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button",
+      "default": "#FF5A1F"
+    },
+    {
+      "type": "color",
+      "id": "btn_fg",
+      "label": "Button text",
+      "default": "#191B1D"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "pt_m",
+      "label": "Top, mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "pb_m",
+      "label": "Bottom, mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 44
+    },
+    {
+      "type": "range",
+      "id": "pt_d",
+      "label": "Top, desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "pb_d",
+      "label": "Bottom, desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivet home button band"
+    }
+  ]
+}
+{% endschema %}

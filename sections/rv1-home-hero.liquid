@@ -1,0 +1,380 @@
+{{ 'rv1.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'rv1.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign ss = section.settings
+  assign rv_p = ss.product
+  if rv_p == blank and ss.handle != blank
+    assign rv_p = all_products[ss.handle]
+  endif
+  assign rv_price = ss.price_text
+  assign rv_url = routes.root_url | append: '/products/' | append: ss.handle | replace: '//', '/'
+  if rv_p.id != blank
+    assign rv_price = rv_p.selected_or_first_available_variant.price | money
+    assign rv_url = rv_p.url
+  endif
+  if ss.link != blank
+    assign rv_url = ss.link
+  endif
+-%}
+<section class="rv1 rv1-hh{% if ss.image_side == 'left' %} rv1-hh--l{% endif %}{% if ss.align == 'center' %} rv1-hh--c{% endif %}" style="--bg:{{ ss.bg }};--fg:{{ ss.fg }};--o:{{ ss.accent }};--ptm:{{ ss.pt_m }}px;--pbm:{{ ss.pb_m }}px;--ptd:{{ ss.pt_d }}px;--pbd:{{ ss.pb_d }}px;--bb:{{ ss.btn_bg }};--bf:{{ ss.btn_fg }};--hm:{{ ss.h_m }}px;--hd:{{ ss.h_d }}px;{% if ss.heading_font == 'theme' %}--hf:var(--font-heading--family);{% endif %}--bs:{{ ss.b_size }}px;{% if ss.body_font == 'theme' %}--tf:var(--font-body--family);{% endif %}--fx:{{ ss.focus_x }}%;--fy:{{ ss.focus_y }}%;--im:{{ ss.img_m }}px;--id:{{ ss.img_d }}px;">
+  <div class="rv1-hh__i">
+      {%- if ss.image != blank -%}
+        {{ ss.image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', alt: ss.alt, widths: '400, 800, 1200, 1600', sizes: '(min-width: 900px) 55vw, 100vw' }}
+      {%- elsif ss.asset != blank -%}
+        <img src="{{ ss.asset | asset_url }}" alt="{{ ss.alt | escape }}" width="806" height="1000" loading="eager" fetchpriority="high" decoding="async">
+      {%- endif -%}
+  </div>
+  <div class="rv1-hh__b">
+    {%- if ss.heading != blank -%}<h1 class="rv1-hh__h">{{ ss.heading | escape }}</h1>{%- endif -%}
+    {%- if ss.show_text and ss.text != blank -%}<p class="rv1-hh__p">{{ ss.text | escape }}</p>{%- endif -%}
+    {%- if ss.show_button and ss.cta != blank -%}
+      <a class="rv1-btn rv1-hh__a" href="{{ rv_url }}"><span>{{ ss.cta | escape | replace: '[price]', rv_price }}</span></a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .rv1.rv1-hh { background: var(--bg); color: var(--fg); }
+  .rv1 .rv1-hh__h { font: italic 800 var(--hm)/.95 var(--hf, "RV Barlow", Impact, sans-serif); text-transform: uppercase; letter-spacing: -.4px; color: inherit; text-wrap: balance; }
+  @media (min-width: 900px) { .rv1 .rv1-hh__h { font-size: var(--hd); } }
+  .rv1-hh { overflow: hidden; }
+  .rv1 .rv1-hh__i img { width: 100%; height: var(--im); object-fit: cover; object-position: var(--fx) var(--fy); }
+  .rv1-hh__b { position: relative; margin-top: -34px; padding: var(--ptm) 18px var(--pbm); background: var(--bg); clip-path: polygon(0 34px, 100% 0, 100% 100%, 0 100%); }
+  .rv1 .rv1-hh__p { margin-top: 12px; max-width: 480px; font-family: var(--tf, "RV Plex", system-ui, sans-serif); font-size: var(--bs); line-height: 1.4; }
+  .rv1 .rv1-hh__a { margin-top: 20px; }
+  .rv1-hh--c .rv1-hh__b { text-align: center; }
+  .rv1.rv1-hh--c .rv1-hh__p, .rv1.rv1-hh--c .rv1-hh__a { margin-inline: auto; }
+  @media (min-width: 900px) {
+    .rv1-hh { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); min-height: var(--id); }
+    .rv1-hh__b { order: 0; display: flex; flex-direction: column; justify-content: center; margin: 0; padding: var(--ptd) 48px var(--pbd) max(24px, calc((100vw - 1072px) / 2)); clip-path: none; }
+    .rv1-hh__i { position: relative; order: 1; clip-path: polygon(90px 0, 100% 0, 100% 100%, 0 100%); }
+    .rv1 .rv1-hh__i img { position: absolute; inset: 0; height: 100%; }
+    .rv1-hh--l { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+    .rv1-hh--l .rv1-hh__i { order: 0; clip-path: polygon(0 0, 100% 0, calc(100% - 90px) 100%, 0 100%); }
+    .rv1-hh--l .rv1-hh__b { order: 1; padding-inline: 48px max(24px, calc((100vw - 1072px) / 2)); }
+    .rv1 .rv1-hh__a { max-width: 420px; margin-top: 28px; }
+  }
+  .rv1 .rv1-hh__a { background: var(--bb); color: var(--bf); }
+  .rv1 .rv1-hh__a:hover { filter: brightness(1.08); }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Rivet home hero",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Buried to Clear in Seconds"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_text",
+      "label": "Show text",
+      "default": true
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Point it at snow, water or dust on your car and it all blows right off."
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_button",
+      "label": "Show button",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button ([price] shows the live price)",
+      "default": "Get Yours for [price]"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link",
+      "info": "Leave empty to open the product page."
+    },
+    {
+      "type": "header",
+      "content": "Product"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product",
+      "info": "Leave empty to use the product handle below."
+    },
+    {
+      "type": "text",
+      "id": "handle",
+      "label": "Product handle",
+      "default": "rivet-turbo-blower"
+    },
+    {
+      "type": "text",
+      "id": "price_text",
+      "label": "Price while the product is not found",
+      "default": "$49.99"
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "asset",
+      "label": "Theme file when no image is picked",
+      "default": "rv1-hero.jpg"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Alt text",
+      "default": "Rivet blowing snow off a car hood"
+    },
+    {
+      "type": "range",
+      "id": "focus_x",
+      "label": "Image focus, left to right",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "focus_y",
+      "label": "Image focus, top to bottom",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "img_m",
+      "label": "Image height, mobile",
+      "min": 200,
+      "max": 560,
+      "step": 10,
+      "unit": "px",
+      "default": 370
+    },
+    {
+      "type": "range",
+      "id": "img_d",
+      "label": "Hero height, desktop",
+      "min": 400,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 640
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "image_side",
+      "label": "Image side, desktop",
+      "options": [
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ],
+      "default": "right"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "Text style"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        {
+          "value": "brand",
+          "label": "Rivet"
+        },
+        {
+          "value": "theme",
+          "label": "Theme heading font"
+        }
+      ],
+      "default": "brand"
+    },
+    {
+      "type": "range",
+      "id": "h_m",
+      "label": "Heading size, mobile",
+      "min": 24,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "h_d",
+      "label": "Heading size, desktop",
+      "min": 32,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "select",
+      "id": "body_font",
+      "label": "Text font",
+      "options": [
+        {
+          "value": "brand",
+          "label": "Rivet"
+        },
+        {
+          "value": "theme",
+          "label": "Theme body font"
+        }
+      ],
+      "default": "brand"
+    },
+    {
+      "type": "range",
+      "id": "b_size",
+      "label": "Text size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#191B1D"
+    },
+    {
+      "type": "color",
+      "id": "fg",
+      "label": "Text",
+      "default": "#F5F3EE"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#FF5A1F"
+    },
+    {
+      "type": "color",
+      "id": "btn_bg",
+      "label": "Button",
+      "default": "#FF5A1F"
+    },
+    {
+      "type": "color",
+      "id": "btn_fg",
+      "label": "Button text",
+      "default": "#191B1D"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "pt_m",
+      "label": "Top, mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "pb_m",
+      "label": "Bottom, mobile",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "pt_d",
+      "label": "Top, desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "pb_d",
+      "label": "Bottom, desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rivet home hero"
+    }
+  ]
+}
+{% endschema %}

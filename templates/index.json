@@ -9,274 +9,412 @@
  */
 {
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
+    "rv1_home_hero": {
+      "type": "rv1-home-hero",
+      "settings": {
+        "heading": "Buried to Clear in Seconds",
+        "show_text": true,
+        "text": "Point it at snow, water or dust on your car and it all blows right off.",
+        "show_button": true,
+        "cta": "Get Yours for [price]",
+        "handle": "rivet-turbo-blower",
+        "price_text": "$49.99",
+        "asset": "rv1-hero.jpg",
+        "alt": "Rivet blowing snow off a car hood",
+        "focus_x": 50,
+        "focus_y": 50,
+        "img_m": 370,
+        "img_d": 640,
+        "image_side": "right",
+        "align": "left",
+        "heading_font": "brand",
+        "h_m": 56,
+        "h_d": 96,
+        "body_font": "brand",
+        "b_size": 18,
+        "bg": "#191B1D",
+        "fg": "#F5F3EE",
+        "accent": "#FF5A1F",
+        "btn_bg": "#FF5A1F",
+        "btn_fg": "#191B1D",
+        "pt_m": 40,
+        "pb_m": 32,
+        "pt_d": 48,
+        "pb_d": 48
+      }
+    },
+    "rv1_home_facts": {
+      "type": "rv1-home-facts",
+      "settings": {
+        "font": "brand",
+        "size": 13,
+        "bg": "#F5F3EE",
+        "fg": "#191B1D",
+        "line": "#C9C7C1",
+        "pt_m": 16,
+        "pb_m": 16,
+        "pt_d": 24,
+        "pb_d": 24
+      },
       "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
+        "fact-1": {
+          "type": "fact",
           "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "text_color": "{{ settings.color_palette.background }}",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "text": "Cordless"
+          }
         },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
+        "fact-2": {
+          "type": "fact",
           "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0, 0, 0, 0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
+            "text": "USB-C Rechargeable"
+          }
+        },
+        "fact-3": {
+          "type": "fact",
+          "settings": {
+            "text": "Air Only, No Contact"
+          }
         }
       },
       "block_order": [
-        "text_YLPk4p",
-        "button_H9gpTf"
-      ],
-      "name": "t:names.hero",
-      "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "link": "",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "toggle_overlay": true,
-        "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 72
-      }
+        "fact-1",
+        "fact-2",
+        "fact-3"
+      ]
     },
-    "product_list_fa6P9H": {
-      "type": "product-list",
+    "rv1_clips": {
+      "type": "rv1-clips",
+      "settings": {
+        "heading": "See It Work",
+        "body": "Three clips. Snow off a hood, snow off porch steps, water off a washed car. Nothing touches the paint. Just air."
+      },
       "blocks": {
-        "static-header": {
-          "type": "_product-list-content",
-          "name": "t:names.header",
-          "static": true,
+        "clip-1": {
+          "type": "clip",
           "settings": {
-            "content_direction": "row",
-            "vertical_on_mobile": false,
-            "horizontal_alignment": "space-between",
-            "vertical_alignment": "flex-end",
-            "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
-            "gap": 12,
-            "width": "fill",
-            "custom_width": 100,
-            "width_mobile": "fill",
-            "custom_width_mobile": 100,
-            "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_list_text_YFtzcL": {
-              "type": "_product-list-text",
-              "name": "t:names.collection_title",
-              "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
-                "width": "fit-content",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_list_button_MWeP9V": {
-              "type": "_product-list-button",
-              "name": "t:names.product_list_button",
-              "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
-                "style_class": "button-unstyled",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
-          ]
+            "video_asset": "rv1-clip-hood.mp4",
+            "asset": "rv1-clip-hood.jpg",
+            "text": "Snow off hood"
+          }
         },
-        "static-product-card": {
-          "type": "_product-card",
-          "name": "t:names.product_card",
-          "static": true,
+        "clip-2": {
+          "type": "clip",
           "settings": {
-            "product_card_gap": 4,
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "product_card_gallery_677WP3": {
-              "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
-              "settings": {
-                "image_ratio": "adapt",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "product_title_YXxMTj": {
-              "type": "product-title",
-              "name": "t:names.product_title",
-              "settings": {
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "paragraph",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            },
-            "price_JQzVV4": {
-              "type": "price",
-              "name": "t:names.product_price",
-              "settings": {
-                "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
-                "width": "100%",
-                "alignment": "left",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
-          ]
+            "video_asset": "rv1-clip-steps.mp4",
+            "asset": "rv1-clip-steps.jpg",
+            "text": "Snow off steps"
+          }
+        },
+        "clip-3": {
+          "type": "clip",
+          "settings": {
+            "video_asset": "rv1-clip-car.mp4",
+            "asset": "rv1-clip-car.jpg",
+            "text": "Water off the car"
+          }
         }
       },
-      "name": "t:names.featured_collection",
+      "block_order": [
+        "clip-1",
+        "clip-2",
+        "clip-3"
+      ]
+    },
+    "rv1_uses": {
+      "type": "rv1-uses",
       "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
-        "max_products": 8,
-        "columns": 4,
-        "mobile_columns": "2",
-        "mobile_card_size": "60cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
-        "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
-        "horizontal_alignment": "flex-start",
-        "gap": 28,
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "heading": "Got a Mess? Hit It."
+      },
+      "blocks": {
+        "use-1": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-windshield.jpg",
+            "alt": "Rivet on windshield",
+            "text": "Windshield",
+            "line": "Clear in seconds"
+          }
+        },
+        "use-2": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-steps.jpg",
+            "alt": "Rivet on porch steps",
+            "text": "Porch steps",
+            "line": "No bending down"
+          }
+        },
+        "use-3": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-truck.jpg",
+            "alt": "Rivet on truck bed",
+            "text": "Truck bed",
+            "line": "Blast the junk out"
+          }
+        },
+        "use-4": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-wetcar.jpg",
+            "alt": "Rivet on wet car",
+            "text": "Wet car",
+            "line": "Dry without scratches"
+          }
+        },
+        "use-5": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-leaves.jpg",
+            "alt": "Rivet on dry leaves",
+            "text": "Dry leaves",
+            "line": "Off the driveway"
+          }
+        },
+        "use-6": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-blinds.jpg",
+            "alt": "Rivet on dusty blinds",
+            "text": "Dusty blinds",
+            "line": "Dust gone fast"
+          }
+        },
+        "use-7": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-grill.jpg",
+            "alt": "Rivet on grill coals",
+            "text": "Grill coals",
+            "line": "Coals fired up"
+          }
+        },
+        "use-8": {
+          "type": "use",
+          "settings": {
+            "asset": "rv1-dog.jpg",
+            "alt": "Rivet on wet dog",
+            "text": "Wet dog",
+            "line": "No soggy towels"
+          }
+        }
+      },
+      "block_order": [
+        "use-1",
+        "use-2",
+        "use-3",
+        "use-4",
+        "use-5",
+        "use-6",
+        "use-7",
+        "use-8"
+      ]
+    },
+    "rv1_home_product": {
+      "type": "rv1-home-product",
+      "settings": {
+        "heading": "Rivet Turbo Blower",
+        "show_price": true,
+        "show_button": true,
+        "cta": "Get Yours for [price]",
+        "handle": "rivet-turbo-blower",
+        "price_text": "$49.99",
+        "asset": "rv1-studio.jpg",
+        "alt": "Rivet turbo blower",
+        "focus_x": 50,
+        "focus_y": 50,
+        "image_side": "left",
+        "heading_font": "brand",
+        "h_m": 46,
+        "h_d": 64,
+        "body_font": "brand",
+        "b_size": 18,
+        "price_size": 48,
+        "bg": "#C9C7C1",
+        "fg": "#191B1D",
+        "accent": "#FF5A1F",
+        "btn_bg": "#FF5A1F",
+        "btn_fg": "#191B1D",
+        "pt_m": 44,
+        "pb_m": 44,
+        "pt_d": 72,
+        "pb_d": 72
+      },
+      "blocks": {
+        "bullet-1": {
+          "type": "bullet",
+          "settings": {
+            "text": "Car Clear in Seconds"
+          }
+        },
+        "bullet-2": {
+          "type": "bullet",
+          "settings": {
+            "text": "Zero Scratches"
+          }
+        },
+        "bullet-3": {
+          "type": "bullet",
+          "settings": {
+            "text": "One-Handed, One Button"
+          }
+        },
+        "bullet-4": {
+          "type": "bullet",
+          "settings": {
+            "text": "Snow, Water, Dust, Leaves"
+          }
+        }
+      },
+      "block_order": [
+        "bullet-1",
+        "bullet-2",
+        "bullet-3",
+        "bullet-4"
+      ]
+    },
+    "rv1_compare": {
+      "type": "rv1-compare",
+      "settings": {
+        "heading": "The Old Way vs Rivet",
+        "old_label": "Old way",
+        "new_label": "Rivet"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "old": "Shovel wrecks your back",
+            "new": "Stand and point"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "old": "Brush scratches paint",
+            "new": "Air only, no contact"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "old": "Towel drags dirt",
+            "new": "Air dries, no rubbing"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "old": "Gas blower too heavy",
+            "new": "Hold like a flashlight"
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "old": "Ten frozen fingers",
+            "new": "Done in seconds"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5"
+      ]
+    },
+    "rv1_home_cta": {
+      "type": "rv1-home-cta",
+      "settings": {
+        "heading": "Hit It With This",
+        "show_button": true,
+        "cta": "Get Yours for [price]",
+        "handle": "rivet-turbo-blower",
+        "price_text": "$49.99",
+        "align": "left",
+        "heading_font": "brand",
+        "h_m": 42,
+        "h_d": 60,
+        "bg": "#191B1D",
+        "fg": "#F5F3EE",
+        "accent": "#FF5A1F",
+        "btn_bg": "#FF5A1F",
+        "btn_fg": "#191B1D",
+        "pt_m": 44,
+        "pb_m": 44,
+        "pt_d": 72,
+        "pb_d": 72
       }
+    },
+    "rv1_faq": {
+      "type": "rv1-faq",
+      "settings": {
+        "heading": "Questions"
+      },
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "q": "Will this actually move real snow?",
+            "a": "It blows fresh snow and powder off your car, hood, windshield and porch steps in seconds. You see it leave the surface."
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "q": "Will it scratch my paint?",
+            "a": "Air is all that touches your car. No brush, no towel, no scraper. Nothing drags across the paint. Zero contact."
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "q": "Is it hard to hold?",
+            "a": "You hold it like a flashlight. One hand, one side button. Press it and point."
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "q": "Is it cordless? How do I charge it?",
+            "a": "Fully cordless. Plug in the USB-C cable from the box and charge it like your phone."
+          }
+        },
+        "question-6": {
+          "type": "question",
+          "settings": {
+            "q": "What else can I use it for in summer?",
+            "a": "Leaves off the porch, dust out of blinds, dry a wet dog, blow grill coals back to life, blast out a truck bed. It works on anything loose."
+          }
+        },
+        "question-8": {
+          "type": "question",
+          "settings": {
+            "q": "What comes in the box?",
+            "a": "The Rivet blower and a USB-C charging cable. That is everything you need."
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-6",
+        "question-8"
+      ]
     }
   },
   "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "rv1_home_hero",
+    "rv1_home_facts",
+    "rv1_clips",
+    "rv1_uses",
+    "rv1_home_product",
+    "rv1_compare",
+    "rv1_home_cta",
+    "rv1_faq"
   ]
 }
