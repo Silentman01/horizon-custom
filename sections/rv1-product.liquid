@@ -60,6 +60,13 @@
         {%- if rv_cut > 0 -%}<s>{{ rv_full | money }}</s>{%- endif -%}
         {%- if ss.each_text != blank and bs.quantity > 1 -%}{%- assign rv_each_m = rv_each | money -%}<span>{{ ss.each_text | replace: '[price]', rv_each_m }}</span>{%- endif -%}
       </span>
+      {%- if bs.ship != blank or bs.gift1 != blank or bs.gift2 != blank -%}
+      <span class="rv1-t__g">
+        {%- if bs.ship != blank -%}<span>+ {{ bs.ship | escape }}</span>{%- endif -%}
+        {%- if bs.gift1 != blank -%}<span>🎁 {{ bs.gift1 | escape }}</span>{%- endif -%}
+        {%- if bs.gift2 != blank -%}<span>🎁 {{ bs.gift2 | escape }}</span>{%- endif -%}
+      </span>
+      {%- endif -%}
     </label>
   {%- endfor -%}
 {%- endcapture -%}
@@ -88,6 +95,7 @@
           {%- elsif bs.asset != blank -%}
             <img src="{{ bs.asset | asset_url }}" alt="{{ bs.alt | escape }}" width="1200" height="1200" decoding="async" {% if forloop.first %}loading="eager" fetchpriority="high"{% else %}loading="lazy"{% endif %}>
           {%- endif -%}
+          {%- if forloop.first and ss.tag_big != blank -%}<span class="rv1-tag"><i>❄</i>{% if ss.tag_top != blank %}<small>{{ ss.tag_top | escape }}</small>{% endif %}<b>{{ ss.tag_big | escape }}</b>{% if ss.tag_sub != blank %}<small>{{ ss.tag_sub | escape }}</small>{% endif %}</span>{%- endif -%}
         </li>
       {%- endfor -%}
       </ul>
@@ -144,6 +152,12 @@
       {%- form 'product', product, id: rv_form_id, data-type: 'add-to-cart-form', data-rv1-form: 'true' -%}
         <input type="hidden" name="id" ref="variantId" value="{{ rv_v.id }}">
         {%- if rv_tiers.size > 0 -%}
+          {%- if ss.sale_title != blank -%}
+            <div class="rv1-sale">
+              <div><b><u></u>{{ ss.sale_title | escape }}</b>{% if ss.sale_text != blank %}<span>{{ ss.sale_text | escape }}</span>{% endif %}</div>
+              <p class="rv1-sale__c" data-rv1-count data-end="{{ ss.sale_end | escape }}"><span><b>00</b>Hrs</span><span><b>00</b>Min</span><span><b>00</b>Sec</span></p>
+            </div>
+          {%- endif -%}
           <fieldset class="rv1-t" id="rv1-bundles">
             <legend class="rv1-t__h">{{ ss.bundle_heading | escape }}</legend>
             <div class="rv1-t__l">{{ rv_cards }}</div>
@@ -407,6 +421,50 @@
       "step": 4,
       "unit": "px",
       "default": 32
+    },
+    {
+      "type": "header",
+      "content": "Sale tag on the first picture"
+    },
+    {
+      "type": "text",
+      "id": "tag_top",
+      "label": "Small top line",
+      "default": "Holiday"
+    },
+    {
+      "type": "text",
+      "id": "tag_big",
+      "label": "Big word (empty = no tag)",
+      "default": "Sale"
+    },
+    {
+      "type": "text",
+      "id": "tag_sub",
+      "label": "Small bottom line",
+      "default": "Up to 52% Off"
+    },
+    {
+      "type": "header",
+      "content": "Sale box above the bundles"
+    },
+    {
+      "type": "text",
+      "id": "sale_title",
+      "label": "Title (empty = no box)",
+      "default": "Live Now: Holiday Sale"
+    },
+    {
+      "type": "text",
+      "id": "sale_text",
+      "label": "Line under it",
+      "default": "Selling fast. Get yours today."
+    },
+    {
+      "type": "text",
+      "id": "sale_end",
+      "label": "Countdown ends",
+      "info": "Like 2027-01-05T23:59:00. Empty = midnight tonight."
     }
   ],
   "blocks": [
@@ -488,6 +546,22 @@
           "id": "preselect",
           "label": "Selected when the page opens",
           "default": false
+        },
+        {
+          "type": "text",
+          "id": "ship",
+          "label": "Shipping strip",
+          "default": "Free Shipping"
+        },
+        {
+          "type": "text",
+          "id": "gift1",
+          "label": "Free gift 1"
+        },
+        {
+          "type": "text",
+          "id": "gift2",
+          "label": "Free gift 2"
         }
       ]
     },

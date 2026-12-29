@@ -74,6 +74,15 @@
     var w = innerWidth; addEventListener('resize', function () { if (innerWidth !== w) { w = innerWidth; fit(); } });
   }
 
+  function count(c) {
+    var n = c.querySelectorAll('b'), end = c.getAttribute('data-end') ? new Date(c.getAttribute('data-end')).getTime() : 0;
+    function tick() {
+      var now = new Date(), to = end || new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime();
+      var s = Math.max(0, Math.floor((to - now.getTime()) / 1000));
+      [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].forEach(function (v, i) { n[i].textContent = (v < 10 ? '0' : '') + v; });
+    }
+    tick(); setInterval(tick, 1000);
+  }
   function gallery(g) {
     var t = g.querySelector('[data-rv1-track]'), s = g.querySelector('[data-rv1-strip]'), b = all('button', s);
     var p = g.querySelector('.rv1-prev'), n = g.querySelector('.rv1-next'), at = -1;
@@ -145,6 +154,7 @@
 
   function init() {
     once('[data-rv1-bar]', bar);
+    once('[data-rv1-count]', count);
     once('[data-rv1-gallery]', gallery);
     once('[data-rv1-railbox]', rail);
     once('[data-rv1-form]', bundles);

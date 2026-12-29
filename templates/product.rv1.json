@@ -7,7 +7,15 @@
         "title": "One Hand Clears Your Whole Car in Seconds",
         "door_line": "Buried hood. Snowy steps. Packed truck.",
         "bundle_heading": "One for the Car. One for the House",
-        "cta": "Add to Cart"
+        "cta": "Add to Cart",
+        "tag_top": "Holiday",
+        "tag_big": "Sale",
+        "tag_sub": "Up to 52% Off",
+        "sale_title": "Live Now: Holiday Sale",
+        "sale_text": "Selling fast. Get yours today.",
+        "sale_end": "",
+        "ship": "",
+        "returns": "30-Day Money-Back Guarantee"
       },
       "blocks": {
         "slide-1": {
@@ -89,7 +97,10 @@
             "quantity": 1,
             "name": "1 Rivet",
             "use": "For Your Car",
-            "preselect": false
+            "preselect": false,
+            "ship": "Free Shipping",
+            "gift1": "",
+            "gift2": ""
           }
         },
         "tier-2": {
@@ -100,7 +111,10 @@
             "use": "Car and House",
             "badge": "Our Pick",
             "price": "89.99",
-            "preselect": true
+            "preselect": true,
+            "ship": "Free Shipping",
+            "gift1": "Free Carry Pouch",
+            "gift2": ""
           }
         },
         "tier-3": {
@@ -111,7 +125,10 @@
             "use": "Car, House and Dad",
             "badge": "Best Value",
             "price": "119.99",
-            "preselect": false
+            "preselect": false,
+            "ship": "Free Shipping",
+            "gift1": "Free Carry Pouch",
+            "gift2": "Free Winter Gloves"
           }
         },
         "trust-1": {
@@ -173,7 +190,8 @@
         "row-5": {
           "type": "row",
           "settings": {
-            "q": "What About Shipping and Returns?"
+            "q": "What About Shipping and Returns?",
+            "a": "Shipping is free. Not for you? Send it back within 30 days for a full refund."
           }
         },
         "slide-moments": {
@@ -569,7 +587,8 @@
         "g_heading": "Try It Risk Free",
         "g_text": "Use it for [DAYS] days. Not for you? Send it back for a full refund.",
         "asset": "rv1-steps.jpg",
-        "alt": "Rivet clearing snowy porch steps"
+        "alt": "Rivet clearing snowy porch steps",
+        "days": "30"
       }
     },
     "sticky": {
